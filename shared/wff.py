@@ -14,6 +14,8 @@ FONTS = pathlib.Path(__file__).parent / "fonts"
 STEPS = 'numberFormat("#,##0", [STEP_COUNT])'
 HAS_HEART = "round([HEART_RATE]) > 0"
 HAS_WEATHER = "[WEATHER.IS_AVAILABLE]"
+# The last update failed, but the watch still has the reading before it.
+OLD_WEATHER = "[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]"
 NO_READING = "\u2013"
 
 # The 16 weather conditions, grouped by the icon that shows them. Order matters: the first match wins.
@@ -86,7 +88,9 @@ def battery_icon(cx, cy, size, tint):
 
 
 def sky_icon(cx, cy, size, tint):
-    return choose([(n, e, icon("sky_" + n, cx, cy, size, tint)) for n, e in SKY])
+    """The weather, with a small refresh arrow on its left when the reading is an old one."""
+    old = icon("stale", cx - size * .5 - 8, cy + 1, 15, tint)
+    return choose([(n, e, icon("sky_" + n, cx, cy, size, tint)) for n, e in SKY]) + choose([("old", OLD_WEATHER, old)])
 
 
 _metrics = {}
@@ -113,9 +117,11 @@ def ambient(value):
 
 
 # Fixed values for pictures and tests: make_face.py --sample
+# Don't use a "? :" choice as a sample temperature. It would land inside the condition of another one,
+# which stops the face loading on Wear OS 5 even though Google's checker accepts it.
 SAMPLE = {
     "[STEP_COUNT]": "8412", "[STEP_PERCENT]": "84", "[BATTERY_PERCENT]": "78", "[HEART_RATE]": "72",
-    "[WEATHER.IS_AVAILABLE]": "(1 == 1)", "[WEATHER.IS_DAY]": "(1 == 1)", "[WEATHER.CONDITION]": "14", "[WEATHER.TEMPERATURE]": "14",
+    "[WEATHER.IS_AVAILABLE]": "(1 == 1)", "[WEATHER.IS_ERROR]": "(1 == 0)", "[WEATHER.IS_DAY]": "(1 == 1)", "[WEATHER.CONDITION]": "14", "[WEATHER.TEMPERATURE]": "14",
 }
 
 

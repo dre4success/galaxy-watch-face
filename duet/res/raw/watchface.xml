@@ -207,6 +207,18 @@
 </Condition>
 <Condition>
 <Expressions>
+<Expression name="old">
+<![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]]]>
+</Expression>
+</Expressions>
+<Compare expression="old">
+<PartImage x="380" y="136" width="17" height="16" tintColor="#C59765">
+<Image resource="ic_stale"/>
+</PartImage>
+</Compare>
+</Condition>
+<Condition>
+<Expressions>
 <Expression name="known">
 <![CDATA[[WEATHER.IS_AVAILABLE]]]>
 </Expression>
@@ -510,6 +522,18 @@
 <Image resource="ic_sky_cloudy"/>
 </PartImage>
 </Default>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="old">
+<![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]]]>
+</Expression>
+</Expressions>
+<Compare expression="old">
+<PartImage x="380" y="136" width="17" height="16" tintColor="#EACA92">
+<Image resource="ic_stale"/>
+</PartImage>
+</Compare>
 </Condition>
 <Condition>
 <Expressions>
