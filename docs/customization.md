@@ -7,14 +7,15 @@ The wearer would touch and hold a face and edit it on the watch. Today's designs
 
 ## Order of work
 
-| Step | Face | Setting | Colours to draw for Dre |
+| Step | Face | Setting | Choices to draw for Dre |
 |---|---|---|---|
-| 1 | Wedge | The paint colour. No new pictures needed. | Orange (now), lime, electric blue, red |
-| 2 | Duet | The dial. Each colour needs a day and a night picture. | Green (now), navy, burgundy, all with the same gold |
-| 3 | Horizon | The icons and the date. | Peach (now), ice blue, mint |
+| 1 | Horizon | The seconds dot. A small first test of Samsung's editor, on the face Dre wears every day. | Orange (now), one other colour, off |
+| 2 | Wedge | The paint colour. No new pictures needed. | Orange (now), lime, electric blue, red |
+| 3 | Duet | The dial. Each colour needs a day and a night picture. | Green (now), navy, burgundy, all with the same gold |
+| 4 | Horizon | The icons and the date. | Peach (now), ice blue, mint |
 
-On Horizon, the seconds dot and the matching centre cap stay orange by default, because Dre likes the dot. They could
-follow the chosen colour if it stays visible against every sky. The cap is a picture, so it would need a new one.
+The dot stays orange by default, because Dre likes it. Another dot colour has to be visible against every sky. The centre
+cap matches the dot today, but it's a picture, so decide in step 1 whether it changes too.
 
 **Only if Dre asks:** a swappable reading on Horizon (notes below), other landscapes, or a choice of what the taps open.
 
@@ -36,17 +37,19 @@ the wrong thing on a real system.
 
 ### The risky part of each
 
+- **Horizon's dot:** Samsung's editor, and whether a choice is saved. Both are untested with our faces. "Off" could be a
+  fully transparent colour, but if that looks like a missing choice in the editor, use a named list with an "Off" label.
 - **Wedge:** try one extra colour first. The colour must change at once on both sides of the moving edge, and both
   sides must stay readable. On Wear OS 5, a `Condition` inside the colour sets wasn't checked again after the face loaded.
 - **Duet:** memory, because of the extra pictures.
-- **Horizon:** the colour has to be readable against the date's dark ground and the valley at every time of day.
+- **Horizon's icons and date:** the colour has to be readable against the date's dark ground and the valley at every time of day.
 
 ## What we checked
 
 On 30 December 2026, on scratch copies and with Google's format checker only:
 
-- Version 2 of the format accepts a colour setting on Wedge (gradient included) and on Horizon, and a list setting that
-  picks Duet's dial.
+- Version 2 of the format accepts a colour setting on Wedge (gradient included), on Horizon's icons and date, and on its
+  dot (with a transparent "off"), and a list setting that picks Duet's dial.
 - A face can have 20 settings, with 100 options each. A colour option holds at most 5 colours.
 - Wedge would use all 5: two for the orange gradient, two for night and one for the always-on digits. That leaves its
   near-black ink fixed, which is our choice and not a limit of the format.
