@@ -1,65 +1,64 @@
 # Customization: a plan for later
 
-Status: nothing is built, and nobody is working on it. Dre called it "just a nice to have" on 30 December 2026.
-Start only when Dre asks.
+Nothing here is built, and nobody is working on it. Dre called it "just a nice to have" on 30 December 2026, so start
+only when Dre asks.
 
-The wearer would touch and hold a face and edit it on the watch. A new installation should look exactly as the
-faces do today.
+The wearer would touch and hold a face and edit it on the watch. Today's designs stay the defaults.
 
 ## Order of work
 
-### 1. One colour setting on each face
-
-| Face | Now | Possible additions | How |
+| Step | Face | Setting | Colours to draw for Dre |
 |---|---|---|---|
-| Wedge | Orange and black | Lime, electric blue, red | A colour setting. The watch draws these colours itself. |
-| Duet | Green dial with gold | Burgundy, navy, black | A list setting that picks the dial picture. Each colour needs a day and a night picture from `make_art.py`. Gold, hands and the always-on view stay. |
-| Horizon | Peach accents | Two or three other accents | A colour setting for the icons and the date. The seconds dot and the centre cap need checking: the cap is a picture. |
+| 1 | Wedge | The paint colour. No new pictures needed. | Orange (now), lime, electric blue, red |
+| 2 | Duet | The dial. Each colour needs a day and a night picture. | Green (now), navy, burgundy, all with the same gold |
+| 3 | Horizon | The icons and the date. | Peach (now), ice blue, mint |
 
-Start with Wedge, because it needs no new pictures.
+On Horizon, the seconds dot and the matching centre cap stay orange by default, because Dre likes the dot. They could
+follow the chosen colour if it stays visible against every sky. The cap is a picture, so it would need a new one.
 
-### 2. One swappable spot on Horizon
+**Only if Dre asks:** a swappable reading on Horizon (notes below), other landscapes, or a choice of what the taps open.
 
-The middle spot shows our heart rate unless the wearer picks something else, such as sunset or the next calendar event.
-Steps, battery, weather and date stay fixed. Our own heart rate goes in the slot's `EMPTY` version, so the default
-keeps our icon and its tap.
+## For each face
 
-### Not planned
+1. Test the risky part on a scratch copy (see below).
+2. Draw the colours for day, night and always-on. **Dre picks before the design is built.**
+3. Build it on its own branch, with its own review. Set `Editable` to `true` in `watch_face_info.xml`.
+4. Check all of this on Wear OS 5 and on Dre's watch:
+   - The default looks the same as the version before.
+   - Samsung's editor shows the setting. Choosing, cancelling and going back to the default all work.
+   - The choice survives an update of the face. Never rename or reuse a setting's or option's `id` after release.
+   - Everything is readable by day, at night and in the always-on view.
+   - Taps still open the right apps.
+   - The format checker passes, and memory stays under 10 MB in the always-on view and 100 MB awake.
 
-- **Other landscapes for Horizon.** That is a new set of pictures for every time of day, so treat it as a design project.
-- **Photo backgrounds.** They need Wear OS 6, and these faces also support Wear OS 5.
-- **Moving or resizing readings.** Dre chose these layouts.
+**Passing the format checker doesn't prove that a face works.** Earlier faces passed it, then failed to load or showed
+the wrong thing on a real system.
 
-## What we know
+### The risky part of each
 
-Checked on 30 December 2026 with Google's format checker, on scratch copies of the three faces:
+- **Wedge:** try one extra colour first. The colour must change at once on both sides of the moving edge, and both
+  sides must stay readable. On Wear OS 5, a `Condition` inside the colour sets wasn't checked again after the face loaded.
+- **Duet:** memory, because of the extra pictures.
+- **Horizon:** the colour has to be readable against the date's dark ground and the valley at every time of day.
 
-- Version 2 of the format accepts a colour setting on Wedge (gradient included) and on Horizon, a list setting that
-  picks Duet's dial, and Horizon's swappable spot with our heart rate as its `EMPTY` version.
-- A face can have 20 settings, with 100 options each. A colour option holds at most **5 colours**. Wedge has exactly
-  5 that would change: two for the orange gradient, two for night, one for the always-on digits. Its near-black ink
-  has to stay fixed.
-- Built-in sources for a spot include sunrise and sunset, next event, world clock, date, steps, heart rate, battery and
-  unread notifications. **Weather isn't one of them**, so ours stays.
-- Memory isn't a concern: the faces use 0.5 to 10.5 MB of the 100 MB allowed while awake.
+## What we checked
 
-## What we don't know
+On 30 December 2026, on scratch copies and with Google's format checker only:
 
-**Passing the checker doesn't prove that a face works.** Earlier faces passed it and then failed to load, or showed
-the wrong thing, on a real system. Test these first, on Wear OS 5 and on Dre's watch:
+- Version 2 of the format accepts a colour setting on Wedge (gradient included) and on Horizon, and a list setting that
+  picks Duet's dial.
+- A face can have 20 settings, with 100 options each. A colour option holds at most 5 colours.
+- Wedge would use all 5: two for the orange gradient, two for night and one for the always-on digits. That leaves its
+  near-black ink fixed, which is our choice and not a limit of the format.
+- Before any of this, the most memory a face used was 4.0 MB in the always-on view (Wedge) and 10.5 MB awake (Horizon).
 
-1. Does a changed setting show at once inside Wedge's colour sets? On Wear OS 5, a `Condition` in there wasn't checked
-   again after the face loaded.
-2. Does Samsung's editor show our settings, on the watch and in the phone app?
-3. Does a chosen setting survive an update of the face?
-4. In Horizon's spot, does the right app open for both our heart rate and a swapped-in reading? Does the pale disc
-   under the finger come back? Does long text fit?
-5. Do the colours stay readable at night and in the always-on view?
+## Notes for a swappable reading on Horizon
 
-## How to run it
-
-1. Test the unknowns above on a scratch copy of Wedge.
-2. Draw the colours for all three faces, day, night and always-on. **Dre picks before anything is built.**
-3. Build one face per branch, each with its own review: Wedge, Duet, Horizon's colours, then Horizon's spot.
-4. For each face, set `Editable` to `true` in `watch_face_info.xml` and check that the default is unchanged: compare
-   captures with the version before.
+- Use the middle spot, where heart rate is. Everything else stays, including the full date on its own line.
+- Proposed: a complication slot whose `EMPTY` version draws our own heart rate. The checker accepts it, but it hasn't
+  been run.
+- Built-in sources include sunrise and sunset, next event, world clock and unread notifications. Weather isn't one.
+- Start with short readings.
+- Test a new installation, clearing the choice, and a source that has no data. These are three different cases.
+- The heart's tap area at (176, 262, 128, 72) must go away while another reading is there, so only one app opens.
+- If clearing, long text or taps don't work properly, keep today's heart rate and its tap.

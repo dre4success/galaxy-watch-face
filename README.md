@@ -50,6 +50,8 @@ python3 duet/make_face.py --sample STEP_COUNT=28412   # a test copy with fixed r
 
 `shared/` holds the icons, fonts and helpers that the faces have in common.
 
+Ideas for letting the wearer change colours are in [the customization plan](docs/customization.md). None are built yet.
+
 ## Install on the watch
 
 Menu names can differ a little between software versions.
