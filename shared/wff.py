@@ -131,14 +131,25 @@ OPENS = {
     "weather": "com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity",
     "battery": "com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity",
     "date": "CALENDAR",
+    "time": "ALARM",
 }
 assert not any("/." in target for target in OPENS.values())
 
 
 def tap(reading, x, y, w, h):
-    """An invisible area that opens the reading's app. Make it bigger than the icon, so a finger can hit it."""
-    return (f'<PartDraw {geo(x, y, w, h)}><Launch target="{OPENS[reading]}"/>'
-            f'<Rectangle x="0" y="0" width="{w}" height="{h}"><Fill color="#00000000"/></Rectangle></PartDraw>')
+    """An invisible area that opens the reading's app. Make it bigger than the icon, so a finger can hit it.
+
+    The watch flashes a pale disc wherever a tap opens something, and the format can't turn that off.
+    For a square, though, the disc is as wide as the square times its horizontal scale, which is
+    cos(90 degrees) = 0 once the square is turned on its side. So the area is a row of turned squares.
+    If a later version of the watch's software sizes the disc differently, the disc comes back; taps still work.
+    """
+    side = min(w, h)
+    count = -(-max(w, h) // side)
+    step = [round(i * (max(w, h) - side) / max(count - 1, 1)) for i in range(count)]
+    return "".join(f'<PartDraw {geo(x + (d if w > h else 0), y + (d if h > w else 0), side, side)} pivotX="0.5" pivotY="0.5" angle="90">'
+                   f'<Launch target="{OPENS[reading]}"/><Rectangle x="0" y="0" width="{side}" height="{side}">'
+                   '<Fill color="#00000000"/></Rectangle></PartDraw>' for d in step)
 
 
 def ambient(value):

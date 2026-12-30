@@ -153,7 +153,8 @@ hands = (hand(MINUTE, line(0, 0, 186, 9, "#050506"), line(0, 166, 186, 15, "#050
          + hand(HOUR, line(0, 0, 108, 14, "#FFFFFF"))
          + f'<PartDraw {FULL}><Ellipse x="236" y="236" width="8" height="8"><Fill color="#050506"/></Ellipse></PartDraw>')
 taps = (tap("heart", 8, 78, 104, 112) + tap("weather", 368, 78, 104, 112) + tap("steps", 8, 286, 104, 126)
-        + tap("battery", 368, 286, 104, 126) + choose([("charging", CHARGING, tap("date", 170, 418, 140, 62)), ("normal", None, tap("date", 170, 0, 140, 62))]))
+        + tap("battery", 368, 286, 104, 126) + tap("time", 126, 66, 228, 346)
+        + choose([("charging", CHARGING, tap("date", 170, 418, 140, 62)), ("normal", None, tap("date", 170, 0, 140, 62))]))
 awake = group("awake", ambient(0) + paint(PREVIOUS) + shade + paint(LAP, SLICE) + choose([
     # A lap later than the colours, so the dim readings never sit on what is left of the bright orange.
     ("night", f"({LAP} < 5) || ({LAP} > 18)", group("dim", readings("#DCD2C3"))), ("day", None, group("bright", readings("#FFFAF0")))]) + hands + taps)

@@ -7,7 +7,7 @@ with steps, battery, heart rate, weather and the date.
 - **Wedge**: big digits, repainted in a new colour each time the hands meet
 - **Horizon**: a valley whose sky follows the hour, with the weather beside the sun or moon
 
-Tap a reading to open its app. The taps open Samsung's own apps, so they suit a Galaxy Watch; `OPENS` in
+Tap a reading to open its app, or the digital time to open Alarms. The taps open Samsung's own apps, so they suit a Galaxy Watch; `OPENS` in
 `shared/wff.py` lists them. Taps don't work while the always-on view is showing.
 
 They use Watch Face Format version 2, so they need Wear OS 5 or later. There is no app code: each

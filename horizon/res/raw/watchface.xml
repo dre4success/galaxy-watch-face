@@ -1351,9 +1351,15 @@
 </Expressions>
 <Compare expression="moon">
 <Group name="sky" x="47" y="-15" width="240" height="240">
-<PartDraw x="86" y="78" width="146" height="90">
+<PartDraw x="86" y="78" width="90" height="90" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="146" height="90">
+<Rectangle x="0" y="0" width="90" height="90">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="142" y="78" width="90" height="90" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
+<Rectangle x="0" y="0" width="90" height="90">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
@@ -1363,9 +1369,15 @@
 <Group name="sky" x="120" y="120" width="240" height="240">
 <Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
 <Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
-<PartDraw x="74" y="74" width="122" height="118">
+<PartDraw x="74" y="74" width="118" height="118" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="122" height="118">
+<Rectangle x="0" y="0" width="118" height="118">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="78" y="74" width="118" height="118" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
+<Rectangle x="0" y="0" width="118" height="118">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
@@ -1375,9 +1387,15 @@
 <Group name="sky" x="120" y="120" width="240" height="240">
 <Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
 <Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
-<PartDraw x="78" y="20" width="138" height="137">
+<PartDraw x="78" y="20" width="137" height="137" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="138" height="137">
+<Rectangle x="0" y="0" width="137" height="137">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="79" y="20" width="137" height="137" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
+<Rectangle x="0" y="0" width="137" height="137">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
@@ -1387,36 +1405,108 @@
 <Group name="sky" x="120" y="120" width="240" height="240">
 <Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
 <Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
-<PartDraw x="24" y="20" width="138" height="137">
+<PartDraw x="24" y="20" width="137" height="137" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="138" height="137">
+<Rectangle x="0" y="0" width="137" height="137">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="25" y="20" width="137" height="137" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
+<Rectangle x="0" y="0" width="137" height="137">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
 </Group>
 </Default>
 </Condition>
-<PartDraw x="50" y="302" width="100" height="70">
+<PartDraw x="50" y="302" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="health://steps"/>
-<Rectangle x="0" y="0" width="100" height="70">
+<Rectangle x="0" y="0" width="82" height="82">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="330" y="302" width="100" height="70">
+<PartDraw x="68" y="302" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="health://steps"/>
+<Rectangle x="0" y="0" width="82" height="82">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="330" y="302" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="100" height="70">
+<Rectangle x="0" y="0" width="82" height="82">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="150" y="370" width="180" height="42">
+<PartDraw x="348" y="302" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="82" height="82">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="156" y="306" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="209" y="306" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="262" y="306" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="156" y="370" width="42" height="42" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="180" height="42">
+<Rectangle x="0" y="0" width="42" height="42">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="130" y="412" width="220" height="60">
+<PartDraw x="198" y="370" width="42" height="42" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="42" height="42">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="240" y="370" width="42" height="42" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="42" height="42">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="282" y="370" width="42" height="42" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="42" height="42">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="130" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
-<Rectangle x="0" y="0" width="220" height="60">
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="183" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="235" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="288" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>

@@ -1460,27 +1460,63 @@
 <Fill color="#050506"/>
 </Ellipse>
 </PartDraw>
-<PartDraw x="8" y="78" width="104" height="112">
+<PartDraw x="8" y="78" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="104" height="112">
+<Rectangle x="0" y="0" width="104" height="104">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="368" y="78" width="104" height="112">
+<PartDraw x="8" y="86" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="104" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="368" y="78" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="104" height="112">
+<Rectangle x="0" y="0" width="104" height="104">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="8" y="286" width="104" height="126">
+<PartDraw x="368" y="86" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
+<Rectangle x="0" y="0" width="104" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="8" y="286" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="health://steps"/>
-<Rectangle x="0" y="0" width="104" height="126">
+<Rectangle x="0" y="0" width="104" height="104">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="368" y="286" width="104" height="126">
+<PartDraw x="8" y="308" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="health://steps"/>
+<Rectangle x="0" y="0" width="104" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="368" y="286" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="104" height="126">
+<Rectangle x="0" y="0" width="104" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="368" y="308" width="104" height="104" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="104" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="126" y="66" width="228" height="228" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="228" height="228">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="126" y="184" width="228" height="228" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="228" height="228">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
@@ -1491,17 +1527,41 @@
 </Expression>
 </Expressions>
 <Compare expression="charging">
-<PartDraw x="170" y="418" width="140" height="62">
+<PartDraw x="170" y="418" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
-<Rectangle x="0" y="0" width="140" height="62">
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="209" y="418" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="248" y="418" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
 </Compare>
 <Default>
-<PartDraw x="170" y="0" width="140" height="62">
+<PartDraw x="170" y="0" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
-<Rectangle x="0" y="0" width="140" height="62">
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="209" y="0" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="248" y="0" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>

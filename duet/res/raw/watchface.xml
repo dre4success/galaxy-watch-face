@@ -649,33 +649,93 @@
 </Group>
 </Default>
 </Condition>
-<PartDraw x="22" y="118" width="92" height="78">
+<PartDraw x="22" y="118" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="92" height="78">
+<Rectangle x="0" y="0" width="78" height="78">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="366" y="118" width="92" height="78">
+<PartDraw x="36" y="118" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="78" height="78">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="366" y="118" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="92" height="78">
+<Rectangle x="0" y="0" width="78" height="78">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="24" y="196" width="108" height="108">
+<PartDraw x="380" y="118" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
+<Rectangle x="0" y="0" width="78" height="78">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="24" y="196" width="108" height="108" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="health://steps"/>
 <Rectangle x="0" y="0" width="108" height="108">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="348" y="196" width="108" height="108">
+<PartDraw x="24" y="222" width="108" height="108" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="health://steps"/>
+<Rectangle x="0" y="0" width="108" height="108">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="348" y="196" width="108" height="108" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
 <Rectangle x="0" y="0" width="108" height="108">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="140" y="412" width="200" height="54">
+<PartDraw x="348" y="222" width="108" height="108" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="108" height="108">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="130" y="332" width="80" height="80" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="80" height="80">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="200" y="332" width="80" height="80" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="80" height="80">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="270" y="332" width="80" height="80" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="ALARM"/>
+<Rectangle x="0" y="0" width="80" height="80">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="130" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
-<Rectangle x="0" y="0" width="200" height="54">
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="183" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="235" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="288" y="412" width="62" height="62" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="62" height="62">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>

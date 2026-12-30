@@ -164,8 +164,8 @@ def weather_tap(where):
     return in_sky(where, tap("weather", 120 + x, 120 + y, w, h), 120)
 
 
-taps = (everywhere(weather_tap) + tap("steps", 50, 302, 100, 70) + tap("battery", 330, 302, 100, 70)
-        + tap("heart", 150, 370, 180, 42) + tap("date", 130, 412, 220, 60))
+taps = (everywhere(weather_tap) + tap("steps", 50, 302, 100, 82) + tap("battery", 330, 302, 100, 82)
+        + tap("time", 156, 306, 168, 62) + tap("heart", 156, 370, 168, 42) + tap("date", 130, 412, 220, 62))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(C + 123, 66, WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.

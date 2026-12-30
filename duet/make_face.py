@@ -74,9 +74,9 @@ def look(name):
     return group(name, image("face_" + name, 0, 0, 480, 480) + readings(cream, accent) + digital(C + 155, 91, cream) + date + clock(name, DIAL))
 
 
-# The steps and battery areas take in their gauges too.
-taps = (tap("heart", 22, 118, 92, 78) + tap("weather", 366, 118, 92, 78) + tap("steps", 24, 196, 108, 108)
-        + tap("battery", 348, 196, 108, 108) + tap("date", 140, 412, 200, 54))
+# The steps and battery areas take in their gauges, and reach well below the numbers: real fingers land low.
+taps = (tap("heart", 22, 118, 92, 78) + tap("weather", 366, 118, 92, 78) + tap("steps", 24, 196, 108, 134)
+        + tap("battery", 348, 196, 108, 134) + tap("time", 130, 332, 220, 80) + tap("date", 130, 412, 220, 62))
 awake = group("awake", ambient(0) + choose([(n, LOOKS[n][0], look(n)) for n in LOOKS]) + taps)
 resting = group("alwaysOn", ambient(255) + image("face_always_on", 0, 0, 480, 480) + digital(C + 161, 90, "#95948A")
                 + clock("always_on", 1, second=False), alpha=0)
