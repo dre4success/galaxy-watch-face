@@ -95,11 +95,12 @@ stars = choose([("night", MOON, image("stars", 0, 0, 480, 480, body=transform("a
 
 # --- The hands fade where a reading sits, so a reading is never hidden.
 def hands(kind=""):
-    def geometry(length):
-        x, y = C - 10, C - length - 2
-        return f'{geo(x, y, 20, length + 20)} pivotX="0.5" pivotY="{(length + 2) / (length + 20):.5f}"'
-    clock = (f'<AnalogClock {FULL}><HourHand resource="hour{kind}" {geometry(127)}/>'
-             f'<MinuteHand resource="minute{kind}" {geometry(204)}/></AnalogClock>')
+    # Not the format's own clock element: its minute hand glides, so late in a minute it points at the next one while
+    # the digits still show this one. These step on the minute, together with the digits.
+    def hand(name, length, angle):
+        return group(name, transform("angle", angle) + image(name + kind, C - 10, C - length - 2, 20, length + 20),
+                     pivotX="0.5", pivotY="0.5")
+    clock = hand("hour", 127, "[HOUR_0_11] * 30 + [MINUTE] * 0.5") + hand("minute", 204, "[MINUTE] * 6")
     return clock + f'<PartImage {FULL} renderMode="MASK"><Image resource="fade{kind}"/></PartImage>'
 
 
