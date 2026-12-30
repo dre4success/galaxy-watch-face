@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_face.py. Change that file, not this one. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+<Metadata key="CLOCK_TYPE" value="DIGITAL"/>
+<Metadata key="PREVIEW_TIME" value="10:08:32"/>
+<Scene backgroundColor="#FF000000">
+<Condition>
+<Expressions>
+<Expression name="orange">
+<![CDATA[(((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) % 2 == 1) && (((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) > 4) && (((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) < 18)]]>
+</Expression>
+<Expression name="black">
+<![CDATA[(((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) % 2 == 0) && (((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) > 4) && (((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) < 18)]]>
+</Expression>
+<Expression name="nightOrange">
+<![CDATA[(((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) % 2 == 1) && ((((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) < 5) || (((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) + 21) % 22) > 17))]]>
+</Expression>
+</Expressions>
+<Compare expression="orange">
+<Group name="orange" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#F24A0E">
+<RadialGradient centerX="240" centerY="240" radius="240" colors="#FF7436 #F24A0E" positions="0 1"/>
+</Fill>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#0A0605"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#0A0605"/>
+</TimeText>
+</DigitalClock>
+</Group>
+</Compare>
+<Compare expression="black">
+<Group name="black" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#050506"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#F1EEE7"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#F1EEE7"/>
+</TimeText>
+</DigitalClock>
+</Group>
+</Compare>
+<Compare expression="nightOrange">
+<Group name="nightOrange" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#3A1206"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#FF7A45"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#FF7A45"/>
+</TimeText>
+</DigitalClock>
+</Group>
+</Compare>
+<Default>
+<Group name="nightBlack" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#050506"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#A39D92"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#A39D92"/>
+</TimeText>
+</DigitalClock>
+</Group>
+</Default>
+</Condition>
+<Group name="hand" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="([MINUTE] * 6)"/>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="240.00" startY="240.00" endX="240.00" endY="0.00">
+<Stroke color="#29000000" thickness="22" cap="BUTT"/>
+</Line>
+<Line startX="240.00" startY="240.00" endX="240.00" endY="0.00">
+<Stroke color="#29000000" thickness="14" cap="BUTT"/>
+</Line>
+<Line startX="240.00" startY="240.00" endX="240.00" endY="0.00">
+<Stroke color="#29000000" thickness="7" cap="BUTT"/>
+</Line>
+</PartDraw>
+</Group>
+<Condition>
+<Expressions>
+<Expression name="orange">
+<![CDATA[(floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) % 2 == 1) && (floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) > 4) && (floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) < 18)]]>
+</Expression>
+<Expression name="black">
+<![CDATA[(floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) % 2 == 0) && (floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) > 4) && (floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) < 18)]]>
+</Expression>
+<Expression name="nightOrange">
+<![CDATA[(floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) % 2 == 1) && ((floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) < 5) || (floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720) > 17))]]>
+</Expression>
+</Expressions>
+<Compare expression="orange">
+<Group name="orange" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#F24A0E">
+<RadialGradient centerX="240" centerY="240" radius="240" colors="#FF7436 #F24A0E" positions="0 1"/>
+</Fill>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#0A0605" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#0A0605"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#0A0605"/>
+</TimeText>
+</DigitalClock>
+<PartDraw x="0" y="0" width="480" height="480" renderMode="MASK">
+<Arc centerX="240" centerY="240" width="250" height="250" startAngle="0" endAngle="90">
+<Transform target="startAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5)"/>
+<Transform target="endAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5) + ((([MINUTE] * 6) - ([HOUR_0_11] * 30 + [MINUTE] * 0.5) + 360) % 360)"/>
+<Stroke color="#FFFFFF" thickness="250"/>
+</Arc>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="black">
+<Group name="black" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#050506"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#F1EEE7" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#F1EEE7"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#F1EEE7"/>
+</TimeText>
+</DigitalClock>
+<PartDraw x="0" y="0" width="480" height="480" renderMode="MASK">
+<Arc centerX="240" centerY="240" width="250" height="250" startAngle="0" endAngle="90">
+<Transform target="startAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5)"/>
+<Transform target="endAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5) + ((([MINUTE] * 6) - ([HOUR_0_11] * 30 + [MINUTE] * 0.5) + 360) % 360)"/>
+<Stroke color="#FFFFFF" thickness="250"/>
+</Arc>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="nightOrange">
+<Group name="nightOrange" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#3A1206"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#FF7A45" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#FF7A45"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#FF7A45"/>
+</TimeText>
+</DigitalClock>
+<PartDraw x="0" y="0" width="480" height="480" renderMode="MASK">
+<Arc centerX="240" centerY="240" width="250" height="250" startAngle="0" endAngle="90">
+<Transform target="startAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5)"/>
+<Transform target="endAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5) + ((([MINUTE] * 6) - ([HOUR_0_11] * 30 + [MINUTE] * 0.5) + 360) % 360)"/>
+<Stroke color="#FFFFFF" thickness="250"/>
+</Arc>
+</PartDraw>
+</Group>
+</Compare>
+<Default>
+<Group name="nightBlack" x="0" y="0" width="480" height="480">
+<PartDraw x="0" y="0" width="480" height="480">
+<Rectangle x="0" y="0" width="480" height="480">
+<Fill color="#050506"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="353.00" startY="44.28" endX="358.00" endY="35.62">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="466.00" startY="240.00" endX="476.00" endY="240.00">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="353.00" startY="435.72" endX="358.00" endY="444.38">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="466.00" endX="240.00" endY="476.00">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="435.72" endX="122.00" endY="444.38">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="14.00" startY="240.00" endX="4.00" endY="240.00">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+<Line startX="127.00" startY="44.28" endX="122.00" endY="35.62">
+<Stroke color="#A39D92" thickness="5" cap="ROUND"/>
+</Line>
+</PartDraw>
+<DigitalClock x="0" y="0" width="480" height="480">
+<TimeText format="hh" align="CENTER" x="0" y="56" width="480" height="200">
+<Font family="anton" size="184" color="#A39D92"/>
+</TimeText>
+<TimeText format="mm" align="CENTER" x="0" y="225" width="480" height="200">
+<Font family="anton" size="184" color="#A39D92"/>
+</TimeText>
+</DigitalClock>
+<PartDraw x="0" y="0" width="480" height="480" renderMode="MASK">
+<Arc centerX="240" centerY="240" width="250" height="250" startAngle="0" endAngle="90">
+<Transform target="startAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5)"/>
+<Transform target="endAngle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5) + ((([MINUTE] * 6) - ([HOUR_0_11] * 30 + [MINUTE] * 0.5) + 360) % 360)"/>
+<Stroke color="#FFFFFF" thickness="250"/>
+</Arc>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+<Group name="hand" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="([MINUTE] * 6)"/>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="240.00" startY="240.00" endX="240.00" endY="54.00">
+<Stroke color="#050506" thickness="9" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="74.00" endX="240.00" endY="54.00">
+<Stroke color="#050506" thickness="15" cap="ROUND"/>
+</Line>
+</PartDraw>
+</Group>
+<Group name="hand" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5)"/>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="240.00" startY="240.00" endX="240.00" endY="132.00">
+<Stroke color="#050506" thickness="21" cap="ROUND"/>
+</Line>
+</PartDraw>
+</Group>
+<Group name="hand" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="([MINUTE] * 6)"/>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="240.00" startY="240.00" endX="240.00" endY="54.00">
+<Stroke color="#FFFFFF" thickness="4" cap="ROUND"/>
+</Line>
+<Line startX="240.00" startY="74.00" endX="240.00" endY="54.00">
+<Stroke color="#FFFFFF" thickness="9" cap="ROUND"/>
+</Line>
+</PartDraw>
+</Group>
+<Group name="hand" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="([HOUR_0_11] * 30 + [MINUTE] * 0.5)"/>
+<PartDraw x="0" y="0" width="480" height="480">
+<Line startX="240.00" startY="240.00" endX="240.00" endY="132.00">
+<Stroke color="#FFFFFF" thickness="14" cap="ROUND"/>
+</Line>
+</PartDraw>
+</Group>
+<PartDraw x="0" y="0" width="480" height="480">
+<Ellipse x="236" y="236" width="8" height="8">
+<Fill color="#050506"/>
+</Ellipse>
+</PartDraw>
+</Scene>
+</WatchFace>
