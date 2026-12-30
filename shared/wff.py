@@ -96,13 +96,18 @@ def sky_icon(cx, cy, size, tint):
 _metrics = {}
 
 
-def text(content, cx, baseline, size, font, colour, spacing=0, width=240, extra=""):
-    """One centred line. The format centres text in a box, so work out the box from the baseline."""
+def rise(font, size):
+    """How far the middle of a line of text sits above its baseline. The format positions text by that middle."""
     if font not in _metrics:
         f = TTFont(FONTS / f"{font}.ttf")
         _metrics[font] = (f["hhea"].ascent + f["hhea"].descent) / 2 / f["head"].unitsPerEm
+    return _metrics[font] * size
+
+
+def text(content, cx, baseline, size, font, colour, spacing=0, width=240, extra=""):
+    """One centred line. The format centres text in a box, so work out the box from the baseline."""
     h = round(size * 1.6)
-    top = baseline - _metrics[font] * size - h / 2
+    top = baseline - rise(font, size) - h / 2
     gap = f' letterSpacing="{spacing}"' if spacing else ""
     return (f'<PartText {geo(cx - width / 2, top, width, h)} pivotX="0.5" pivotY="0.5">{extra}'
             f'<Text align="CENTER"><Font family="{font}" size="{size}" color="{colour}"{gap}>{content}</Font></Text></PartText>')
