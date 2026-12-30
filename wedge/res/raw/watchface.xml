@@ -1377,25 +1377,25 @@
 </Ellipse>
 </PartDraw>
 <PartDraw x="8" y="78" width="104" height="112">
-<Launch target="com.samsung.android.wear.shealth/.app.heartrate.view.HeartRateActivity"/>
+<Launch target="HEALTH_HEART_RATE"/>
 <Rectangle x="0" y="0" width="104" height="112">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
 <PartDraw x="368" y="78" width="104" height="112">
-<Launch target="com.samsung.android.watch.weather/.WeatherActivity"/>
+<Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
 <Rectangle x="0" y="0" width="104" height="112">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
 <PartDraw x="8" y="286" width="104" height="126">
-<Launch target="com.samsung.android.wear.shealth/.app.steps.view.StepsActivity"/>
+<Launch target="health://steps"/>
 <Rectangle x="0" y="0" width="104" height="126">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
 <PartDraw x="368" y="286" width="104" height="126">
-<Launch target="com.samsung.android.batterysavingsettings/.battery.view.BatteryMainActivity"/>
+<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
 <Rectangle x="0" y="0" width="104" height="126">
 <Fill color="#00000000"/>
 </Rectangle>

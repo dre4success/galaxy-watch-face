@@ -156,7 +156,7 @@ second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}
                '<Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
 
 # The weather's tap area travels with it: left, top, width and height from the middle of the sun or moon.
-WEATHER_TAP = {"moon": (-34, -42, 146, 90), "high": (-46, -46, 122, 118), "rising": (-42, -100, 138, 104), "setting": (-96, -100, 138, 104)}
+WEATHER_TAP = {"moon": (-34, -42, 146, 90), "high": (-46, -46, 122, 118), "rising": (-42, -100, 138, 137), "setting": (-96, -100, 138, 137)}
 
 
 def weather_tap(where):
