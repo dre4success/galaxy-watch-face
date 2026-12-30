@@ -1,0 +1,138 @@
+"""Pieces of Watch Face Format XML that more than one face uses.
+
+All faces are 480x480, the first Galaxy Watch Ultra's own resolution, so one unit is one pixel there.
+"""
+import pathlib
+import sys
+
+from fontTools.ttLib import TTFont
+
+SIZE = 480
+FULL = f'x="0" y="0" width="{SIZE}" height="{SIZE}"'
+FONTS = pathlib.Path(__file__).parent / "fonts"
+
+STEPS = 'numberFormat("#,##0", [STEP_COUNT])'
+HAS_HEART = "round([HEART_RATE]) > 0"
+HAS_WEATHER = "[WEATHER.IS_AVAILABLE]"
+NO_READING = "\u2013"
+
+# The 16 weather conditions, grouped by the icon that shows them. Order matters: the first match wins.
+SKY = [
+    ("none", "![WEATHER.IS_AVAILABLE] || ([WEATHER.CONDITION] == 0)"),
+    ("clear", "(([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]"),
+    ("clear_night", "([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)"),
+    ("partly", "([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]"),
+    ("partly_night", "[WEATHER.CONDITION] == 14"),
+    ("fog", "([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13)"),
+    ("rain", "([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12)"),
+    ("snow", "([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11)"),
+    ("thunder", "[WEATHER.CONDITION] == 9"),
+    ("sleet", "[WEATHER.CONDITION] == 10"),
+    ("wind", "[WEATHER.CONDITION] == 15"),
+    ("cloudy", None),
+]
+
+
+def esc(s):
+    return s.replace("&", "&amp;").replace("<", "&lt;").replace('"', "&quot;")
+
+
+def geo(x, y, w, h):
+    """Position and size. The format only takes whole numbers here, so round the edges."""
+    x0, y0 = round(x), round(y)
+    return f'x="{x0}" y="{y0}" width="{round(x + w) - x0}" height="{round(y + h) - y0}"'
+
+
+def transform(target, value):
+    return f'<Transform target="{target}" value="{esc(value)}"/>'
+
+
+def group(name, body, geometry=FULL, **attrs):
+    extra = "".join(f' {k}="{v}"' for k, v in attrs.items())
+    return f'<Group name="{name}" {geometry}{extra}>{body}</Group>'
+
+
+def choose(cases):
+    """cases: [(name, expression or None, xml)]. The one with None is used when nothing else matches."""
+    named = [c for c in cases if c[1]]
+    default = "".join(f"<Default>{c[2]}</Default>" for c in cases if not c[1])
+    names = "".join(f'<Expression name="{n}"><![CDATA[{e}]]></Expression>' for n, e, _ in named)
+    return (f"<Condition><Expressions>{names}</Expressions>"
+            + "".join(f'<Compare expression="{n}">{x}</Compare>' for n, _, x in named) + default + "</Condition>")
+
+
+def image(resource, x, y, w, h, tint=None, body=""):
+    colour = f' tintColor="{tint}"' if tint else ""
+    return f'<PartImage {geo(x, y, w, h)}{colour}><Image resource="{resource}"/>{body}</PartImage>'
+
+
+def icon(name, cx, cy, size, tint):
+    s = size * 26 / 24  # the pictures have a margin; see render_art.icons
+    return image("ic_" + name, cx - s / 2, cy - s / 2, s, s, tint)
+
+
+def battery_icon(cx, cy, size, tint):
+    """The pale battery with a solid one over it, cut off at the charge level."""
+    u, s = size / 24, size * 26 / 24
+    x, y = cx - s / 2, cy - s / 2
+    # Measured on the icon: empty is y=22.8, and a full charge reaches the cap.
+    level = "[BATTERY_PERCENT] / 100"
+    top = f"{u:.4f} * ([BATTERY_PERCENT] > 99 ? 1 : 23.8 - 18.6 * {level})"
+    solid = (f'<PartImage {geo(0, 0, s, s)} tintColor="{tint}"><Image resource="ic_battery"/></PartImage>'
+             f'<PartDraw {geo(0, 0, s, s)} renderMode="MASK">'
+             f'<Rectangle x="0" y="0" width="{s:.2f}" height="{s:.2f}">{transform("y", top)}<Fill color="#FFFFFF"/></Rectangle></PartDraw>')
+    return icon("battery_empty", cx, cy, size, tint) + group(
+        "charge", solid, geo(x, y, s, s))
+
+
+def sky_icon(cx, cy, size, tint):
+    return choose([(n, e, icon("sky_" + n, cx, cy, size, tint)) for n, e in SKY])
+
+
+_metrics = {}
+
+
+def text(content, cx, baseline, size, font, colour, spacing=0, width=240, extra=""):
+    """One centred line. The format centres text in a box, so work out the box from the baseline."""
+    if font not in _metrics:
+        f = TTFont(FONTS / f"{font}.ttf")
+        _metrics[font] = (f["hhea"].ascent + f["hhea"].descent) / 2 / f["head"].unitsPerEm
+    h = round(size * 1.6)
+    top = baseline - _metrics[font] * size - h / 2
+    gap = f' letterSpacing="{spacing}"' if spacing else ""
+    return (f'<PartText {geo(cx - width / 2, top, width, h)} pivotX="0.5" pivotY="0.5">{extra}'
+            f'<Text align="CENTER"><Font family="{font}" size="{size}" color="{colour}"{gap}>{content}</Font></Text></PartText>')
+
+
+def template(fmt, *expressions):
+    return f"<Template>{fmt}" + "".join(f'<Parameter expression="{esc(e)}"/>' for e in expressions) + "</Template>"
+
+
+def ambient(value):
+    return f'<Variant mode="AMBIENT" target="alpha" value="{value}"/>'
+
+
+# Fixed values for pictures and tests: make_face.py --sample
+SAMPLE = {
+    "[STEP_COUNT]": "8412", "[STEP_PERCENT]": "84", "[BATTERY_PERCENT]": "78", "[HEART_RATE]": "72",
+    "[WEATHER.IS_AVAILABLE]": "(1 == 1)", "[WEATHER.IS_DAY]": "(1 == 1)", "[WEATHER.CONDITION]": "14", "[WEATHER.TEMPERATURE]": "14",
+}
+
+
+def write(folder, scene, metadata):
+    """Writes watchface.xml. With --sample, live readings are replaced by fixed ones and it goes to the shared build folder instead."""
+    xml = ('<?xml version="1.0" encoding="utf-8"?>\n<!-- Written by make_face.py. Change that file, not this one. -->\n'
+           f'<WatchFace width="{SIZE}" height="{SIZE}" clipShape="CIRCLE">{metadata}<Scene backgroundColor="#FF000000">{scene}</Scene></WatchFace>\n')
+    out = pathlib.Path(folder) / "res/raw/watchface.xml"
+    if "--sample" in sys.argv:
+        values = dict(SAMPLE)
+        for pair in sys.argv[sys.argv.index("--sample") + 1:]:
+            k, v = pair.split("=", 1)
+            assert f"[{k}]" in values, k
+            values[f"[{k}]"] = v
+        for k, v in values.items():
+            xml = xml.replace(k, v)
+        out = pathlib.Path(folder).resolve().parent / f"build/{pathlib.Path(folder).resolve().name}-sample.xml"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(xml.replace("><", ">\n<"))
+    print(out)

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dre4success.duet"
+    android:versionCode="1"
+    android:versionName="0.1">
+    <!-- Watch Face Format version 2 (Wear OS 5, API 34) is the first with weather. -->
+    <uses-sdk android:minSdkVersion="34" android:targetSdkVersion="34" />
+    <uses-feature android:name="android.hardware.type.watch" />
+    <application android:label="@string/name" android:hasCode="false">
+        <meta-data android:name="com.google.android.wearable.standalone" android:value="true" />
+        <property android:name="com.google.wear.watchface.format.version" android:value="2" />
+    </application>
+</manifest>
