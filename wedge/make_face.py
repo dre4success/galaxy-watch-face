@@ -12,7 +12,7 @@ import pathlib
 LAP = "floor(([HOUR_0_23] * 60 + [MINUTE]) * 11 / 720)"
 PREVIOUS = f"(({LAP} + 21) % 22)"
 
-# Laps alternate orange and black. Laps 18 to 4 (19:38 to 5:27) use dimmer night colours.
+# Laps alternate orange and black. Laps 18 to 4 (19:39 to 5:27) use dimmer night colours.
 SETS = {
     "orange": ("({n} % 2 == 1) && ({n} > 4) && ({n} < 18)", "#F24A0E", "#0A0605"),
     "black": ("({n} % 2 == 0) && ({n} > 4) && ({n} < 18)", "#050506", "#F1EEE7"),
