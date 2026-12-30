@@ -141,17 +141,13 @@ def value(content, x, baseline, size, extra=""):
     return text(content, C + x, C + baseline, size, "arimo_600", WHITE, width=130, extra=extra)
 
 
-def heart(content, width):
-    # The heart and its number are centred together, so their places depend on the number's width.
-    left = -(25 + 8 + width) / 2
-    return icon("heart", C + left + 12.5, C + 152, 25, PEACH) + value(content, left + 33 + width / 2, 162, 29)
-
-
-beats = template("%s", "round([HEART_RATE])")
-panel = (icon("steps", C - 136, C + 82, 29, PEACH) + value(template("%s", STEPS), -136, 119.7, 27)
-         + battery_icon(C + 136, C + 82, 28, PEACH) + value(template("%s%%", "[BATTERY_PERCENT]"), 136, 119.2, 27)
-         + choose([("three", "round([HEART_RATE]) > 99", heart(beats, 48)), ("two", HAS_HEART, heart(beats, 32)), ("none", None, heart(NO_READING, 16))])
-         + text(f'<Upper>{template("%s · %s %s", "[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]")}</Upper>', C, C + 190, 22, "arimo_600", PEACH, .068))
+# Steps, heart rate and battery share one row, with steps and battery out at the edges. Time and date go below.
+EDGE = 157
+beats = value(template("%s", "round([HEART_RATE])"), 0, 80, 28)
+panel = (icon("steps", C - EDGE, C + 40, 30, PEACH) + value(template("%s", STEPS), -EDGE, 80, 28)
+         + icon("heart", C, C + 41, 26, PEACH) + choose([("some", HAS_HEART, beats), ("none", None, value(NO_READING, 0, 80, 28))])
+         + battery_icon(C + EDGE, C + 40, 29, PEACH) + value(template("%s%%", "[BATTERY_PERCENT]"), EDGE, 80, 28)
+         + text(f'<Upper>{template("%s · %s %s", "[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]")}</Upper>', C, C + 194, 22, "arimo_600", PEACH, .068))
 second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="235" y="18" width="10" height="10">'
                '<Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
 
@@ -164,10 +160,10 @@ def weather_tap(where):
     return in_sky(where, tap("weather", 120 + x, 120 + y, w, h), 120)
 
 
-taps = (everywhere(weather_tap) + tap("steps", 50, 302, 100, 82) + tap("battery", 330, 302, 100, 82)
-        + tap("time", 156, 306, 168, 62) + tap("heart", 156, 370, 168, 42) + tap("date", 130, 412, 220, 62))
+taps = (everywhere(weather_tap) + tap("steps", 30, 254, 104, 104) + tap("battery", 346, 254, 104, 104)
+        + tap("heart", 176, 262, 128, 72) + tap("time", 136, 334, 208, 64) + tap("date", 130, 398, 220, 76))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
-              + image("ticks", 0, 0, 480, 480) + digital(C + 123, 66, WHITE) + panel
+              + image("ticks", 0, 0, 480, 480) + digital(C + 150, 70, WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
               + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 120))
                          + choose([("old", OLD_WEATHER, fading_hands(AREA_OLD)), ("current", None, fading_hands(AREA))])),

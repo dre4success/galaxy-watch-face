@@ -171,7 +171,10 @@ def weather():
     }
 
 
-STEPS_BOX, BATTERY_BOX = (-180, 64, 86, 72, 12), (94, 64, 86, 72, 12)
+# Where the hands fade: x, y, width, height and corner, from the middle of the dial. The heart's box runs into
+# the time's, or a solid sliver of the hour hand would show between them.
+STEPS_BOX, BATTERY_BOX = (-207, 20, 100, 66, 10), (107, 20, 100, 66, 10)
+HEART_BOX, TIME_BOX = (-45, 26, 90, 84, 12), (-104, 94, 208, 106, 15)
 
 if __name__ == "__main__":
     white = "#fffcf1"
@@ -180,7 +183,7 @@ if __name__ == "__main__":
     art.update(stars=stars(), sun_glow=aura("sg", 106), moon_glow=aura("mg", 60), ticks=ticks(True), ticks_always_on=ticks(False),
                moon=svg(100, 100, "-25 -25 50 50", path("M11 -18A22 22 0 1 0 22 6A20 20 0 0 1 11 -18Z", "#fff8e2")),
                cap=cap(white, "#ff9873"), cap_always_on=cap("#aab0ba", "#aab0ba"),
-               fade=fade_mask("fm", [(-102, 69, 204, 130, 15), STEPS_BOX, BATTERY_BOX]),
+               fade=fade_mask("fm", [STEPS_BOX, HEART_BOX, BATTERY_BOX, TIME_BOX]),
                fade_always_on=fade_mask("fa", [(-102, 69, 204, 66, 15)]))
     for name, length, w in (("hour", 127, 14), ("minute", 204, 9)):
         art[name], art[name + "_always_on"] = hand(length, w, white), hand(length, w, "#aab0ba")
