@@ -8,7 +8,7 @@ here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
 from make_art import CLOUD_H, CLOUD_W, VALLEY_TOP  # noqa: E402
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, battery_icon, choose, geo,  # noqa: E402
-                 group, icon, image, template, text, transform, write)
+                 group, icon, image, tap, template, text, transform, write)
 
 C = 240
 NOW = "([HOUR_0_23] * 60 + [MINUTE])"      # minutes since midnight
@@ -155,13 +155,24 @@ panel = (icon("steps", C - 136, C + 82, 29, PEACH) + value(template("%s", STEPS)
 second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="235" y="18" width="10" height="10">'
                '<Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
 
+# The weather's tap area travels with it: left, top, width and height from the middle of the sun or moon.
+WEATHER_TAP = {"moon": (-34, -42, 146, 90), "high": (-46, -46, 122, 118), "rising": (-42, -100, 138, 104), "setting": (-96, -100, 138, 104)}
+
+
+def weather_tap(where):
+    x, y, w, h = WEATHER_TAP[where]
+    return in_sky(where, tap("weather", 120 + x, 120 + y, w, h), 120)
+
+
+taps = (everywhere(weather_tap) + tap("steps", 50, 302, 100, 70) + tap("battery", 330, 302, 100, 70)
+        + tap("heart", 150, 370, 180, 42) + tap("date", 130, 412, 220, 60))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(C + 123, 66, WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
-              + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 120)) 
+              + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 120))
                          + choose([("old", OLD_WEATHER, fading_hands(AREA_OLD)), ("current", None, fading_hands(AREA))])),
                         ("unknown", None, group("whole", hands()))])
-              + second + image("cap", C - 14, C - 14, 28, 28))
+              + second + image("cap", C - 14, C - 14, 28, 28) + taps)
 resting = group("alwaysOn", ambient(255) + image("ticks_always_on", 0, 0, 480, 480) + digital(C + 130, 77, "#AAB0BA")
                 + group("whole", hands("_always_on")) + image("cap_always_on", C - 14, C - 14, 28, 28), alpha=0)
 

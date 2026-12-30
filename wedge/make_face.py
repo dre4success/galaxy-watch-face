@@ -11,7 +11,7 @@ import sys
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, STEPS, ambient, battery_icon, choose, group, icon,  # noqa: E402
-                 rise, sky_icon, template, text, transform, write)
+                 rise, sky_icon, tap, template, text, transform, write)
 
 # The hands meet 22 times a day. "Lap" counts those meetings since midnight. Each lap paints
 # a new colour over the last one, so the screen always shows this lap over the previous lap.
@@ -145,9 +145,11 @@ hands = (hand(MINUTE, line(0, 0, 186, 9, "#050506"), line(0, 166, 186, 15, "#050
          + hand(MINUTE, line(0, 0, 186, 4, "#FFFFFF"), line(0, 166, 186, 9, "#FFFFFF"))
          + hand(HOUR, line(0, 0, 108, 14, "#FFFFFF"))
          + f'<PartDraw {FULL}><Ellipse x="236" y="236" width="8" height="8"><Fill color="#050506"/></Ellipse></PartDraw>')
+taps = (tap("heart", 8, 78, 104, 112) + tap("weather", 368, 78, 104, 112) + tap("steps", 8, 286, 104, 126)
+        + tap("battery", 368, 286, 104, 126) + tap("date", 170, 0, 140, 62))
 awake = group("awake", ambient(0) + paint(PREVIOUS) + shade + paint(LAP, SLICE) + choose([
     # A lap later than the colours, so the dim readings never sit on what is left of the bright orange.
-    ("night", f"({LAP} < 5) || ({LAP} > 18)", group("dim", readings("#DCD2C3"))), ("day", None, group("bright", readings("#FFFAF0")))]) + hands)
+    ("night", f"({LAP} < 5) || ({LAP} > 18)", group("dim", readings("#DCD2C3"))), ("day", None, group("bright", readings("#FFFAF0")))]) + hands + taps)
 
 
 # --- Always-on: the same idea in outlines on black, to light few pixels.

@@ -120,6 +120,24 @@ def template(fmt, *expressions):
     return f"<Template>{fmt}" + "".join(f'<Parameter expression="{esc(e)}"/>' for e in expressions) + "</Template>"
 
 
+# What a tap on each reading opens. These are the screens on a first Galaxy Watch Ultra with Wear OS 6.
+# The format's own shortcuts aren't enough: it has none for steps or weather, and its battery one opens
+# the main Settings page on this watch. If an app is missing, the watch offers it in the Play Store.
+OPENS = {
+    "steps": "com.samsung.android.wear.shealth/.app.steps.view.StepsActivity",
+    "heart": "com.samsung.android.wear.shealth/.app.heartrate.view.HeartRateActivity",
+    "weather": "com.samsung.android.watch.weather/.WeatherActivity",
+    "battery": "com.samsung.android.batterysavingsettings/.battery.view.BatteryMainActivity",
+    "date": "CALENDAR",
+}
+
+
+def tap(reading, x, y, w, h):
+    """An invisible area that opens the reading's app. Make it bigger than the icon, so a finger can hit it."""
+    return (f'<PartDraw {geo(x, y, w, h)}><Launch target="{OPENS[reading]}"/>'
+            f'<Rectangle x="0" y="0" width="{w}" height="{h}"><Fill color="#00000000"/></Rectangle></PartDraw>')
+
+
 def ambient(value):
     return f'<Variant mode="AMBIENT" target="alpha" value="{value}"/>'
 

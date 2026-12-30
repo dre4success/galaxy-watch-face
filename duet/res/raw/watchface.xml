@@ -649,6 +649,36 @@
 </Group>
 </Default>
 </Condition>
+<PartDraw x="22" y="118" width="92" height="78">
+<Launch target="com.samsung.android.wear.shealth/.app.heartrate.view.HeartRateActivity"/>
+<Rectangle x="0" y="0" width="92" height="78">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="366" y="118" width="92" height="78">
+<Launch target="com.samsung.android.watch.weather/.WeatherActivity"/>
+<Rectangle x="0" y="0" width="92" height="78">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="24" y="196" width="108" height="108">
+<Launch target="com.samsung.android.wear.shealth/.app.steps.view.StepsActivity"/>
+<Rectangle x="0" y="0" width="108" height="108">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="348" y="196" width="108" height="108">
+<Launch target="com.samsung.android.batterysavingsettings/.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="108" height="108">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="140" y="412" width="200" height="54">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="200" height="54">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
 </Group>
 <Group name="alwaysOn" x="0" y="0" width="480" height="480" alpha="0">
 <Variant mode="AMBIENT" target="alpha" value="255"/>

@@ -1337,6 +1337,89 @@
 <PartImage x="226" y="226" width="28" height="28">
 <Image resource="cap"/>
 </PartImage>
+<Condition>
+<Expressions>
+<Expression name="moon">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
+</Expression>
+<Expression name="high">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 448) && (([HOUR_0_23] * 60 + [MINUTE]) <= 992)]]>
+</Expression>
+<Expression name="rising">
+<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+</Expression>
+</Expressions>
+<Compare expression="moon">
+<Group name="sky" x="47" y="-15" width="240" height="240">
+<PartDraw x="86" y="78" width="146" height="90">
+<Launch target="com.samsung.android.watch.weather/.WeatherActivity"/>
+<Rectangle x="0" y="0" width="146" height="90">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="high">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartDraw x="74" y="74" width="122" height="118">
+<Launch target="com.samsung.android.watch.weather/.WeatherActivity"/>
+<Rectangle x="0" y="0" width="122" height="118">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="rising">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartDraw x="78" y="20" width="138" height="104">
+<Launch target="com.samsung.android.watch.weather/.WeatherActivity"/>
+<Rectangle x="0" y="0" width="138" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+</Group>
+</Compare>
+<Default>
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartDraw x="24" y="20" width="138" height="104">
+<Launch target="com.samsung.android.watch.weather/.WeatherActivity"/>
+<Rectangle x="0" y="0" width="138" height="104">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+<PartDraw x="50" y="302" width="100" height="70">
+<Launch target="com.samsung.android.wear.shealth/.app.steps.view.StepsActivity"/>
+<Rectangle x="0" y="0" width="100" height="70">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="330" y="302" width="100" height="70">
+<Launch target="com.samsung.android.batterysavingsettings/.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="100" height="70">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="150" y="370" width="180" height="42">
+<Launch target="com.samsung.android.wear.shealth/.app.heartrate.view.HeartRateActivity"/>
+<Rectangle x="0" y="0" width="180" height="42">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="130" y="412" width="220" height="60">
+<Launch target="CALENDAR"/>
+<Rectangle x="0" y="0" width="220" height="60">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
 </Group>
 <Group name="alwaysOn" x="0" y="0" width="480" height="480" alpha="0">
 <Variant mode="AMBIENT" target="alpha" value="255"/>

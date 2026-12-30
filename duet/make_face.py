@@ -7,7 +7,7 @@ here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
 from make_art import DIAL, ray_shapes  # noqa: E402
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, STEPS, ambient, battery_icon, choose, group, icon, image,  # noqa: E402
-                 sky_icon, template, text, transform, write)
+                 sky_icon, tap, template, text, transform, write)
 
 C = 240                # the screen's centre
 DIAL_Y = C - 65        # the dial's centre
@@ -74,7 +74,10 @@ def look(name):
     return group(name, image("face_" + name, 0, 0, 480, 480) + readings(cream, accent) + digital(C + 155, 91, cream) + date + clock(name, DIAL))
 
 
-awake = group("awake", ambient(0) + choose([(n, LOOKS[n][0], look(n)) for n in LOOKS]))
+# The steps and battery areas take in their gauges too.
+taps = (tap("heart", 22, 118, 92, 78) + tap("weather", 366, 118, 92, 78) + tap("steps", 24, 196, 108, 108)
+        + tap("battery", 348, 196, 108, 108) + tap("date", 140, 412, 200, 54))
+awake = group("awake", ambient(0) + choose([(n, LOOKS[n][0], look(n)) for n in LOOKS]) + taps)
 resting = group("alwaysOn", ambient(255) + image("face_always_on", 0, 0, 480, 480) + digital(C + 161, 90, "#95948A")
                 + clock("always_on", 1, second=False), alpha=0)
 

@@ -7,6 +7,9 @@ with steps, battery, heart rate, weather and the date.
 - **Wedge**: big digits, repainted in a new colour each time the hands meet
 - **Horizon**: a valley whose sky follows the hour, with the weather beside the sun or moon
 
+Tap a reading to open its app. The taps open Samsung's own apps, so they suit a Galaxy Watch; `OPENS` in
+`shared/wff.py` lists them. Taps don't work while the always-on view is showing.
+
 They use Watch Face Format version 2, so they need Wear OS 5 or later. There is no app code: each
 face is an XML file with pictures and fonts.
 
@@ -68,6 +71,10 @@ Menu names can differ a little between software versions.
    ```
 
 6. On the watch, touch and hold the current face. If the new one isn't there, swipe left to the end, tap **Add watch face** and pick it.
+
+**If `adb pair` says "protocol fault (couldn't read status message)"**, macOS may be blocking `adb` from the local network.
+In **System Settings > Privacy & Security > Local Network** on the Mac, turn on your terminal app and reopen it. Then run
+`adb kill-server` and pair again with a new code. Keep the watch's screen on, because its Wi-Fi sleeps with it.
 
 If `adb` isn't found, it's in `platform-tools` inside the SDK folder. When you're done, turn off **Wireless debugging** and
 **Turn off automatic Wi-Fi** again, because they use battery.
