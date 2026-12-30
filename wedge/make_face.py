@@ -10,7 +10,7 @@ import sys
 
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
-from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, STEPS, ambient, battery_icon, choose, group, icon,  # noqa: E402
+from wff import (CHARGING, FULL, HAS_HEART, HAS_WEATHER, NO_READING, STEPS, ambient, battery_icon, choose, group, icon,  # noqa: E402
                  rise, sky_icon, tap, template, text, transform, write)
 
 # The hands meet 22 times a day. "Lap" counts those meetings since midnight. Each lap paints
@@ -49,7 +49,9 @@ def digits(ink, outline=None):
         content = template("%s", value)
         if outline:
             content = f'<Outline width="3.5" color="{outline}">{content}</Outline>'
-        return text(content, 240, baseline, 184, "anton", ink, width=480)
+        # Don't rename this font back to "anton". On Dre's Galaxy Watch Ultra, this app drew that name in the
+        # default font, even after a reinstall. The same file works there under another font or app name.
+        return text(content, 240, baseline, 184, "anton_regular", ink, width=480)
     hour = choose([("is24", "[IS_24_HOUR_MODE]", row("[HOUR_0_23_Z]", 235)), ("is12", None, row("[HOUR_1_12]", 235))])
     return hour + row("[MINUTE_Z]", 403)
 
@@ -69,9 +71,12 @@ def layer(name, mask=""):
     if name == "orange":
         fill = (f'<Fill color="{ground}"><RadialGradient centerX="240" centerY="240" radius="240" '
                 'colors="#FF7436 #F24A0E" positions="0 1"/></Fill>')
-    # Hour marks only where no reading sits.
-    marks = "".join(line(h * 30, 226, 236, 5, ink) for h in (1, 3, 5, 6, 7, 9, 11))
-    return group(name, f"<PartDraw {FULL}><Rectangle {FULL}>{fill}</Rectangle></PartDraw><PartDraw {FULL}>{marks}</PartDraw>"
+    # Hour marks only where no reading sits. The one at 6 fades out while the date is there. A
+    # Condition here, inside the colour sets, isn't checked again after the face loads on Wear OS 5.
+    def marks(*hours):
+        return f"<PartDraw {FULL}>{''.join(line(h * 30, 226, 236, 5, ink) for h in hours)}</PartDraw>"
+    return group(name, f"<PartDraw {FULL}><Rectangle {FULL}>{fill}</Rectangle></PartDraw>"
+                 + marks(1, 3, 5, 7, 9, 11) + group("six", transform("alpha", f"{CHARGING} ? 0 : 255") + marks(6))
                  + digits(ink) + mask)
 
 
@@ -128,7 +133,9 @@ def readings(c):
     charge = "[BATTERY_PERCENT] > 99 ? 78 : ([BATTERY_PERCENT] > 9 ? 62 : 46)"
     # The arrow for old weather is raised, so the tip of the minute hand passes under it.
     pulse, weather = icon("heart", 40, 20, ICON, c), sky_icon(40, 20, ICON, c, arrow_y=-6)
-    return (rim(0, c, f'<Upper>{template("%s %s", "[DAY_OF_WEEK_S]", "[DAY]")}</Upper>')
+    date = f'<Upper>{template("%s %s", "[DAY_OF_WEEK_S]", "[DAY]")}</Upper>'
+    # While charging, the watch covers 12 o'clock with its own symbol, so the date moves to 6 o'clock.
+    return (choose([("charging", CHARGING, rim(180, c, date)), ("normal", None, rim(0, c, date))])
             + choose([("known", HAS_WEATHER, rim(60, c, template("%s\u00b0", "[WEATHER.TEMPERATURE]"),
                                                  f"({sky}) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)", weather)),
                       ("unknown", None, rim(60, c, NO_READING, "14", weather))])
@@ -146,7 +153,7 @@ hands = (hand(MINUTE, line(0, 0, 186, 9, "#050506"), line(0, 166, 186, 15, "#050
          + hand(HOUR, line(0, 0, 108, 14, "#FFFFFF"))
          + f'<PartDraw {FULL}><Ellipse x="236" y="236" width="8" height="8"><Fill color="#050506"/></Ellipse></PartDraw>')
 taps = (tap("heart", 8, 78, 104, 112) + tap("weather", 368, 78, 104, 112) + tap("steps", 8, 286, 104, 126)
-        + tap("battery", 368, 286, 104, 126) + tap("date", 170, 0, 140, 62))
+        + tap("battery", 368, 286, 104, 126) + choose([("charging", CHARGING, tap("date", 170, 418, 140, 62)), ("normal", None, tap("date", 170, 0, 140, 62))]))
 awake = group("awake", ambient(0) + paint(PREVIOUS) + shade + paint(LAP, SLICE) + choose([
     # A lap later than the colours, so the dim readings never sit on what is left of the bright orange.
     ("night", f"({LAP} < 5) || ({LAP} > 18)", group("dim", readings("#DCD2C3"))), ("day", None, group("bright", readings("#FFFAF0")))]) + hands + taps)

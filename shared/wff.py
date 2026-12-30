@@ -14,6 +14,7 @@ FONTS = pathlib.Path(__file__).parent / "fonts"
 STEPS = 'numberFormat("#,##0", [STEP_COUNT])'
 HAS_HEART = "round([HEART_RATE]) > 0"
 HAS_WEATHER = "[WEATHER.IS_AVAILABLE]"
+CHARGING = "[BATTERY_CHARGING_STATUS]"
 # The last update failed, but the watch still has the reading before it.
 OLD_WEATHER = "[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]"
 NO_READING = "\u2013"
@@ -148,7 +149,7 @@ def ambient(value):
 # Don't use a "? :" choice as a sample temperature. It would land inside the condition of another one,
 # which stops the face loading on Wear OS 5 even though Google's checker accepts it.
 SAMPLE = {
-    "[STEP_COUNT]": "8412", "[STEP_PERCENT]": "84", "[BATTERY_PERCENT]": "78", "[HEART_RATE]": "72",
+    "[STEP_COUNT]": "8412", "[STEP_PERCENT]": "84", "[BATTERY_PERCENT]": "78", "[BATTERY_CHARGING_STATUS]": "(1 == 0)", "[HEART_RATE]": "72",
     "[WEATHER.IS_AVAILABLE]": "(1 == 1)", "[WEATHER.IS_ERROR]": "(1 == 0)", "[WEATHER.IS_DAY]": "(1 == 1)", "[WEATHER.CONDITION]": "14", "[WEATHER.TEMPERATURE]": "14",
 }
 

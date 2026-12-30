@@ -4,7 +4,7 @@ All fonts are free to bundle, under the SIL Open Font License 1.1.
 |---|---|---|
 | `tinos.ttf` | Tinos Regular | Duet's digital time |
 | `arimo_550.ttf`, `arimo_600.ttf`, `arimo_700.ttf` | Arimo, fixed at weights 550, 600 and 700 | Dates, readings, and Horizon's digital time |
-| `anton.ttf` | Anton Regular | Wedge's big digits |
+| `anton_regular.ttf` | Anton Regular | Wedge's big digits |
 | `barlow_condensed_600.ttf` | Barlow Condensed SemiBold | Wedge's edge readings |
 | `Gelasio.ttf` | Gelasio | The numerals in Duet's dial picture |
 
