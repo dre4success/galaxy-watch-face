@@ -63,7 +63,7 @@ def sky_reading(where):
     # text x, baseline, size, colour | cloud x, y, scale, colour | arrow x, y
     (tx, ty, ts, tc), (cx, cy, k, cc), (ax, ay) = {
         "moon": ((58, 9, 36, "#FFF8E2"), (-12, 20, .85, "#8F9CC4"), (102, -4)),
-        "high": ((2, 11, 31, "#3A2308"), (36, 34, 1, "#F3F6FA"), (-42, -32)),
+        "high": ((2, 11, 31, "#3A2308"), (36, 34, 1, "#F3F6FA"), (0, -22)),
         "rising": ((0, -46, 34, "#FFF8E2"), (62, -54, .85, "#FFE9D6"), (0, -82)),
         "setting": ((0, -46, 34, "#FFF8E2"), (-62, -54, .85, "#FFE9D6"), (0, -82)),
     }[where]
@@ -73,7 +73,7 @@ def sky_reading(where):
     w, h = CLOUD_W * k, CLOUD_H * k
     return (text(template("%s\u00b0", "[WEATHER.TEMPERATURE]"), o + tx, o + ty, ts, "arimo_600" if where == "moon" else "arimo_700", tc, width=110, extra=squeeze)
             + choose([(f"c{code}", f"[WEATHER.CONDITION] == {code}", image("cloud_" + pictures.get(n, n), o + cx - w / 2, o + cy - h / 2, w, h, cc)) for n, code in CLOUDS])
-            + choose([("old", OLD_WEATHER, icon("stale", o + ax, o + ay, 15, "#FFF8E2"))]))
+            + choose([("old", OLD_WEATHER, icon("stale", o + ax, o + ay, 15, tc))]))
 
 
 def light(where, known):
@@ -103,9 +103,15 @@ def hands(kind=""):
     return clock + f'<PartImage {FULL} renderMode="MASK"><Image resource="fade{kind}"/></PartImage>'
 
 
-def zone(where, outside):
-    """The area round the temperature, as a mask: the area itself, or everything but the area."""
-    x, y, w, h, r = {"moon": (26, -22, 64, 38, 10), "high": (-37, -37, 74, 74, 37)}.get(where, (-32, -76, 64, 36, 10))
+# The area round the temperature as x, y, width, height, corner. With an old reading it also takes in
+# the arrow, which is beside the number at night and above it by day. On a high sun both fit inside.
+AREA = {"moon": (26, -22, 64, 38, 10), "high": (-37, -37, 74, 74, 37), "rising": (-32, -76, 64, 36, 10), "setting": (-32, -76, 64, 36, 10)}
+AREA_OLD = {"moon": (26, -22, 86, 38, 10), "high": AREA["high"], "rising": (-32, -93, 64, 53, 10), "setting": (-32, -93, 64, 53, 10)}
+
+
+def zone(where, area, outside):
+    """A mask: the area itself, or everything but the area."""
+    x, y, w, h, r = area[where]
     paint, o, edge = '<Fill color="#FFFFFF"/>', 480, 0
     if outside:
         # An outline 400 thick, whose inner edge is the edge of the area.
@@ -118,9 +124,11 @@ def zone(where, outside):
             f'{transform("y", f"{C - o} + {SUN_Y}")}{shape}</PartDraw>')
 
 
-def fading_hands(where):
-    return (group("clear", group("whole", hands()) + zone(where, True))
-            + group("faint", group("whole", hands()) + zone(where, False), alpha=36))
+def fading_hands(area):
+    def fade(where):
+        return (group("clear", group("whole", hands()) + zone(where, area, True))
+                + group("faint", group("whole", hands()) + zone(where, area, False), alpha=36))
+    return everywhere(fade)
 
 
 def digital(baseline, size, colour):
@@ -150,7 +158,8 @@ second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(C + 123, 66, WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
-              + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 120)) + everywhere(fading_hands)),
+              + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 120)) 
+                         + choose([("old", OLD_WEATHER, fading_hands(AREA_OLD)), ("current", None, fading_hands(AREA))])),
                         ("unknown", None, group("whole", hands()))])
               + second + image("cap", C - 14, C - 14, 28, 28))
 resting = group("alwaysOn", ambient(255) + image("ticks_always_on", 0, 0, 480, 480) + digital(C + 130, 77, "#AAB0BA")

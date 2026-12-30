@@ -12,31 +12,64 @@ face is an XML file with pictures and fonts.
 
 ## Build
 
+You need:
+
+- The Android SDK with build-tools 36.1.0, platform 34 and platform-tools (for `adb`). The script looks in
+  `~/Library/Android/sdk`; set `ANDROID_HOME` if yours is somewhere else.
+- A JDK, because the signing tool runs on Java.
+- Android's usual debug key. Android Studio makes one the first time it builds an app. This makes one only if it's missing:
+
+```sh
+mkdir -p ~/.android
+[ -f ~/.android/debug.keystore ] || keytool -genkeypair -keystore ~/.android/debug.keystore \
+  -storepass android -keypass android -alias androiddebugkey \
+  -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
+```
+
+Keep that key. The watch only accepts an update signed with the same key as the copy it already has.
+
 ```sh
 tools/build-apk.sh duet      # writes duet/build/duet.apk
+tools/build-apk.sh wedge     # writes wedge/build/wedge.apk
+tools/build-apk.sh horizon   # writes horizon/build/horizon.apk
 ```
 
-This needs the Android SDK with build-tools 36.1.0 and platform 34.
+## Change a face
 
-To change a face, edit its Python files, not the XML or pictures they write:
+Edit a face's Python files, not the XML or pictures they write. This needs Python 3 with the `pillow` and
+`fonttools` packages, and Google Chrome for drawing the pictures. For Duet:
 
 ```sh
-python3 duet/make_art.py     # pictures, drawn with Chrome (needs Pillow)
-python3 duet/make_face.py    # res/raw/watchface.xml (needs fonttools)
+python3 duet/make_art.py     # pictures
+python3 duet/make_face.py    # duet/res/raw/watchface.xml
+python3 duet/make_face.py --sample STEP_COUNT=28412   # a test copy with fixed readings: build/duet-sample.xml
 ```
 
-`make_face.py --sample STEP_COUNT=28412` writes a test copy with fixed readings to `build/`.
 `shared/` holds the icons, fonts and helpers that the faces have in common.
 
 ## Install on the watch
 
-The watch and the Mac must be on the same Wi-Fi.
+Menu names can differ a little between software versions.
 
-1. On the watch, open **Settings > About watch > Software information** and tap **Software version** until developer mode turns on.
-2. In **Settings > Developer options**, turn on **ADB debugging**, then **Wireless debugging**.
-3. Tap **Pair new device**. On the Mac, run `adb pair <address shown> <code shown>`.
-4. Go back one screen. It shows a different port. Run `adb connect <address shown>`.
-5. Run `adb -s <that address> install -r duet/build/duet.apk`.
-6. Hold a finger on the current watch face and pick the new one from the list.
+1. Put the watch on the same Wi-Fi as the computer: **Settings > Connection > Wi-Fi**.
+2. Open **Settings > About watch > Software** and tap **Software version** 5 times. **Developer options** now appears in Settings.
+3. In **Developer options**, turn on **ADB debugging**, **Wireless debugging** and **Turn off automatic Wi-Fi**. Allow debugging on this network if the watch asks.
+4. Open **Wireless debugging > Pair new device**. It shows a code, and an address with the **pairing port**. On the computer:
 
-Turn wireless debugging off afterwards, because it uses battery.
+   ```sh
+   adb pair IP:PAIRING_PORT CODE
+   ```
+
+5. Go back to the main **Wireless debugging** screen. It shows the same address with a different port, the **connection port**. Use that one from here on:
+
+   ```sh
+   adb connect IP:CONNECTION_PORT
+   adb -s IP:CONNECTION_PORT install -r duet/build/duet.apk
+   ```
+
+6. On the watch, touch and hold the current face. If the new one isn't there, swipe left to the end, tap **Add watch face** and pick it.
+
+If `adb` isn't found, it's in `platform-tools` inside the SDK folder. When you're done, turn off **Wireless debugging** and
+**Turn off automatic Wi-Fi** again, because they use battery.
+
+Pairing steps are from [Samsung's guide](https://developer.samsung.com/health/sensor/guide/connect-watch.html).
