@@ -1,0 +1,1217 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Written by make_face.py. Change that file, not this one. -->
+<WatchFace width="480" height="480" clipShape="CIRCLE">
+<Metadata key="CLOCK_TYPE" value="ANALOG"/>
+<Metadata key="PREVIEW_TIME" value="10:08:32"/>
+<Scene backgroundColor="#FF000000">
+<Group name="awake" x="0" y="0" width="480" height="480">
+<Variant mode="AMBIENT" target="alpha" value="0"/>
+<Condition>
+<Expressions>
+<Expression name="dawning">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 240) && (([HOUR_0_23] * 60 + [MINUTE]) < 360)]]>
+</Expression>
+<Expression name="morning">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 360) && (([HOUR_0_23] * 60 + [MINUTE]) < 480)]]>
+</Expression>
+<Expression name="day">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 480) && (([HOUR_0_23] * 60 + [MINUTE]) < 900)]]>
+</Expression>
+<Expression name="evening">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 900) && (([HOUR_0_23] * 60 + [MINUTE]) < 1080)]]>
+</Expression>
+<Expression name="nightfall">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1080) && (([HOUR_0_23] * 60 + [MINUTE]) < 1200)]]>
+</Expression>
+</Expressions>
+<Compare expression="dawning">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_night"/>
+</PartImage>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_dawn"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 240) / 120, 0, 255)"/>
+</PartImage>
+</Compare>
+<Compare expression="morning">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_dawn"/>
+</PartImage>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_day"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 360) / 120, 0, 255)"/>
+</PartImage>
+</Compare>
+<Compare expression="day">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_day"/>
+</PartImage>
+</Compare>
+<Compare expression="evening">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_day"/>
+</PartImage>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_dusk"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 900) / 180, 0, 255)"/>
+</PartImage>
+</Compare>
+<Compare expression="nightfall">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_dusk"/>
+</PartImage>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_night"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 1080) / 120, 0, 255)"/>
+</PartImage>
+</Compare>
+<Default>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="sky_night"/>
+</PartImage>
+</Default>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="night">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
+</Expression>
+<Expression name="twilight">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 420) || (([HOUR_0_23] * 60 + [MINUTE]) > 960)]]>
+</Expression>
+</Expressions>
+<Compare expression="night">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="stars"/>
+<Transform target="alpha" value="230"/>
+</PartImage>
+</Compare>
+<Compare expression="twilight">
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="stars"/>
+<Transform target="alpha" value="107 * (clamp((420 - ([HOUR_0_23] * 60 + [MINUTE])) / 30, 0, 1) + clamp((([HOUR_0_23] * 60 + [MINUTE]) - 960) / 60, 0, 1))"/>
+</PartImage>
+</Compare>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="known">
+<![CDATA[[WEATHER.IS_AVAILABLE]]]>
+</Expression>
+</Expressions>
+<Compare expression="known">
+<Condition>
+<Expressions>
+<Expression name="moon">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
+</Expression>
+<Expression name="high">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 448) && (([HOUR_0_23] * 60 + [MINUTE]) <= 992)]]>
+</Expression>
+<Expression name="rising">
+<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+</Expression>
+</Expressions>
+<Compare expression="moon">
+<Group name="sky" x="47" y="-15" width="240" height="240">
+<PartImage x="60" y="60" width="120" height="120">
+<Image resource="moon_glow"/>
+</PartImage>
+<PartImage x="95" y="95" width="50" height="50">
+<Image resource="moon"/>
+</PartImage>
+</Group>
+</Compare>
+<Compare expression="high">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartImage x="14" y="14" width="212" height="212">
+<Image resource="sun_glow"/>
+</PartImage>
+<PartDraw x="83" y="83" width="74" height="74">
+<Ellipse x="0" y="0" width="74" height="74">
+<Fill color="#FFF3C5"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="rising">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartImage x="14" y="14" width="212" height="212">
+<Image resource="sun_glow"/>
+</PartImage>
+<PartDraw x="83" y="83" width="74" height="74">
+<Ellipse x="0" y="0" width="74" height="74">
+<Fill color="#FFF3C5"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Compare>
+<Default>
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartImage x="14" y="14" width="212" height="212">
+<Image resource="sun_glow"/>
+</PartImage>
+<PartDraw x="83" y="83" width="74" height="74">
+<Ellipse x="0" y="0" width="74" height="74">
+<Fill color="#FFF3C5"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+</Compare>
+<Default>
+<Condition>
+<Expressions>
+<Expression name="moon">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
+</Expression>
+<Expression name="high">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 448) && (([HOUR_0_23] * 60 + [MINUTE]) <= 992)]]>
+</Expression>
+<Expression name="rising">
+<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+</Expression>
+</Expressions>
+<Compare expression="moon">
+<Group name="sky" x="47" y="-15" width="240" height="240">
+<PartImage x="60" y="60" width="120" height="120">
+<Image resource="moon_glow"/>
+</PartImage>
+<PartImage x="95" y="95" width="50" height="50">
+<Image resource="moon"/>
+</PartImage>
+</Group>
+</Compare>
+<Compare expression="high">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartImage x="14" y="14" width="212" height="212">
+<Image resource="sun_glow"/>
+</PartImage>
+<PartDraw x="95" y="95" width="50" height="50">
+<Ellipse x="0" y="0" width="50" height="50">
+<Fill color="#FFF3C5"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="rising">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartImage x="14" y="14" width="212" height="212">
+<Image resource="sun_glow"/>
+</PartImage>
+<PartDraw x="95" y="95" width="50" height="50">
+<Ellipse x="0" y="0" width="50" height="50">
+<Fill color="#FFF3C5"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Compare>
+<Default>
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartImage x="14" y="14" width="212" height="212">
+<Image resource="sun_glow"/>
+</PartImage>
+<PartDraw x="95" y="95" width="50" height="50">
+<Ellipse x="0" y="0" width="50" height="50">
+<Fill color="#FFF3C5"/>
+</Ellipse>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+</Default>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="dawning">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 240) && (([HOUR_0_23] * 60 + [MINUTE]) < 360)]]>
+</Expression>
+<Expression name="morning">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 360) && (([HOUR_0_23] * 60 + [MINUTE]) < 480)]]>
+</Expression>
+<Expression name="day">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 480) && (([HOUR_0_23] * 60 + [MINUTE]) < 900)]]>
+</Expression>
+<Expression name="evening">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 900) && (([HOUR_0_23] * 60 + [MINUTE]) < 1080)]]>
+</Expression>
+<Expression name="nightfall">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1080) && (([HOUR_0_23] * 60 + [MINUTE]) < 1200)]]>
+</Expression>
+</Expressions>
+<Compare expression="dawning">
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_night"/>
+</PartImage>
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_dawn"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 240) / 120, 0, 255)"/>
+</PartImage>
+</Compare>
+<Compare expression="morning">
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_dawn"/>
+</PartImage>
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_day"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 360) / 120, 0, 255)"/>
+</PartImage>
+</Compare>
+<Compare expression="day">
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_day"/>
+</PartImage>
+</Compare>
+<Compare expression="evening">
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_day"/>
+</PartImage>
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_dusk"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 900) / 180, 0, 255)"/>
+</PartImage>
+</Compare>
+<Compare expression="nightfall">
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_dusk"/>
+</PartImage>
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_night"/>
+<Transform target="alpha" value="clamp(255 * (([HOUR_0_23] * 60 + [MINUTE]) - 1080) / 120, 0, 255)"/>
+</PartImage>
+</Compare>
+<Default>
+<PartImage x="0" y="150" width="480" height="330">
+<Image resource="valley_night"/>
+</PartImage>
+</Default>
+</Condition>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="ticks"/>
+</PartImage>
+<Condition>
+<Expressions>
+<Expression name="is24">
+<![CDATA[[IS_24_HOUR_MODE]]]>
+</Expression>
+</Expressions>
+<Compare expression="is24">
+<PartText x="90" y="287" width="300" height="106" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="66" color="#FFFCF1" letterSpacing="-0.035">
+<Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/>
+<Parameter expression="[MINUTE_Z]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Compare>
+<Default>
+<PartText x="90" y="287" width="300" height="106" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="66" color="#FFFCF1" letterSpacing="-0.035">
+<Template>%s:%s<Parameter expression="[HOUR_1_12]"/>
+<Parameter expression="[MINUTE_Z]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Default>
+</Condition>
+<PartImage x="88" y="306" width="32" height="32" tintColor="#FFCEAA">
+<Image resource="ic_steps"/>
+</PartImage>
+<PartText x="39" y="329" width="130" height="43" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="27" color="#FFFCF1">
+<Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+<PartImage x="361" y="307" width="30" height="30" tintColor="#FFCEAA">
+<Image resource="ic_battery_empty"/>
+</PartImage>
+<Group name="charge" x="361" y="307" width="30" height="30">
+<PartImage x="0" y="0" width="30" height="30" tintColor="#FFCEAA">
+<Image resource="ic_battery"/>
+</PartImage>
+<PartDraw x="0" y="0" width="30" height="30" renderMode="MASK">
+<Rectangle x="0" y="0" width="30.33" height="30.33">
+<Transform target="y" value="1.1667 * ([BATTERY_PERCENT] > 99 ? 1 : 23.8 - 18.6 * [BATTERY_PERCENT] / 100)"/>
+<Fill color="#FFFFFF"/>
+</Rectangle>
+</PartDraw>
+</Group>
+<PartText x="311" y="328" width="130" height="43" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="27" color="#FFFCF1">
+<Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="three">
+<![CDATA[round([HEART_RATE]) > 99]]>
+</Expression>
+<Expression name="two">
+<![CDATA[round([HEART_RATE]) > 0]]>
+</Expression>
+</Expressions>
+<Compare expression="three">
+<PartImage x="198" y="378" width="28" height="28" tintColor="#FFCEAA">
+<Image resource="ic_heart"/>
+</PartImage>
+<PartText x="192" y="369" width="130" height="46" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="29" color="#FFFCF1">
+<Template>%s<Parameter expression="round([HEART_RATE])"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Compare>
+<Compare expression="two">
+<PartImage x="206" y="378" width="28" height="28" tintColor="#FFCEAA">
+<Image resource="ic_heart"/>
+</PartImage>
+<PartText x="192" y="369" width="130" height="46" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="29" color="#FFFCF1">
+<Template>%s<Parameter expression="round([HEART_RATE])"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Compare>
+<Default>
+<PartImage x="214" y="378" width="28" height="28" tintColor="#FFCEAA">
+<Image resource="ic_heart"/>
+</PartImage>
+<PartText x="192" y="369" width="130" height="46" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="29" color="#FFFCF1">–</Font>
+</Text>
+</PartText>
+</Default>
+</Condition>
+<PartText x="120" y="405" width="240" height="35" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="22" color="#FFCEAA" letterSpacing="0.068">
+<Upper>
+<Template>%s · %s %s<Parameter expression="[DAY_OF_WEEK_S]"/>
+<Parameter expression="[DAY]"/>
+<Parameter expression="[MONTH_S]"/>
+</Template>
+</Upper>
+</Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="known">
+<![CDATA[[WEATHER.IS_AVAILABLE]]]>
+</Expression>
+</Expressions>
+<Compare expression="known">
+<Condition>
+<Expressions>
+<Expression name="moon">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
+</Expression>
+<Expression name="high">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 448) && (([HOUR_0_23] * 60 + [MINUTE]) <= 992)]]>
+</Expression>
+<Expression name="rising">
+<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+</Expression>
+</Expressions>
+<Compare expression="moon">
+<Group name="sky" x="47" y="-15" width="240" height="240">
+<PartText x="123" y="88" width="110" height="58" pivotX="0.5" pivotY="0.5">
+<Transform target="scaleX" value="([WEATHER.TEMPERATURE] > 99) ? 0.88 : 1"/>
+<Text align="CENTER">
+<Font family="arimo_600" size="36" color="#FFF8E2">
+<Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="c14">
+<![CDATA[[WEATHER.CONDITION] == 14]]>
+</Expression>
+<Expression name="c2">
+<![CDATA[[WEATHER.CONDITION] == 2]]>
+</Expression>
+<Expression name="c3">
+<![CDATA[[WEATHER.CONDITION] == 3]]>
+</Expression>
+<Expression name="c13">
+<![CDATA[[WEATHER.CONDITION] == 13]]>
+</Expression>
+<Expression name="c4">
+<![CDATA[[WEATHER.CONDITION] == 4]]>
+</Expression>
+<Expression name="c6">
+<![CDATA[[WEATHER.CONDITION] == 6]]>
+</Expression>
+<Expression name="c12">
+<![CDATA[[WEATHER.CONDITION] == 12]]>
+</Expression>
+<Expression name="c5">
+<![CDATA[[WEATHER.CONDITION] == 5]]>
+</Expression>
+<Expression name="c7">
+<![CDATA[[WEATHER.CONDITION] == 7]]>
+</Expression>
+<Expression name="c11">
+<![CDATA[[WEATHER.CONDITION] == 11]]>
+</Expression>
+<Expression name="c9">
+<![CDATA[[WEATHER.CONDITION] == 9]]>
+</Expression>
+<Expression name="c10">
+<![CDATA[[WEATHER.CONDITION] == 10]]>
+</Expression>
+<Expression name="c15">
+<![CDATA[[WEATHER.CONDITION] == 15]]>
+</Expression>
+</Expressions>
+<Compare expression="c14">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_partly"/>
+</PartImage>
+</Compare>
+<Compare expression="c2">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_cloudy"/>
+</PartImage>
+</Compare>
+<Compare expression="c3">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c13">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c4">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c6">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c12">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c5">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c7">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c11">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c9">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_thunder"/>
+</PartImage>
+</Compare>
+<Compare expression="c10">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_sleet"/>
+</PartImage>
+</Compare>
+<Compare expression="c15">
+<PartImage x="71" y="109" width="74" height="62" tintColor="#8F9CC4">
+<Image resource="cloud_wind"/>
+</PartImage>
+</Compare>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="old">
+<![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]]]>
+</Expression>
+</Expressions>
+<Compare expression="old">
+<PartImage x="214" y="108" width="16" height="16" tintColor="#FFF8E2">
+<Image resource="ic_stale"/>
+</PartImage>
+</Compare>
+</Condition>
+</Group>
+</Compare>
+<Compare expression="high">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartText x="67" y="95" width="110" height="50" pivotX="0.5" pivotY="0.5">
+<Transform target="scaleX" value="([WEATHER.TEMPERATURE] > 99) ? 0.88 : 1"/>
+<Text align="CENTER">
+<Font family="arimo_700" size="31" color="#3A2308">
+<Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="c14">
+<![CDATA[[WEATHER.CONDITION] == 14]]>
+</Expression>
+<Expression name="c2">
+<![CDATA[[WEATHER.CONDITION] == 2]]>
+</Expression>
+<Expression name="c3">
+<![CDATA[[WEATHER.CONDITION] == 3]]>
+</Expression>
+<Expression name="c13">
+<![CDATA[[WEATHER.CONDITION] == 13]]>
+</Expression>
+<Expression name="c4">
+<![CDATA[[WEATHER.CONDITION] == 4]]>
+</Expression>
+<Expression name="c6">
+<![CDATA[[WEATHER.CONDITION] == 6]]>
+</Expression>
+<Expression name="c12">
+<![CDATA[[WEATHER.CONDITION] == 12]]>
+</Expression>
+<Expression name="c5">
+<![CDATA[[WEATHER.CONDITION] == 5]]>
+</Expression>
+<Expression name="c7">
+<![CDATA[[WEATHER.CONDITION] == 7]]>
+</Expression>
+<Expression name="c11">
+<![CDATA[[WEATHER.CONDITION] == 11]]>
+</Expression>
+<Expression name="c9">
+<![CDATA[[WEATHER.CONDITION] == 9]]>
+</Expression>
+<Expression name="c10">
+<![CDATA[[WEATHER.CONDITION] == 10]]>
+</Expression>
+<Expression name="c15">
+<![CDATA[[WEATHER.CONDITION] == 15]]>
+</Expression>
+</Expressions>
+<Compare expression="c14">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_partly"/>
+</PartImage>
+</Compare>
+<Compare expression="c2">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_cloudy"/>
+</PartImage>
+</Compare>
+<Compare expression="c3">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c13">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c4">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c6">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c12">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c5">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c7">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c11">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c9">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_thunder"/>
+</PartImage>
+</Compare>
+<Compare expression="c10">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_sleet"/>
+</PartImage>
+</Compare>
+<Compare expression="c15">
+<PartImage x="112" y="118" width="88" height="72" tintColor="#F3F6FA">
+<Image resource="cloud_wind"/>
+</PartImage>
+</Compare>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="old">
+<![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]]]>
+</Expression>
+</Expressions>
+<Compare expression="old">
+<PartImage x="70" y="80" width="16" height="16" tintColor="#FFF8E2">
+<Image resource="ic_stale"/>
+</PartImage>
+</Compare>
+</Condition>
+</Group>
+</Compare>
+<Compare expression="rising">
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartText x="65" y="35" width="110" height="54" pivotX="0.5" pivotY="0.5">
+<Transform target="scaleX" value="([WEATHER.TEMPERATURE] > 99) ? 0.88 : 1"/>
+<Text align="CENTER">
+<Font family="arimo_700" size="34" color="#FFF8E2">
+<Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="c14">
+<![CDATA[[WEATHER.CONDITION] == 14]]>
+</Expression>
+<Expression name="c2">
+<![CDATA[[WEATHER.CONDITION] == 2]]>
+</Expression>
+<Expression name="c3">
+<![CDATA[[WEATHER.CONDITION] == 3]]>
+</Expression>
+<Expression name="c13">
+<![CDATA[[WEATHER.CONDITION] == 13]]>
+</Expression>
+<Expression name="c4">
+<![CDATA[[WEATHER.CONDITION] == 4]]>
+</Expression>
+<Expression name="c6">
+<![CDATA[[WEATHER.CONDITION] == 6]]>
+</Expression>
+<Expression name="c12">
+<![CDATA[[WEATHER.CONDITION] == 12]]>
+</Expression>
+<Expression name="c5">
+<![CDATA[[WEATHER.CONDITION] == 5]]>
+</Expression>
+<Expression name="c7">
+<![CDATA[[WEATHER.CONDITION] == 7]]>
+</Expression>
+<Expression name="c11">
+<![CDATA[[WEATHER.CONDITION] == 11]]>
+</Expression>
+<Expression name="c9">
+<![CDATA[[WEATHER.CONDITION] == 9]]>
+</Expression>
+<Expression name="c10">
+<![CDATA[[WEATHER.CONDITION] == 10]]>
+</Expression>
+<Expression name="c15">
+<![CDATA[[WEATHER.CONDITION] == 15]]>
+</Expression>
+</Expressions>
+<Compare expression="c14">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_partly"/>
+</PartImage>
+</Compare>
+<Compare expression="c2">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_cloudy"/>
+</PartImage>
+</Compare>
+<Compare expression="c3">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c13">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c4">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c6">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c12">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c5">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c7">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c11">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c9">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_thunder"/>
+</PartImage>
+</Compare>
+<Compare expression="c10">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_sleet"/>
+</PartImage>
+</Compare>
+<Compare expression="c15">
+<PartImage x="145" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_wind"/>
+</PartImage>
+</Compare>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="old">
+<![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]]]>
+</Expression>
+</Expressions>
+<Compare expression="old">
+<PartImage x="112" y="30" width="16" height="16" tintColor="#FFF8E2">
+<Image resource="ic_stale"/>
+</PartImage>
+</Compare>
+</Condition>
+</Group>
+</Compare>
+<Default>
+<Group name="sky" x="120" y="120" width="240" height="240">
+<Transform target="x" value="120 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="120 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<PartText x="65" y="35" width="110" height="54" pivotX="0.5" pivotY="0.5">
+<Transform target="scaleX" value="([WEATHER.TEMPERATURE] > 99) ? 0.88 : 1"/>
+<Text align="CENTER">
+<Font family="arimo_700" size="34" color="#FFF8E2">
+<Template>%s°<Parameter expression="[WEATHER.TEMPERATURE]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+<Condition>
+<Expressions>
+<Expression name="c14">
+<![CDATA[[WEATHER.CONDITION] == 14]]>
+</Expression>
+<Expression name="c2">
+<![CDATA[[WEATHER.CONDITION] == 2]]>
+</Expression>
+<Expression name="c3">
+<![CDATA[[WEATHER.CONDITION] == 3]]>
+</Expression>
+<Expression name="c13">
+<![CDATA[[WEATHER.CONDITION] == 13]]>
+</Expression>
+<Expression name="c4">
+<![CDATA[[WEATHER.CONDITION] == 4]]>
+</Expression>
+<Expression name="c6">
+<![CDATA[[WEATHER.CONDITION] == 6]]>
+</Expression>
+<Expression name="c12">
+<![CDATA[[WEATHER.CONDITION] == 12]]>
+</Expression>
+<Expression name="c5">
+<![CDATA[[WEATHER.CONDITION] == 5]]>
+</Expression>
+<Expression name="c7">
+<![CDATA[[WEATHER.CONDITION] == 7]]>
+</Expression>
+<Expression name="c11">
+<![CDATA[[WEATHER.CONDITION] == 11]]>
+</Expression>
+<Expression name="c9">
+<![CDATA[[WEATHER.CONDITION] == 9]]>
+</Expression>
+<Expression name="c10">
+<![CDATA[[WEATHER.CONDITION] == 10]]>
+</Expression>
+<Expression name="c15">
+<![CDATA[[WEATHER.CONDITION] == 15]]>
+</Expression>
+</Expressions>
+<Compare expression="c14">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_partly"/>
+</PartImage>
+</Compare>
+<Compare expression="c2">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_cloudy_left"/>
+</PartImage>
+</Compare>
+<Compare expression="c3">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c13">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_fog"/>
+</PartImage>
+</Compare>
+<Compare expression="c4">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c6">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c12">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_rain"/>
+</PartImage>
+</Compare>
+<Compare expression="c5">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c7">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c11">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_snow"/>
+</PartImage>
+</Compare>
+<Compare expression="c9">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_thunder"/>
+</PartImage>
+</Compare>
+<Compare expression="c10">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_sleet"/>
+</PartImage>
+</Compare>
+<Compare expression="c15">
+<PartImage x="21" y="35" width="74" height="62" tintColor="#FFE9D6">
+<Image resource="cloud_wind"/>
+</PartImage>
+</Compare>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="old">
+<![CDATA[[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]]]>
+</Expression>
+</Expressions>
+<Compare expression="old">
+<PartImage x="112" y="30" width="16" height="16" tintColor="#FFF8E2">
+<Image resource="ic_stale"/>
+</PartImage>
+</Compare>
+</Condition>
+</Group>
+</Default>
+</Condition>
+<Condition>
+<Expressions>
+<Expression name="moon">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
+</Expression>
+<Expression name="high">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 448) && (([HOUR_0_23] * 60 + [MINUTE]) <= 992)]]>
+</Expression>
+<Expression name="rising">
+<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+</Expression>
+</Expressions>
+<Compare expression="moon">
+<Group name="clear" x="0" y="0" width="480" height="480">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-313" y="-375" width="960" height="960" renderMode="MASK">
+<RoundRectangle x="306" y="258" width="464" height="438" cornerRadiusX="210" cornerRadiusY="210">
+<Stroke color="#FFFFFF" thickness="400"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+<Group name="faint" x="0" y="0" width="480" height="480" alpha="36">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-313" y="-375" width="960" height="960" renderMode="MASK">
+<RoundRectangle x="506" y="458" width="64" height="38" cornerRadiusX="10" cornerRadiusY="10">
+<Fill color="#FFFFFF"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="high">
+<Group name="clear" x="0" y="0" width="480" height="480">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-240" y="-240" width="960" height="960" renderMode="MASK">
+<Transform target="x" value="-240 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="-240 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<RoundRectangle x="243" y="243" width="474" height="474" cornerRadiusX="237" cornerRadiusY="237">
+<Stroke color="#FFFFFF" thickness="400"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+<Group name="faint" x="0" y="0" width="480" height="480" alpha="36">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-240" y="-240" width="960" height="960" renderMode="MASK">
+<Transform target="x" value="-240 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="-240 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<RoundRectangle x="443" y="443" width="74" height="74" cornerRadiusX="37" cornerRadiusY="37">
+<Fill color="#FFFFFF"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+</Compare>
+<Compare expression="rising">
+<Group name="clear" x="0" y="0" width="480" height="480">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-240" y="-240" width="960" height="960" renderMode="MASK">
+<Transform target="x" value="-240 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="-240 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<RoundRectangle x="248" y="204" width="464" height="436" cornerRadiusX="210" cornerRadiusY="210">
+<Stroke color="#FFFFFF" thickness="400"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+<Group name="faint" x="0" y="0" width="480" height="480" alpha="36">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-240" y="-240" width="960" height="960" renderMode="MASK">
+<Transform target="x" value="-240 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="-240 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<RoundRectangle x="448" y="404" width="64" height="36" cornerRadiusX="10" cornerRadiusY="10">
+<Fill color="#FFFFFF"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+</Compare>
+<Default>
+<Group name="clear" x="0" y="0" width="480" height="480">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-240" y="-240" width="960" height="960" renderMode="MASK">
+<Transform target="x" value="-240 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="-240 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<RoundRectangle x="248" y="204" width="464" height="436" cornerRadiusX="210" cornerRadiusY="210">
+<Stroke color="#FFFFFF" thickness="400"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+<Group name="faint" x="0" y="0" width="480" height="480" alpha="36">
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+<PartDraw x="-240" y="-240" width="960" height="960" renderMode="MASK">
+<Transform target="x" value="-240 + round(294 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780 - 147)"/>
+<Transform target="y" value="-240 + round(-33 - 115 * sin(3.141593 * (([HOUR_0_23] * 60 + [MINUTE]) - 330) / 780))"/>
+<RoundRectangle x="448" y="404" width="64" height="36" cornerRadiusX="10" cornerRadiusY="10">
+<Fill color="#FFFFFF"/>
+</RoundRectangle>
+</PartDraw>
+</Group>
+</Default>
+</Condition>
+</Compare>
+<Default>
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade"/>
+</PartImage>
+</Group>
+</Default>
+</Condition>
+<Group name="second" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
+<Transform target="angle" value="[SECOND] * 6"/>
+<PartDraw x="0" y="0" width="480" height="480">
+<Ellipse x="235" y="18" width="10" height="10">
+<Fill color="#FF9769"/>
+</Ellipse>
+</PartDraw>
+</Group>
+<PartImage x="226" y="226" width="28" height="28">
+<Image resource="cap"/>
+</PartImage>
+</Group>
+<Group name="alwaysOn" x="0" y="0" width="480" height="480" alpha="0">
+<Variant mode="AMBIENT" target="alpha" value="255"/>
+<PartImage x="0" y="0" width="480" height="480">
+<Image resource="ticks_always_on"/>
+</PartImage>
+<Condition>
+<Expressions>
+<Expression name="is24">
+<![CDATA[[IS_24_HOUR_MODE]]]>
+</Expression>
+</Expressions>
+<Compare expression="is24">
+<PartText x="90" y="282" width="300" height="123" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="77" color="#AAB0BA" letterSpacing="-0.035">
+<Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/>
+<Parameter expression="[MINUTE_Z]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Compare>
+<Default>
+<PartText x="90" y="282" width="300" height="123" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="77" color="#AAB0BA" letterSpacing="-0.035">
+<Template>%s:%s<Parameter expression="[HOUR_1_12]"/>
+<Parameter expression="[MINUTE_Z]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Default>
+</Condition>
+<Group name="whole" x="0" y="0" width="480" height="480">
+<AnalogClock x="0" y="0" width="480" height="480">
+<HourHand resource="hour_always_on" x="230" y="111" width="20" height="147" pivotX="0.5" pivotY="0.87755"/>
+<MinuteHand resource="minute_always_on" x="230" y="34" width="20" height="224" pivotX="0.5" pivotY="0.91964"/>
+</AnalogClock>
+<PartImage x="0" y="0" width="480" height="480" renderMode="MASK">
+<Image resource="fade_always_on"/>
+</PartImage>
+</Group>
+<PartImage x="226" y="226" width="28" height="28">
+<Image resource="cap_always_on"/>
+</PartImage>
+</Group>
+</Scene>
+</WatchFace>
