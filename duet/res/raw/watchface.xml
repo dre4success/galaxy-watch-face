@@ -318,9 +318,19 @@
 </Font>
 </Text>
 </PartText>
+<Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.364583">
+<Transform target="angle" value="[HOUR_0_11] * 30 + [MINUTE] * 0.5"/>
+<PartImage x="227" y="99" width="26" height="100">
+<Image resource="hour_night"/>
+</PartImage>
+</Group>
+<Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.364583">
+<Transform target="angle" value="[MINUTE] * 6"/>
+<PartImage x="227" y="61" width="26" height="138">
+<Image resource="minute_night"/>
+</PartImage>
+</Group>
 <AnalogClock x="0" y="0" width="480" height="480">
-<HourHand resource="hour_night" x="227" y="99" width="26" height="100" pivotX="0.5" pivotY="0.76000"/>
-<MinuteHand resource="minute_night" x="227" y="61" width="26" height="138" pivotX="0.5" pivotY="0.82609"/>
 <SecondHand resource="second_night" x="233" y="56" width="14" height="154" pivotX="0.5" pivotY="0.77273">
 <Sweep frequency="5"/>
 </SecondHand>
@@ -636,9 +646,19 @@
 </Font>
 </Text>
 </PartText>
+<Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.364583">
+<Transform target="angle" value="[HOUR_0_11] * 30 + [MINUTE] * 0.5"/>
+<PartImage x="227" y="99" width="26" height="100">
+<Image resource="hour_day"/>
+</PartImage>
+</Group>
+<Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.364583">
+<Transform target="angle" value="[MINUTE] * 6"/>
+<PartImage x="227" y="61" width="26" height="138">
+<Image resource="minute_day"/>
+</PartImage>
+</Group>
 <AnalogClock x="0" y="0" width="480" height="480">
-<HourHand resource="hour_day" x="227" y="99" width="26" height="100" pivotX="0.5" pivotY="0.76000"/>
-<MinuteHand resource="minute_day" x="227" y="61" width="26" height="138" pivotX="0.5" pivotY="0.82609"/>
 <SecondHand resource="second_day" x="233" y="56" width="14" height="154" pivotX="0.5" pivotY="0.77273">
 <Sweep frequency="5"/>
 </SecondHand>
@@ -774,10 +794,18 @@
 </PartText>
 </Default>
 </Condition>
-<AnalogClock x="0" y="0" width="480" height="480">
-<HourHand resource="hour_always_on" x="226" y="92" width="28" height="109" pivotX="0.5" pivotY="0.76147"/>
-<MinuteHand resource="minute_always_on" x="226" y="51" width="28" height="150" pivotX="0.5" pivotY="0.82667"/>
-</AnalogClock>
+<Group name="hour" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.364583">
+<Transform target="angle" value="[HOUR_0_11] * 30 + [MINUTE] * 0.5"/>
+<PartImage x="226" y="92" width="28" height="109">
+<Image resource="hour_always_on"/>
+</PartImage>
+</Group>
+<Group name="minute" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.364583">
+<Transform target="angle" value="[MINUTE] * 6"/>
+<PartImage x="226" y="51" width="28" height="150">
+<Image resource="minute_always_on"/>
+</PartImage>
+</Group>
 <PartImage x="230" y="165" width="20" height="20">
 <Image resource="cap"/>
 </PartImage>

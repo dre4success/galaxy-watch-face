@@ -17,17 +17,24 @@ LOOKS = {"night": ("([HOUR_0_23] >= 20) || ([HOUR_0_23] < 6)", "#F0C886", "#C597
 
 def clock(look, scale, second=True):
     """The hands. Pictures are 28 wide, from 2 above the tip to 26 below the pivot; see make_art.hand."""
-    def geometry(w, above, below):
-        # The box is rounded to whole numbers, so place the pivot by its true position inside that box.
+    def box(w, above, below):
         x, y = round(C - w * scale / 2), round(DIAL_Y - above * scale)
-        width, height = 2 * (C - x), round((above + below) * scale)
-        return f'x="{x}" y="{y}" width="{width}" height="{height}" pivotX="0.5" pivotY="{(DIAL_Y - y) / height:.5f}"'
-    out = f'<HourHand resource="hour_{look}" {geometry(28, 83, 26)}/><MinuteHand resource="minute_{look}" {geometry(28, 124, 26)}/>'
+        return x, y, 2 * (C - x), round((above + below) * scale)
+
+    # Hour and minute hands step on the minute, together with the digits. The format's own ones glide, so late in a
+    # minute they point at the next one while the digits still show this one.
+    def hand(name, above, angle):
+        return group(name, transform("angle", angle) + image(f"{name}_{look}", *box(28, above, 26)),
+                     pivotX="0.5", pivotY=f"{DIAL_Y / 480:.6f}")
+    out = hand("hour", 83, "[HOUR_0_11] * 30 + [MINUTE] * 0.5") + hand("minute", 124, "[MINUTE] * 6")
     if second:
+        x, y, w, h = box(16, 130, 38)
         # Five small moves a second, like a mechanical watch, and lighter on the battery than a smooth sweep.
-        out += f'<SecondHand resource="second_{look}" {geometry(16, 130, 38)}><Sweep frequency="5"/></SecondHand>'
+        # The box is rounded to whole numbers, so place the pivot by its true position inside that box.
+        out += (f'<AnalogClock {FULL}><SecondHand resource="second_{look}" x="{x}" y="{y}" width="{w}" height="{h}" '
+                f'pivotX="0.5" pivotY="{(DIAL_Y - y) / h:.5f}"><Sweep frequency="5"/></SecondHand></AnalogClock>')
     r = 10 * scale
-    return f"<AnalogClock {FULL}>{out}</AnalogClock>" + image("cap", C - r, DIAL_Y - r, 2 * r, 2 * r)
+    return out + image("cap", C - r, DIAL_Y - r, 2 * r, 2 * r)
 
 
 def digital(baseline, size, colour):
