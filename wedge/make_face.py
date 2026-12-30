@@ -124,9 +124,10 @@ def rim(centre, colour, content, width=None, picture=None):
 
 def readings(c):
     steps = f"[STEP_COUNT] > 9999 ? {5 * DIGIT + 8} : ([STEP_COUNT] > 999 ? {4 * DIGIT + 8} : ([STEP_COUNT] > 99 ? {3 * DIGIT} : {2 * DIGIT}))"
-    heart, sky = f"round([HEART_RATE]) > 99 ? {3 * DIGIT} : {2 * DIGIT}", "abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30"
+    heart, sky = f"round([HEART_RATE]) > 99 ? {3 * DIGIT} : {2 * DIGIT}", "abs([WEATHER.TEMPERATURE]) > 99 ? 63 : (abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30)"
     charge = "[BATTERY_PERCENT] > 99 ? 78 : ([BATTERY_PERCENT] > 9 ? 62 : 46)"
-    pulse, weather = icon("heart", 40, 20, ICON, c), sky_icon(40, 20, ICON, c)
+    # The arrow for old weather is raised, so the tip of the minute hand passes under it.
+    pulse, weather = icon("heart", 40, 20, ICON, c), sky_icon(40, 20, ICON, c, arrow_y=-6)
     return (rim(0, c, f'<Upper>{template("%s %s", "[DAY_OF_WEEK_S]", "[DAY]")}</Upper>')
             + choose([("known", HAS_WEATHER, rim(60, c, template("%s\u00b0", "[WEATHER.TEMPERATURE]"),
                                                  f"({sky}) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)", weather)),

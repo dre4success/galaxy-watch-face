@@ -87,9 +87,12 @@ def battery_icon(cx, cy, size, tint):
         "charge", solid, geo(x, y, s, s))
 
 
-def sky_icon(cx, cy, size, tint):
-    """The weather, with a small refresh arrow on its left when the reading is an old one."""
-    old = icon("stale", cx - size * .5 - 8, cy + 1, 15, tint)
+def sky_icon(cx, cy, size, tint, arrow_y=1):
+    """The weather, with a small refresh arrow on its left when the reading is an old one.
+
+    arrow_y is how far the arrow's middle sits below the icon's middle.
+    """
+    old = icon("stale", cx - size * .5 - 8, cy + arrow_y, 15, tint)
     return choose([(n, e, icon("sky_" + n, cx, cy, size, tint)) for n, e in SKY]) + choose([("old", OLD_WEATHER, old)])
 
 

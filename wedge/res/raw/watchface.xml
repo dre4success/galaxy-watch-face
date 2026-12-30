@@ -649,9 +649,9 @@
 </TextCircular>
 </PartText>
 <Group name="icon" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-<Transform target="angle" value="60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526"/>
+<Transform target="angle" value="60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 99 ? 63 : (abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30)) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526"/>
 <Group name="upright" x="200" y="4" width="80" height="40" pivotX="0.5" pivotY="0.5">
-<Transform target="angle" value="0 - (60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526)"/>
+<Transform target="angle" value="0 - (60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 99 ? 63 : (abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30)) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526)"/>
 <Condition>
 <Expressions>
 <Expression name="none">
@@ -756,7 +756,7 @@
 </Expression>
 </Expressions>
 <Compare expression="old">
-<PartImage x="8" y="13" width="17" height="16" tintColor="#DCD2C3">
+<PartImage x="8" y="6" width="17" height="16" tintColor="#DCD2C3">
 <Image resource="ic_stale"/>
 </PartImage>
 </Compare>
@@ -878,7 +878,7 @@
 </Expression>
 </Expressions>
 <Compare expression="old">
-<PartImage x="8" y="13" width="17" height="16" tintColor="#DCD2C3">
+<PartImage x="8" y="6" width="17" height="16" tintColor="#DCD2C3">
 <Image resource="ic_stale"/>
 </PartImage>
 </Compare>
@@ -1005,9 +1005,9 @@
 </TextCircular>
 </PartText>
 <Group name="icon" x="0" y="0" width="480" height="480" pivotX="0.5" pivotY="0.5">
-<Transform target="angle" value="60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526"/>
+<Transform target="angle" value="60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 99 ? 63 : (abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30)) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526"/>
 <Group name="upright" x="200" y="4" width="80" height="40" pivotX="0.5" pivotY="0.5">
-<Transform target="angle" value="0 - (60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526)"/>
+<Transform target="angle" value="0 - (60 - 1 * (((abs([WEATHER.TEMPERATURE]) > 99 ? 63 : (abs([WEATHER.TEMPERATURE]) > 9 ? 47 : 30)) + ([WEATHER.TEMPERATURE] > -1 ? 0 : 12)) / 2 + 4.0) * 0.26526)"/>
 <Condition>
 <Expressions>
 <Expression name="none">
@@ -1112,7 +1112,7 @@
 </Expression>
 </Expressions>
 <Compare expression="old">
-<PartImage x="8" y="13" width="17" height="16" tintColor="#FFFAF0">
+<PartImage x="8" y="6" width="17" height="16" tintColor="#FFFAF0">
 <Image resource="ic_stale"/>
 </PartImage>
 </Compare>
@@ -1234,7 +1234,7 @@
 </Expression>
 </Expressions>
 <Compare expression="old">
-<PartImage x="8" y="13" width="17" height="16" tintColor="#FFFAF0">
+<PartImage x="8" y="6" width="17" height="16" tintColor="#FFFAF0">
 <Image resource="ic_stale"/>
 </PartImage>
 </Compare>
