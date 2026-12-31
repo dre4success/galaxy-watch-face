@@ -240,12 +240,12 @@
 </Font>
 </Text>
 </PartText>
-<PartImage x="397" y="203" width="46" height="74">
+<PartImage x="392" y="226" width="68" height="28">
 <Image resource="date_window"/>
 <Transform target="alpha" value="255 - 55 * (clamp((360 - ([HOUR_0_23] * 60 + [MINUTE])) / 120, 0, 1) + clamp((([HOUR_0_23] * 60 + [MINUTE]) - 1080) / 120, 0, 1))"/>
 </PartImage>
-<PartText x="380" y="200" width="80" height="30" pivotX="0.5" pivotY="0.5">
-<Transform target="scaleX" value="0.92"/>
+<PartText x="373" y="225" width="80" height="30" pivotX="0.5" pivotY="0.5">
+<Transform target="scaleX" value="0.86"/>
 <Text align="CENTER">
 <Font family="arimo_600" size="19" color="#34211A">
 <Template>%s<Parameter expression="[DAY_OF_WEEK_S]"/>
@@ -253,19 +253,11 @@
 </Font>
 </Text>
 </PartText>
-<PartText x="380" y="218" width="80" height="45" pivotX="0.5" pivotY="0.5">
+<PartText x="405" y="224" width="80" height="32" pivotX="0.5" pivotY="0.5">
+<Transform target="scaleX" value="0.95"/>
 <Text align="CENTER">
-<Font family="arimo_600" size="28" color="#101622">
+<Font family="arimo_600" size="20" color="#101622">
 <Template>%s<Parameter expression="[DAY]"/>
-</Template>
-</Font>
-</Text>
-</PartText>
-<PartText x="380" y="247" width="80" height="30" pivotX="0.5" pivotY="0.5">
-<Transform target="scaleX" value="0.92"/>
-<Text align="CENTER">
-<Font family="arimo_600" size="19" color="#34211A">
-<Template>%s<Parameter expression="[MONTH_S]"/>
 </Template>
 </Font>
 </Text>

@@ -114,6 +114,7 @@ def text(content, cx, baseline, size, font, colour, spacing=0, width=240, extra=
 
     edge: the colour of a thin outline, for text on a busy or bright picture.
     """
+    assert size == int(size), size   # the watch draws other sizes as giant letters, though Google's checker accepts them
     h = round(size * 1.6)
     top = baseline - rise(font, size) - h / 2
     gap = f' letterSpacing="{spacing}"' if spacing else ""

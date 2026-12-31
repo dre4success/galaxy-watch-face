@@ -96,6 +96,8 @@ def aura(i, r):
 def ticks(awake):
     out = ""
     for i in range(60):
+        if awake and i == 15:
+            continue    # the date window is there
         if i % 5 == 0:
             w, length = (4, 16) if i % 15 else (6, 22)
             part = box(-w / 2, -232, w, length, 2, "#fffcf1" if awake else "#aab0ba")
@@ -138,7 +140,7 @@ def battery_window():
 
 
 # --- The date window: a pale wheel behind a metal frame, as on a mechanical watch.
-DATE_W, DATE_H = 46, 74
+DATE_W, DATE_H, DATE_LINE = 68, 27, 40   # DATE_LINE: where the weekday ends and the day begins
 
 
 def date_window():
@@ -146,9 +148,8 @@ def date_window():
     w, h = DATE_W, DATE_H
     frame = gradient("df", [(0, "#87766a"), (.22, "#caa687"), (.48, "#8a6d55"), (.93, "#d4b497"), (1, "#ffe9d0")])
     wheel = gradient("dw", [(0, "#8b8175"), (.07, "#d9c9b3"), (.22, "#fff4dc"), (.75, "#ffefd6"), (.93, "#d9c7ad"), (1, "#a08f79")])
-    lines = "".join(box(2.45, y, w - 4.9, .8, 0, "#483125", 'opacity=".35"') for y in (h / 2 - 13.8, h / 2 + 13))
     return svg(2 * w, 2 * h, f"0 0 {w} {h}", frame + wheel + box(0, 0, w, h, 4.6, "url(#df)") + box(1.35, 1.35, w - 2.7, h - 2.7, 3.4, "#060914")
-               + box(2.45, 2.45, w - 4.9, h - 4.9, 2.4, "url(#dw)") + lines)
+               + box(2.45, 2.45, w - 4.9, h - 4.9, 2.4, "url(#dw)") + box(DATE_LINE, 2.45, .8, h - 4.9, 0, "#483125", 'opacity=".35"'))
 
 
 # --- The weather beside the sun or moon, in white. make_face.py tints it.

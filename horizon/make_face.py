@@ -125,20 +125,19 @@ battery = (image("battery_window", C + CELL_X - BATTERY_W / 2, C + CELL_Y - BATT
            + transform("width", f"{inside} * [BATTERY_PERCENT] / 100") + '<Fill color="#B26F4F"/></Rectangle></PartDraw>'
            + value(template("%s", "[BATTERY_PERCENT]"), CELL_X, CELL_Y + 8, 22))
 
-# The date sits in a window, as on a mechanical watch.
-DATE_X, DATE_Y = 180, 0
+# The date sits in a window, as on a mechanical watch, in place of the 3 o'clock mark. The seconds dot passes over its edge, not its digits.
+DATE_X = 186
 
 
-def on_wheel(source, baseline, size, colour, width=""):
-    return text(template("%s", source), C + DATE_X, C + DATE_Y + baseline, size, "arimo_600", colour, width=80, extra=transform("scaleX", width) if width else "")
+def on_wheel(source, x, size, colour, width):
+    """Squeezed a little, so that "Wed" and "Mon" fit."""
+    return text(template("%s", source), C + DATE_X + x, C + 7, size, "arimo_600", colour, width=80, extra=transform("scaleX", width))
 
 
 # After dark the pale wheel dims with the sky, or it would be the brightest thing on the dial.
 dim = transform("alpha", f"255 - 55 * (clamp((360 - {NOW}) / 120, 0, 1) + clamp(({NOW} - 1080) / 120, 0, 1))")
-date_window = (image("date_window", C + DATE_X - DATE_W / 2, C + DATE_Y - DATE_H / 2, DATE_W, DATE_H, body=dim)
-               # Squeezed a little, so that "Wed" and "Mon" fit the frame.
-               + on_wheel("[DAY_OF_WEEK_S]", -18, 19, "#34211A", "0.92") + on_wheel("[DAY]", 10, 28, "#101622") + on_wheel("[MONTH_S]", 29, 19, "#34211A", "0.92"))
-
+date_window = (image("date_window", C + DATE_X - DATE_W / 2, C - DATE_H / 2, DATE_W, DATE_H, body=dim)
+               + on_wheel("[DAY_OF_WEEK_S]", -13, 19, "#34211A", "0.86") + on_wheel("[DAY]", 19, 20, "#101622", "0.95"))
 
 # Steps and heart rate, lower down on either side: how far out, the middle of the icon, and the number's baseline.
 LOW_X, ICON_Y, LOW_Y = 149, 74, 114
