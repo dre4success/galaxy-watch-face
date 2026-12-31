@@ -125,6 +125,20 @@ def shadow(icon):
                f'<g filter="url(#sh{len(drawing)})"><g transform="translate(16 16)">{drawing}</g></g>')
 
 
+# --- The date window: a pale wheel behind a metal frame, as on a mechanical watch.
+DATE_W, DATE_H = 46, 74
+
+
+def date_window():
+    """The frame and the wheel in it. The wheel is lit in the middle and darker where it curves away at the top and bottom."""
+    w, h = DATE_W, DATE_H
+    frame = gradient("df", [(0, "#87766a"), (.22, "#caa687"), (.48, "#8a6d55"), (.93, "#d4b497"), (1, "#ffe9d0")])
+    wheel = gradient("dw", [(0, "#8b8175"), (.07, "#d9c9b3"), (.22, "#fff4dc"), (.75, "#ffefd6"), (.93, "#d9c7ad"), (1, "#a08f79")])
+    lines = "".join(box(2.45, y, w - 4.9, .8, 0, "#483125", 'opacity=".35"') for y in (h / 2 - 13.8, h / 2 + 13))
+    return svg(2 * w, 2 * h, f"0 0 {w} {h}", frame + wheel + box(0, 0, w, h, 4.6, "url(#df)") + box(1.35, 1.35, w - 2.7, h - 2.7, 3.4, "#060914")
+               + box(2.45, 2.45, w - 4.9, h - 4.9, 2.4, "url(#dw)") + lines)
+
+
 # --- The weather beside the sun or moon, in white. make_face.py tints it.
 CLOUD = "M-22 12A11 11 0 0 1 -23 -10A15 15 0 0 1 5 -13A11 11 0 0 1 23 -8A10.500 10.500 0 0 1 22 12Z"
 BOLT = "M4 -4L-9 14H-1L-4 29L11 9H3L8 -4Z"
@@ -182,6 +196,6 @@ if __name__ == "__main__":
         art[name], art[name + "_always_on"] = hand(length, w, white), hand(length, w, "#aab0ba")
     art.update({"cloud_" + n: a for n, a in weather().items()})
     ours = {n: a for n, a in icons().items() if "_sky_" not in n}   # the sky itself shows the weather
-    art.update(ours, shadow_heart=shadow(ours["ic_heart"]), shadow_battery=shadow(ours["ic_battery"]))
+    art.update(ours, shadow_heart=shadow(ours["ic_heart"]), shadow_battery=shadow(ours["ic_battery"]), date_window=date_window())
     render(art, here / "res/drawable-nodpi")
     print(len(art), "pictures")

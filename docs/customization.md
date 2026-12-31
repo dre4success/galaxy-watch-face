@@ -12,7 +12,7 @@ The wearer would touch and hold a face and edit it on the watch. Today's designs
 | 1 | Horizon | The seconds dot. A small first test of Samsung's editor, on the face Dre wears every day. | Orange (now), one other colour, off |
 | 2 | Wedge | The paint colour. No new pictures needed. | Orange (now), lime, electric blue, red |
 | 3 | Duet | The dial. Each colour needs a day and a night picture. | Green (now), navy, burgundy, all with the same gold |
-| 4 | Horizon | The icons and the date. | Peach (now), ice blue, mint |
+| 4 | Horizon | The icons. | Peach (now), ice blue, mint |
 
 The dot stays orange by default, because Dre likes it. Another dot colour has to be visible against every sky. The centre
 cap matches the dot today, but it's a picture, so decide in step 1 whether it changes too.
@@ -42,7 +42,8 @@ the wrong thing on a real system.
 - **Wedge:** try one extra colour first. The colour must change at once on both sides of the moving edge, and both
   sides must stay readable. On Wear OS 5, a `Condition` inside the colour sets wasn't checked again after the face loaded.
 - **Duet:** memory, because of the extra pictures.
-- **Horizon's icons and date:** the colour has to be readable against the date's dark ground and the valley at every time of day.
+- **Horizon's icons:** the heart and battery are on the sky, so the colour has to be readable there at every time of day.
+  The date is now in a window with its own colours, so it no longer needs to match the icons.
 
 ## What we checked
 
@@ -57,11 +58,12 @@ On 30 December 2026, on scratch copies and with Google's format checker only:
 
 ## Notes for a swappable reading on Horizon
 
-- Use the middle spot, where heart rate is. Everything else stays, including the full date on its own line.
+- Use the upper left spot, where heart rate is. Everything else stays.
+- It's on the sky, so it needs the dark edge and shadow that the heart rate has now.
 - Proposed: a complication slot whose `EMPTY` version draws our own heart rate. The checker accepts it, but it hasn't
   been run.
 - Built-in sources include sunrise and sunset, next event, world clock and unread notifications. Weather isn't one.
 - Start with short readings.
 - Test a new installation, clearing the choice, and a source that has no data. These are three different cases.
-- The heart's tap area at (176, 262, 128, 72) must go away while another reading is there, so only one app opens.
+- The heart's tap area at (22, 106, 106, 92) must go away while another reading is there, so only one app opens.
 - If clearing, long text or taps don't work properly, keep today's heart rate and its tap.

@@ -6,7 +6,7 @@ import sys
 
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
-from make_art import CLOUD_H, CLOUD_W, VALLEY_TOP  # noqa: E402
+from make_art import CLOUD_H, CLOUD_W, DATE_H, DATE_W, VALLEY_TOP  # noqa: E402
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, battery_icon, choose, geo,  # noqa: E402
                  group, icon, image, tap, template, text, transform, write)
 C = 240
@@ -27,7 +27,8 @@ def between(kind, y, h):
 
 
 # --- The sun crosses the sky from 5:30 to 18:30. Outside those hours the moon is up, and it doesn't move.
-# Everything in the sky stays further from the middle than the minute hand reaches, so a hand never hides the temperature.
+# No hand ever hides the temperature. It stays out of the minute hand's reach, except when the sun is low. The hand is
+# elsewhere on the dial then, so check every minute of the day again after changing the numbers below.
 # The number keeps to an arc near the rim. The sun starts below it, climbs to meet it, and drops away again before it sets.
 MOON = f"({NOW} < 330) || ({NOW} > 1110)"
 AWAY = f"(({NOW} - 720) / 390)"     # -1 at sunrise, 0 at noon, 1 at sunset
@@ -127,6 +128,19 @@ def shadow(name, x, y, size):
 # The sky is bright behind the upper two, so darken its edges a little.
 shade = (f'<PartDraw {FULL}><Rectangle x="0" y="0" width="480" height="480"><Fill color="#000000"><LinearGradient startX="0" startY="0" endX="480" endY="0" '
          'colors="#7D0B1223 #000B1223 #000B1223 #7D0B1223" positions="0 0.25 0.75 1"/></Fill></Rectangle></PartDraw>')
+# The date sits in a window, as on a mechanical watch, between the hands and the ticks.
+DATE_X, DATE_Y = 171, 59
+
+
+def on_wheel(source, baseline, size, colour, width=""):
+    return text(template("%s", source), C + DATE_X, C + DATE_Y + baseline, size, "arimo_600", colour, width=80, extra=transform("scaleX", width) if width else "")
+
+
+# After dark the pale wheel dims with the sky, or it would be the brightest thing on the dial.
+dim = transform("alpha", f"255 - 55 * (clamp((360 - {NOW}) / 120, 0, 1) + clamp(({NOW} - 1080) / 120, 0, 1))")
+date_window = (image("date_window", C + DATE_X - DATE_W / 2, C + DATE_Y - DATE_H / 2, DATE_W, DATE_H, body=dim)
+               # Squeezed a little, so that "Wed" and "Mon" fit the frame.
+               + on_wheel("[DAY_OF_WEEK_S]", -18, 19, "#34211A", "0.92") + on_wheel("[DAY]", 10, 28, "#101622") + on_wheel("[MONTH_S]", 29, 19, "#34211A", "0.92"))
 beats = value(template("%s", "round([HEART_RATE])"), -SIDE, UPPER, 27, edge=INK)
 panel = (shadow("heart", -SIDE, -107, 28) + icon("heart", C - SIDE, C - 107, 28, PEACH)
          + choose([("some", HAS_HEART, beats), ("none", None, value(NO_READING, -SIDE, UPPER, 27, edge=INK))])
@@ -135,8 +149,7 @@ panel = (shadow("heart", -SIDE, -107, 28) + icon("heart", C - SIDE, C - 107, 28,
          + icon("steps", C - 162, C + 58, 28, PEACH)
          + choose([("many", "[STEP_COUNT] > 9999", value(template("%s", STEPS), -163, LOWER, 23, spacing=-.016)),
                    ("few", None, value(template("%s", STEPS), -162, LOWER, 25, spacing=-.016))])
-         + text(f'<Upper>{template("%s", "[DAY_OF_WEEK_S]")}</Upper>', C + 169, C + 67, 21, "arimo_600", PEACH, .038, width=100)
-         + value(template("%s", "[DAY]"), 169, LOWER, 28))
+         + date_window)
 second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="234" y="12" width="12" height="12"><Fill color="{INK}"/></Ellipse>'
                '<Ellipse x="235" y="13" width="10" height="10"><Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
 
@@ -151,7 +164,7 @@ def weather_tap(where):
 
 # The fixed areas come last, so they win where the weather's area reaches into one.
 taps = (everywhere(weather_tap) + tap("heart", 22, 106, 106, 92) + tap("battery", 352, 106, 106, 92)
-        + tap("steps", 22, 268, 110, 100) + tap("date", 350, 268, 110, 100) + tap("time", 150, 378, 180, 78))
+        + tap("steps", 22, 268, 110, 100) + tap("date", 350, 254, 110, 106) + tap("time", 150, 378, 180, 78))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP) + shade
               + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
