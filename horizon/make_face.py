@@ -7,7 +7,7 @@ import sys
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
 from make_art import CLOUD_H, CLOUD_W, DATE_H, DATE_W, VALLEY_TOP  # noqa: E402
-from wff import (CHARGING, FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, choose, geo,  # noqa: E402
+from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, choose, geo,  # noqa: E402
                  group, icon, image, tap, template, text, transform, write)
 C = 240
 NOW = "([HOUR_0_23] * 60 + [MINUTE])"      # minutes since midnight
@@ -48,7 +48,7 @@ def on_arc(angle, body, half, radius):
 
 
 def track(light):
-    """The light's angle, and its distance from the middle: a little less near the top, to pass under the battery."""
+    """The light's angle, and its distance from the middle: a little less near the top, so the watch's own badges don't hide the number."""
     angle = f"{SWING} * {light}"
     return angle, f"(181 - 17 * pow(cos(clamp(2.6 * {angle}, -1.57, 1.57)), 2))"
 
@@ -111,7 +111,8 @@ def digital(colour):
     return choose([("is24", "[IS_24_HOUR_MODE]", line("[HOUR_0_23_Z]")), ("is12", None, line("[HOUR_1_12]"))])
 
 
-# --- One reading at each quarter of the dial, just outside the hands: battery at 12, the date at 3, the time and steps at 6, heart rate at 9.
+# --- The readings, just outside the hands: the date at 3, the time and steps at 6, heart rate and battery at 9.
+# Nothing goes at 12. The watch covers that spot with its own badges, for charging and for Do Not Disturb, and a face can't tell.
 def value(content, x, baseline, size, **more):
     return text(content, C + x, C + baseline, size, "arimo_600", WHITE, width=130, **more)
 
@@ -122,8 +123,6 @@ def cell(x, y, w=46, h=20):
             + f'<PartDraw {geo(C + x - w / 2 + 3, C + y - h / 2 + 3, w - 6, h - 6)}><Rectangle x="0" y="0" width="{w - 6}" height="{h - 6}">'
             + transform("width", f"{w - 6} * [BATTERY_PERCENT] / 100") + '<Fill color="#B26F4F"/></Rectangle></PartDraw>')
 
-
-charge = cell(0, -206) + value(template("%s", "[BATTERY_PERCENT]"), 0, -199.2, 19)
 
 # The date sits in a window, as on a mechanical watch.
 DATE_X, DATE_Y = 180, 0
@@ -140,10 +139,15 @@ date_window = (image("date_window", C + DATE_X - DATE_W / 2, C + DATE_Y - DATE_H
                + on_wheel("[DAY_OF_WEEK_S]", -18, 19, "#34211A", "0.92") + on_wheel("[DAY]", 10, 28, "#101622") + on_wheel("[MONTH_S]", 29, 19, "#34211A", "0.92"))
 
 
-def heart_rate():
-    def line(content):
-        return value(content, -181, 25, 27, edge=INK)
-    return icon("heart", C - 181, C - 17, 26, PEACH) + choose([("some", HAS_HEART, line(template("%s", "round([HEART_RATE])"))), ("none", None, line(NO_READING))])
+# Heart rate over the battery. As with the steps, the icon and the number are centred together.
+def left_side(x=-181, size=24, mark=18, gap=4):
+    def line(content, digits):
+        w = size * .556 * digits
+        left = x - (mark + gap + w) / 2
+        return icon("heart", C + left + mark / 2, C - 19, mark, PEACH) + value(content, left + mark + gap + w / 2, -10, size, edge=INK)
+    rate = template("%s", "round([HEART_RATE])")
+    return (choose([("three", "round([HEART_RATE]) > 99", line(rate, 3)), ("two", HAS_HEART, line(rate, 2)), ("none", None, line(NO_READING, 1))])
+            + cell(x - 2, 19) + value(template("%s", "[BATTERY_PERCENT]"), x - 2, 25.8, 19))
 
 
 # The icon and the number are centred together, so the icon's place depends on how long the number is.
@@ -155,9 +159,7 @@ def steps_line(baseline, size=22, mark=20, gap=5):
     return choose([(f"over{10 ** n - 1}", f"[STEP_COUNT] > {10 ** n - 1}", line(n + 1, n // 3)) for n in (5, 4, 3, 2, 1)] + [("few", None, line(1, 0))])
 
 
-# On the charger, the watch puts its own battery badge over 12 o'clock. There's no pulse to read then either, so the battery moves to 9.
-on_charger = cell(-181, -16) + value(template("%s%%", "[BATTERY_PERCENT]"), -181, 25, 25, spacing=-.018, edge=INK)
-panel = choose([("charging", CHARGING, on_charger), ("worn", None, charge + heart_rate())]) + date_window + steps_line(201)
+panel = left_side() + date_window + steps_line(201)
 second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="234" y="12" width="12" height="12"><Fill color="{INK}"/></Ellipse>'
                '<Ellipse x="235" y="13" width="10" height="10"><Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
 
@@ -170,8 +172,7 @@ def weather_tap(light, side, low):
 
 
 # The fixed areas come last, so they win where the weather's area reaches into one.
-taps = (everywhere(weather_tap) + tap("battery", 170, 0, 140, 47) + tap("date", 356, 196, 114, 92)
-        + choose([(n, e, tap(reading, 10, 196, 114, 92)) for n, e, reading in (("charging", CHARGING, "battery"), ("worn", None, "heart"))])
+taps = (everywhere(weather_tap) + tap("date", 356, 196, 114, 92) + tap("heart", 10, 196, 114, 44) + tap("battery", 10, 240, 114, 70)
         + tap("time", 150, 338, 180, 82) + tap("steps", 140, 420, 200, 60))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel

@@ -96,8 +96,6 @@ def aura(i, r):
 def ticks(awake):
     out = ""
     for i in range(60):
-        if awake and i == 0:
-            continue    # the battery is there
         if i % 5 == 0:
             w, length = (4, 16) if i % 15 else (6, 22)
             part = box(-w / 2, -232, w, length, 2, "#fffcf1" if awake else "#aab0ba")

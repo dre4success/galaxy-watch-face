@@ -225,62 +225,35 @@
 </Condition>
 <Condition>
 <Expressions>
-<Expression name="charging">
-<![CDATA[[BATTERY_CHARGING_STATUS]]]>
+<Expression name="three">
+<![CDATA[round([HEART_RATE]) > 99]]>
+</Expression>
+<Expression name="two">
+<![CDATA[round([HEART_RATE]) > 0]]>
 </Expression>
 </Expressions>
-<Compare expression="charging">
-<PartImage x="36" y="214" width="50" height="20">
-<Image resource="battery_window"/>
+<Compare expression="three">
+<PartImage x="27" y="211" width="20" height="20" tintColor="#FFCEAA">
+<Image resource="ic_heart"/>
 </PartImage>
-<PartDraw x="39" y="217" width="40" height="14">
-<Rectangle x="0" y="0" width="40" height="14">
-<Transform target="width" value="40 * [BATTERY_PERCENT] / 100"/>
-<Fill color="#B26F4F"/>
-</Rectangle>
-</PartDraw>
-<PartText x="-6" y="236" width="130" height="40" pivotX="0.5" pivotY="0.5">
+<PartText x="5" y="203" width="130" height="38" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="25" color="#FFFCF1" letterSpacing="-0.018">
+<Font family="arimo_600" size="24" color="#FFFCF1">
 <Outline color="#081329" width="2.5">
-<Template>%s%%<Parameter expression="[BATTERY_PERCENT]"/>
+<Template>%s<Parameter expression="round([HEART_RATE])"/>
 </Template>
 </Outline>
 </Font>
 </Text>
 </PartText>
 </Compare>
-<Default>
-<PartImage x="217" y="24" width="50" height="20">
-<Image resource="battery_window"/>
-</PartImage>
-<PartDraw x="220" y="27" width="40" height="14">
-<Rectangle x="0" y="0" width="40" height="14">
-<Transform target="width" value="40 * [BATTERY_PERCENT] / 100"/>
-<Fill color="#B26F4F"/>
-</Rectangle>
-</PartDraw>
-<PartText x="175" y="19" width="130" height="30" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="19" color="#FFFCF1">
-<Template>%s<Parameter expression="[BATTERY_PERCENT]"/>
-</Template>
-</Font>
-</Text>
-</PartText>
-<PartImage x="45" y="209" width="28" height="28" tintColor="#FFCEAA">
+<Compare expression="two">
+<PartImage x="34" y="211" width="19" height="20" tintColor="#FFCEAA">
 <Image resource="ic_heart"/>
 </PartImage>
-<Condition>
-<Expressions>
-<Expression name="some">
-<![CDATA[round([HEART_RATE]) > 0]]>
-</Expression>
-</Expressions>
-<Compare expression="some">
-<PartText x="-6" y="234" width="130" height="43" pivotX="0.5" pivotY="0.5">
+<PartText x="5" y="203" width="130" height="38" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="27" color="#FFFCF1">
+<Font family="arimo_600" size="24" color="#FFFCF1">
 <Outline color="#081329" width="2.5">
 <Template>%s<Parameter expression="round([HEART_RATE])"/>
 </Template>
@@ -290,17 +263,35 @@
 </PartText>
 </Compare>
 <Default>
-<PartText x="-6" y="234" width="130" height="43" pivotX="0.5" pivotY="0.5">
+<PartImage x="41" y="211" width="19" height="20" tintColor="#FFCEAA">
+<Image resource="ic_heart"/>
+</PartImage>
+<PartText x="5" y="203" width="130" height="38" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="27" color="#FFFCF1">
+<Font family="arimo_600" size="24" color="#FFFCF1">
 <Outline color="#081329" width="2.5">–</Outline>
 </Font>
 </Text>
 </PartText>
 </Default>
 </Condition>
-</Default>
-</Condition>
+<PartImage x="34" y="249" width="50" height="20">
+<Image resource="battery_window"/>
+</PartImage>
+<PartDraw x="37" y="252" width="40" height="14">
+<Rectangle x="0" y="0" width="40" height="14">
+<Transform target="width" value="40 * [BATTERY_PERCENT] / 100"/>
+<Fill color="#B26F4F"/>
+</Rectangle>
+</PartDraw>
+<PartText x="-8" y="244" width="130" height="30" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="19" color="#FFFCF1">
+<Template>%s<Parameter expression="[BATTERY_PERCENT]"/>
+</Template>
+</Font>
+</Text>
+</PartText>
 <PartImage x="397" y="203" width="46" height="74">
 <Image resource="date_window"/>
 <Transform target="alpha" value="255 - 55 * (clamp((360 - ([HOUR_0_23] * 60 + [MINUTE])) / 120, 0, 1) + clamp((([HOUR_0_23] * 60 + [MINUTE]) - 1080) / 120, 0, 1))"/>
@@ -1763,24 +1754,6 @@
 </Group>
 </Default>
 </Condition>
-<PartDraw x="170" y="0" width="47" height="47" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="47" height="47">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="216" y="0" width="47" height="47" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="47" height="47">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="263" y="0" width="47" height="47" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="47" height="47">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
 <PartDraw x="356" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
 <Rectangle x="0" y="0" width="92" height="92">
@@ -1793,41 +1766,36 @@
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<Condition>
-<Expressions>
-<Expression name="charging">
-<![CDATA[[BATTERY_CHARGING_STATUS]]]>
-</Expression>
-</Expressions>
-<Compare expression="charging">
-<PartDraw x="10" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="92" height="92">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="32" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="92" height="92">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-</Compare>
-<Default>
-<PartDraw x="10" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="10" y="196" width="44" height="44" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="92" height="92">
+<Rectangle x="0" y="0" width="44" height="44">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="32" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="45" y="196" width="44" height="44" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="92" height="92">
+<Rectangle x="0" y="0" width="44" height="44">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-</Default>
-</Condition>
+<PartDraw x="80" y="196" width="44" height="44" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="44" height="44">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="10" y="240" width="70" height="70" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="70" height="70">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="54" y="240" width="70" height="70" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
+<Rectangle x="0" y="0" width="70" height="70">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
 <PartDraw x="150" y="338" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="ALARM"/>
 <Rectangle x="0" y="0" width="82" height="82">
