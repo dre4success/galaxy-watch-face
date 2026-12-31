@@ -1,42 +1,122 @@
 #!/usr/bin/env python3
-"""Checks that no two cases of a <Condition> are ever true together: tools/check-overlap.py <watchface.xml>...
+"""Checks that no two cases of a <Condition> are true together: tools/check-overlap.py [watchface.xml ...], or all the faces.
 
 Google's watch-face software uses the first case that fits. Samsung's doesn't look again at a case that was already true, so when
 an earlier one ends, it falls to the default instead. The format checker and the emulator both accept overlapping cases.
+
+Times, battery and weather conditions are tried in full. Steps, heart rate and temperature are sampled: a few usual values, and
+every limit in the cases with the numbers either side of it. Anything it can't read is an error, never a pass.
 """
+import ast
 import itertools
 import math
+import pathlib
 import re
 import sys
 import xml.etree.ElementTree as ET
 
-# Every minute of the day, and values on both sides of every limit the faces use.
-VALUES = {"HOUR_0_23": range(24), "HOUR_0_11": range(12), "HOUR_1_12": range(1, 13), "MINUTE": range(60), "SECOND": range(60),
-          "BATTERY_PERCENT": range(101), "HEART_RATE": [0, 1, 39, 40, 72, 99, 100, 101, 180, 220], "WEATHER.CONDITION": range(16),
-          "WEATHER.TEMPERATURE": [-40, -10, -9, 0, 9, 10, 99, 100, 120], "STEP_PERCENT": [0, 1, 50, 99, 100, 101, 250],
-          "STEP_COUNT": [0, 1, 999, 1000, 9999, 10000, 99999, 100000, 250000]}
-YES_NO = {"WEATHER.IS_AVAILABLE", "WEATHER.IS_ERROR", "WEATHER.IS_DAY", "IS_24_HOUR_MODE", "BATTERY_CHARGING_STATUS"}
+YES_NO = [False, True]
+FULL = {"HOUR_0_23": range(24), "HOUR_0_11": range(12), "HOUR_1_12": range(1, 13), "MINUTE": range(60), "SECOND": range(60),
+        "BATTERY_PERCENT": range(101), "WEATHER.CONDITION": range(16), "WEATHER.IS_AVAILABLE": YES_NO, "WEATHER.IS_ERROR": YES_NO,
+        "WEATHER.IS_DAY": YES_NO, "IS_24_HOUR_MODE": YES_NO, "BATTERY_CHARGING_STATUS": YES_NO}
+SAMPLED = {"HEART_RATE": [0, 72, 220], "WEATHER.TEMPERATURE": [-40, 0, 14, 120], "STEP_PERCENT": [0, 84, 250], "STEP_COUNT": [0, 8412, 250000]}
+FUNCTIONS = {"floor": math.floor, "ceil": math.ceil, "round": round}
+ALLOWED = (ast.Expression, ast.BoolOp, ast.And, ast.Or, ast.UnaryOp, ast.Not, ast.Invert, ast.USub, ast.BinOp, ast.Add, ast.Sub, ast.Mult,
+           ast.Div, ast.Mod, ast.Compare, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Call, ast.Name, ast.Load, ast.Constant)
+
+
+class Unsupported(Exception):
+    pass
+
+
+def number(node):
+    """The value of a plain number, or None."""
+    if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+        value = number(node.operand)
+        return None if value is None else -value
+    return node.value if isinstance(node, ast.Constant) and type(node.value) in (int, float) else None
+
+
+def read(text):
+    """The expression as a function of the readings, the readings it uses, and the limits it sets on the sampled ones."""
+    names, limits = {}, {}
+
+    def name(match):
+        if match[1] not in FULL and match[1] not in SAMPLED:
+            raise Unsupported(f"[{match[1]}] has no values to try. Add some to this script: {text}")
+        names["r_" + match[1].replace(".", "_")] = match[1]
+        return " r_" + match[1].replace(".", "_") + " "
+    # "!" binds tightly and Python's "not" doesn't, so it goes in as "~" and is swapped below.
+    code = re.sub(r"!(?!=)", "~", re.sub(r"\[([A-Z0-9_.]+)\]", name, text)).replace("&&", " and ").replace("||", " or ")
+    try:
+        tree = ast.parse(code.strip(), mode="eval")
+    except SyntaxError:
+        raise Unsupported(f"can't read: {text}") from None
+    called = {id(n.func) for n in ast.walk(tree) if isinstance(n, ast.Call)}
+    direct = set()      # where a sampled reading is compared with a plain number, so its limits are known
+    for n in ast.walk(tree):
+        ok = isinstance(n, ALLOWED)
+        if isinstance(n, ast.Call):
+            ok = isinstance(n.func, ast.Name) and n.func.id in FUNCTIONS and len(n.args) == 1 and not n.keywords
+        elif isinstance(n, ast.Name):
+            ok = id(n) in called or n.id in names
+        elif isinstance(n, ast.Constant):
+            ok = type(n.value) in (int, float)
+        elif isinstance(n, ast.Compare):
+            ok = len(n.ops) == 1
+            for side, other in ((n.left, n.comparators[0]), (n.comparators[0], n.left)):
+                inner = side.args[0] if isinstance(side, ast.Call) and len(side.args) == 1 else side
+                if isinstance(inner, ast.Name) and names.get(inner.id) in SAMPLED and number(other) is not None:
+                    direct.add(id(inner))
+                    limits.setdefault(names[inner.id], set()).add(number(other))
+        if not ok:
+            raise Unsupported(f"{type(n).__name__} isn't supported here: {text}")
+        if isinstance(n, ast.UnaryOp) and isinstance(n.op, ast.Invert):
+            n.op = ast.Not()
+    for n in ast.walk(tree):
+        if isinstance(n, ast.Name) and names.get(n.id) in SAMPLED and id(n) not in direct:
+            raise Unsupported(f"[{names[n.id]}] is only sampled, so it must be compared with a plain number: {text}")
+    compiled = compile(tree, "<expression>", "eval")
+    return lambda readings: eval(compiled, {"__builtins__": {}, **FUNCTIONS}, {k: readings[v] for k, v in names.items()}), set(names.values()), limits
 
 
 def check(path):
     found, seen = [], set()
     for condition in ET.parse(path).iter("Condition"):
-        cases = [(e.get("name"), " ".join(e.text.split())) for e in condition.find("Expressions")]
-        if len(cases) < 2 or tuple(cases) in seen:
+        cases = tuple((e.get("name"), " ".join((e.text or "").split())) for e in condition.iterfind("Expressions/Expression"))
+        if cases in seen:
             continue
-        seen.add(tuple(cases))
-        names = sorted(set(re.findall(r"\[([A-Z0-9_.]+)\]", " ".join(e for _, e in cases))))
-        code = ", ".join(re.sub(r"!(?!=)", " not ", re.sub(r"\[([A-Z0-9_.]+)\]", lambda m: m[1].replace(".", "_"), e)).replace("&&", " and ").replace("||", " or ") for _, e in cases)
-        test = eval(f"lambda {', '.join(n.replace('.', '_') for n in names)}: ({code})", {"floor": math.floor, "ceil": math.ceil, "round": round})
+        seen.add(cases)
+        tests = [(name, *read(text)) for name, text in cases]
+        names = sorted(set().union(*(used for _, _, used, _ in tests)))
+        values = {n: FULL[n] if n in FULL else sorted({*SAMPLED[n], *(limit + d for *_, limits in tests for limit in limits.get(n, ()) for d in (-1, 0, 1))}) for n in names}
         pairs = {}
-        for values in itertools.product(*([False, True] if n in YES_NO else VALUES[n] for n in names)):
-            true = [cases[i][0] for i, t in enumerate(test(*values)) if t]
+        for combination in itertools.product(*(values[n] for n in names)):
+            readings = dict(zip(names, combination))
+            true = tuple(name for name, test, *_ in tests if test(readings))
             if len(true) > 1:
-                pairs.setdefault(tuple(true), dict(zip(names, values)))
-        found += [f"  {' and '.join(p)} are both true, for example at {v}" for p, v in pairs.items()]
-    print(f"{path}: {len(seen)} sets of cases, " + ("no overlaps" if not found else f"{len(found)} overlaps"), *found, sep="\n")
+                pairs.setdefault(true, readings)
+        found += [f"  {' and '.join(p)} are true together, for example at {v}" for p, v in pairs.items()]
+    if not seen:
+        raise Unsupported("no conditions in this file")
+    print(f"{path}: tried {len(seen)} sets of cases, " + (f"{len(found)} overlaps" if found else "no overlaps found"), *found, sep="\n")
     return not found
 
 
+def main(paths):
+    paths = paths or sorted(pathlib.Path(__file__).resolve().parent.parent.glob("*/res/raw/watchface.xml"))
+    if not paths:
+        print("no watch faces found", file=sys.stderr)
+        return 2
+    result = 0
+    for path in paths:
+        try:
+            result = max(result, 0 if check(path) else 1)
+        except (Unsupported, OSError, ET.ParseError, ZeroDivisionError) as problem:
+            print(f"{path}: NOT CHECKED, {problem}", file=sys.stderr)
+            result = 2
+    return result
+
+
 if __name__ == "__main__":
-    sys.exit(0 if all([check(p) for p in sys.argv[1:]]) else 1)
+    sys.exit(main(sys.argv[1:]))

@@ -34,7 +34,8 @@ cap matches the dot today, but it's a picture, so decide in step 1 whether it ch
 
 **Passing the format checker doesn't prove that a face works.** Earlier faces passed it, then failed to load or showed
 the wrong thing on a real system. The emulator doesn't prove it either: it runs Google's software and the watch runs
-Samsung's. Run `tools/check-overlap.py` too. It finds rules that overlap, which only go wrong on the watch.
+Samsung's. Run `tools/check-overlap.py` too. It looks for rules that overlap, which only go wrong on the watch. It samples
+steps, heart rate and temperature, so a pass isn't proof for those.
 
 ### The risky part of each
 
