@@ -112,8 +112,8 @@ def digital(colour):
     return choose([("is24", "[IS_24_HOUR_MODE]", line("[HOUR_0_23_Z]")), ("is12", None, line("[HOUR_1_12]"))])
 
 
-# --- Four readings in fixed places round the hands: heart rate and battery in the sky, steps and the day on the ground.
-SIDE, UPPER, LOWER = 166, -70, 96   # how far out they sit, and the baselines of the two rows
+# --- Four readings in fixed places round the hands: heart rate and battery in the sky, steps at 9 o'clock and the date at 3.
+SIDE, UPPER = 166, -70   # how far out the upper two sit, and their baseline
 
 
 def value(content, x, baseline, size, **more):
@@ -128,8 +128,8 @@ def shadow(name, x, y, size):
 # The sky is bright behind the upper two, so darken its edges a little.
 shade = (f'<PartDraw {FULL}><Rectangle x="0" y="0" width="480" height="480"><Fill color="#000000"><LinearGradient startX="0" startY="0" endX="480" endY="0" '
          'colors="#7D0B1223 #000B1223 #000B1223 #7D0B1223" positions="0 0.25 0.75 1"/></Fill></Rectangle></PartDraw>')
-# The date sits in a window, as on a mechanical watch, between the hands and the ticks.
-DATE_X, DATE_Y = 171, 59
+# The date sits in a window at 3 o'clock, as on a mechanical watch, between the hands and the ticks.
+DATE_X, DATE_Y = 180, 0
 
 
 def on_wheel(source, baseline, size, colour, width=""):
@@ -146,9 +146,10 @@ panel = (shadow("heart", -SIDE, -107, 28) + icon("heart", C - SIDE, C - 107, 28,
          + choose([("some", HAS_HEART, beats), ("none", None, value(NO_READING, -SIDE, UPPER, 27, edge=INK))])
          + shadow("battery", SIDE, -107, 28) + battery_icon(C + SIDE, C - 107, 28, PEACH)
          + value(template("%s%%", "[BATTERY_PERCENT]"), SIDE, UPPER, 25, spacing=-.018, edge=INK)
-         + icon("steps", C - 162, C + 58, 28, PEACH)
-         + choose([("many", "[STEP_COUNT] > 9999", value(template("%s", STEPS), -163, LOWER, 23, spacing=-.016)),
-                   ("few", None, value(template("%s", STEPS), -162, LOWER, 25, spacing=-.016))])
+         # The 9 o'clock mark points between the icon and the number. Five digits only fit between it and the hand at 21.
+         + icon("steps", C - 180, C - 16, 28, PEACH)
+         + choose([("many", "[STEP_COUNT] > 9999", value(template("%s", STEPS), -181, 25, 21, spacing=-.016)),
+                   ("few", None, value(template("%s", STEPS), -181, 26, 25, spacing=-.016))])
          + date_window)
 second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="234" y="12" width="12" height="12"><Fill color="{INK}"/></Ellipse>'
                '<Ellipse x="235" y="13" width="10" height="10"><Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
@@ -164,7 +165,7 @@ def weather_tap(where):
 
 # The fixed areas come last, so they win where the weather's area reaches into one.
 taps = (everywhere(weather_tap) + tap("heart", 22, 106, 106, 92) + tap("battery", 352, 106, 106, 92)
-        + tap("steps", 22, 268, 110, 100) + tap("date", 350, 254, 110, 106) + tap("time", 150, 378, 180, 78))
+        + tap("steps", 10, 200, 114, 88) + tap("date", 356, 200, 114, 88) + tap("time", 150, 378, 180, 78))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP) + shade
               + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
