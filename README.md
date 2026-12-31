@@ -10,7 +10,7 @@ with steps, battery, heart rate, weather and the date.
 Tap a reading to open its app, or the digital time to open Alarms. The taps open Samsung's own apps, so they suit a Galaxy Watch; `OPENS` in
 `shared/wff.py` lists them. Taps don't work while the always-on view is showing.
 
-Horizon's sun rises and sets with the real one in London, to within 8 minutes. A face can't tell where it is, so far from there its sky
+Horizon's sun rises and sets with the real one in London, usually to within about 10 minutes. A face can't tell where it is, so far from there its sky
 will be off. To move it, refit `NOON` and `HALF` in `horizon/make_face.py`.
 
 They use Watch Face Format version 2, so they need Wear OS 5 or later. There is no app code: each

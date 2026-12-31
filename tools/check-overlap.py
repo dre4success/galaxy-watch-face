@@ -23,6 +23,7 @@ FULL = {"HOUR_0_23": range(24), "HOUR_0_11": range(12), "HOUR_1_12": range(1, 13
         "DAY_OF_YEAR": (1, 32, 60, 80, 121, 152, 172, 213, 244, 264, 305, 335, 366), "IS_DAYLIGHT_SAVING_TIME": YES_NO}
 SAMPLED = {"HEART_RATE": [0, 72, 220], "WEATHER.TEMPERATURE": [-40, 0, 14, 120], "STEP_PERCENT": [0, 84, 250], "STEP_COUNT": [0, 8412, 250000]}
 FUNCTIONS = {"floor": math.floor, "ceil": math.ceil, "round": round, "sin": math.sin, "cos": math.cos, "clamp": lambda v, low, high: max(low, min(high, v))}
+ROUNDING = {"floor", "ceil", "round"}      # a sampled reading can go through these and its limit is still known
 ALLOWED = (ast.Expression, ast.BoolOp, ast.And, ast.Or, ast.UnaryOp, ast.Not, ast.Invert, ast.USub, ast.BinOp, ast.Add, ast.Sub, ast.Mult,
            ast.Div, ast.Mod, ast.Compare, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Call, ast.IfExp, ast.Name, ast.Load, ast.Constant)
 
@@ -68,7 +69,8 @@ def read(text):
         elif isinstance(n, ast.Compare):
             ok = len(n.ops) == 1
             for side, other in ((n.left, n.comparators[0]), (n.comparators[0], n.left)):
-                inner = side.args[0] if isinstance(side, ast.Call) and len(side.args) == 1 else side
+                rounded = isinstance(side, ast.Call) and isinstance(side.func, ast.Name) and side.func.id in ROUNDING and len(side.args) == 1
+                inner = side.args[0] if rounded else side
                 if isinstance(inner, ast.Name) and names.get(inner.id) in SAMPLED and number(other) is not None:
                     direct.add(id(inner))
                     limits.setdefault(names[inner.id], set()).add(number(other))

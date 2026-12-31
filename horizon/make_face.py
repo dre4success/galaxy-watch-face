@@ -15,7 +15,7 @@ WHITE, PEACH, INK = "#FFFCF1", "#FFCEAA", "#081329"
 
 # --- The sky follows the seasons. It has a clock of its own, which always reads 5:30 when the sun really rises and 18:30 when it sets,
 # and runs faster or slower in between. So everything below is laid out once, for one day, and suits every day of the year.
-# A face isn't told the time of sunrise or where it is, so this is for London: curves fitted to NOAA's formula, within 8 minutes.
+# A face isn't told the time of sunrise or where it is, so this is for London: curves fitted to NOAA's formula, usually within about 10 minutes.
 NOON = ("(720.5 + 7.4 * cos(0.0172 * [DAY_OF_YEAR] - 1.638) + 9.9 * cos(0.0344 * [DAY_OF_YEAR] - 1.244)"
         " + ([IS_DAYLIGHT_SAVING_TIME] ? 60 : 0))")                   # when the sun is highest, in minutes since midnight
 HALF = "(368.2 + 127.3 * cos(0.0172 * [DAY_OF_YEAR] - 2.976))"      # half the time from sunrise to sunset
