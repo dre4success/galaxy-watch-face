@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws Horizon's pictures into res/drawable-nodpi. The drawing started as design H6, and "Four corners" set where things go.
+"""Draws Horizon's pictures into res/drawable-nodpi. The drawing started as design H6, and "Quiet sky" set where things go.
 
 The design mixes its colours by the hour. This format can't change a colour while it runs, but
 fading one picture over another gives the same result, so there is a sky and a valley for each of

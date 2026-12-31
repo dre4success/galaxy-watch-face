@@ -166,7 +166,7 @@ def weather_tap(light, side, low):
 
 # The fixed areas come last, so they win where the weather's area reaches into one.
 taps = (everywhere(weather_tap) + tap("battery", 170, 0, 140, 47) + tap("date", 356, 192, 114, 96) + tap("heart", 10, 192, 114, 96)
-        + tap("time", 150, 340, 180, 82) + tap("steps", 140, 422, 200, 58))
+        + tap("time", 150, 338, 180, 82) + tap("steps", 140, 420, 200, 60))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
