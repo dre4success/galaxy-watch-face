@@ -49,7 +49,7 @@ def digits(ink, outline=None):
         content = template("%s", value)
         if outline:
             content = f'<Outline width="3.5" color="{outline}">{content}</Outline>'
-        # Don't rename this font back to "anton". On Dre's Galaxy Watch Ultra, this app drew that name in the
+        # Don't rename this font back to "anton". On the Galaxy Watch Ultra, this app drew that name in the
         # default font, even after a reinstall. The same file works there under another font or app name.
         return text(content, 240, baseline, 184, "anton_regular", ink, width=480)
     hour = choose([("is24", "[IS_24_HOUR_MODE]", row("[HOUR_0_23_Z]", 235)), ("is12", None, row("[HOUR_1_12]", 235))])

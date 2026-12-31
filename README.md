@@ -1,11 +1,15 @@
 # Galaxy Watch faces
 
-Three faces for the first Galaxy Watch Ultra (480×480). Each shows the time as hands and digits,
+![Horizon, a valley under a blue sky; Wedge, big digits split between orange and black; and Duet, a gold clock on green](docs/faces.png)
+
+Three faces for the first Galaxy Watch Ultra (480×480), by [dre4success](https://dre4success.com). Each shows the time as hands and digits,
 with steps, battery, heart rate, weather and the date.
 
-- **Duet**: a gold clock on green, with gauges that fill as you walk and as the battery charges
-- **Wedge**: big digits, repainted in a new colour each time the hands meet
-- **Horizon**: a valley whose sky follows the hour and the seasons, with the weather on the sun or the moon as it crosses, and the date in a window
+- **Horizon** (left): a valley whose sky follows the hour and the seasons, with the weather on the sun or the moon as it crosses, and the date in a window
+- **Wedge** (middle): big digits, repainted in a new colour each time the hands meet
+- **Duet** (right): a gold clock on green, with gauges that fill as you walk and as the battery charges
+
+They're made for one watch and tested on it. Other round Wear OS watches may show them, but nobody has tried.
 
 Tap a reading to open its app, or the digital time to open Alarms. The taps open Samsung's own apps, so they suit a Galaxy Watch; `OPENS` in
 `shared/wff.py` lists them. Taps don't work while the always-on view is showing.
@@ -54,6 +58,10 @@ tools/check-overlap.py       # all faces: looks for rules that work on the emula
 
 `shared/` holds the icons, fonts and helpers that the faces have in common.
 
+**Samsung's watch doesn't always behave like the emulator.** When two cases of a `<Condition>` are true together, Google's software uses the
+first. When that one ended, our Galaxy Watch Ultra (Wear OS 6) went to the default instead of the next one, so after noon Horizon's weather
+landed in the wrong place. `tools/check-overlap.py` looks for cases like that, in any Watch Face Format file.
+
 Ideas for letting the wearer change colours are in [the customization plan](docs/customization.md). None are built yet.
 
 ## Install on the watch
@@ -86,3 +94,10 @@ If `adb` isn't found, it's in `platform-tools` inside the SDK folder. When you'r
 **Turn off automatic Wi-Fi** again, because they use battery.
 
 Pairing steps are from [Samsung's guide](https://developer.samsung.com/health/sensor/guide/connect-watch.html).
+
+## Licence
+
+The code, layouts and drawings are under the [MIT licence](LICENSE): use them as you like, and keep the credit to dre4success. The fonts belong
+to their own authors and are under the [SIL Open Font License](shared/fonts/OFL.txt).
+
+This is a personal project. It isn't connected to Samsung or Google.

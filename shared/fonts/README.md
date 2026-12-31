@@ -1,4 +1,4 @@
-All fonts are free to bundle, under the SIL Open Font License 1.1.
+All fonts are free to bundle, under the [SIL Open Font License 1.1](OFL.txt).
 
 | File | Font | Used for |
 |---|---|---|
