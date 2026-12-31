@@ -18,6 +18,7 @@ CHARGING = "[BATTERY_CHARGING_STATUS]"
 # The last update failed, but the watch still has the reading before it.
 OLD_WEATHER = "[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]"
 NO_READING = "\u2013"
+EDGE_WIDTH = 2.5
 
 # The 16 weather conditions, grouped by the icon that shows them. Order matters: the first match wins.
 SKY = [
@@ -108,11 +109,15 @@ def rise(font, size):
     return _metrics[font] * size
 
 
-def text(content, cx, baseline, size, font, colour, spacing=0, width=240, extra=""):
-    """One centred line. The format centres text in a box, so work out the box from the baseline."""
+def text(content, cx, baseline, size, font, colour, spacing=0, width=240, extra="", edge=""):
+    """One centred line. The format centres text in a box, so work out the box from the baseline.
+
+    edge: the colour of a thin outline, for text on a busy or bright picture.
+    """
     h = round(size * 1.6)
     top = baseline - rise(font, size) - h / 2
     gap = f' letterSpacing="{spacing}"' if spacing else ""
+    content = f'<Outline color="{edge}" width="{EDGE_WIDTH}">{content}</Outline>' if edge else content
     return (f'<PartText {geo(cx - width / 2, top, width, h)} pivotX="0.5" pivotY="0.5">{extra}'
             f'<Text align="CENTER"><Font family="{font}" size="{size}" color="{colour}"{gap}>{content}</Font></Text></PartText>')
 

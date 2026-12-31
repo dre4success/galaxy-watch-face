@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Writes res/raw/watchface.xml for Horizon (design H6)."""
+"""Writes res/raw/watchface.xml for Horizon (design H6, laid out as "Four corners")."""
 import math
 import pathlib
 import sys
@@ -9,10 +9,9 @@ sys.path.insert(0, str(here.parent / "shared"))
 from make_art import CLOUD_H, CLOUD_W, VALLEY_TOP  # noqa: E402
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, battery_icon, choose, geo,  # noqa: E402
                  group, icon, image, tap, template, text, transform, write)
-
 C = 240
 NOW = "([HOUR_0_23] * 60 + [MINUTE])"      # minutes since midnight
-WHITE, PEACH = "#FFFCF1", "#FFCEAA"
+WHITE, PEACH, INK = "#FFFCF1", "#FFCEAA", "#081329"
 
 
 # --- The sky and valley fade from one moment's picture to the next. Between fades there is only one to draw.
@@ -28,28 +27,28 @@ def between(kind, y, h):
 
 
 # --- The sun crosses the sky from 5:30 to 18:30. Outside those hours the moon is up, and it doesn't move.
+# Everything in the sky stays further from the middle than the minute hand reaches, so a hand never hides the temperature.
+# The number keeps to an arc near the rim. The sun starts below it, climbs to meet it, and drops away again before it sets.
 MOON = f"({NOW} < 330) || ({NOW} > 1110)"
-MOON_X, MOON_Y = -73, -135
-SUN_X = f"round(294 * ({NOW} - 330) / 780 - 147)"
-SUN_Y = f"round(-33 - 115 * sin({math.pi:.6f} * ({NOW} - 330) / 780))"
+AWAY = f"(({NOW} - 720) / 390)"     # -1 at sunrise, 0 at noon, 1 at sunset
+ARC, SWING, DROP = 181, .605, 135   # the arc's radius, how far it swings each way in radians, and how low the sun starts
+NUMBER_X, NUMBER_Y = f"round({ARC} * sin({SWING} * {AWAY}))", f"round(-{ARC} * cos({SWING} * {AWAY}))"
+SUN_Y = f"round(-{ARC} * cos({SWING} * {AWAY}) + {DROP} * pow(clamp((abs({AWAY}) - 0.48) / 0.52, 0, 1), 2))"
 
-
-def sun_y(minute):
-    return round(-33 - 115 * math.sin(math.pi * (minute - 330) / 780))
-
-
-# While the sun is high the temperature is written on it. Near the hills it sits above the sun instead.
-HIGH = [m for m in range(330, 1111) if sun_y(m) < -85]
-WHERE = [("moon", MOON), ("high", f"({NOW} >= {HIGH[0]}) && ({NOW} <= {HIGH[-1]})"), ("rising", f"{NOW} < 720"), ("setting", None)]
+# From 7:00 to 17:00 the number is written on the sun and moves with it. Before and after, it sits above the sun.
+WHERE = [("moon", MOON), ("rising", f"{NOW} < 420"), ("morning", f"{NOW} < 720"), ("afternoon", f"{NOW} <= 1020"), ("setting", None)]
 CLOUDS = [("partly", "14"), ("cloudy", "2"), ("fog", "3"), ("fog", "13"), ("rain", "4"), ("rain", "6"), ("rain", "12"),
           ("snow", "5"), ("snow", "7"), ("snow", "11"), ("thunder", "9"), ("sleet", "10"), ("wind", "15")]
+MOON_AT, MOON_NUMBER = (-58, -164), (10, -175)
 
 
-def in_sky(where, body, half):
-    """Something `half` wide each way that travels with the sun or stays with the moon."""
+def in_sky(where, body, half, sun=False):
+    """Something `half` wide each way, centred on the temperature, or on the sun or moon itself."""
     if where == "moon":
-        return group("sky", body, geo(C + MOON_X - half, C + MOON_Y - half, 2 * half, 2 * half))
-    return group("sky", transform("x", f"{C - half} + {SUN_X}") + transform("y", f"{C - half} + {SUN_Y}") + body,
+        x, y = MOON_AT if sun else MOON_NUMBER
+        return group("sky", body, geo(C + x - half, C + y - half, 2 * half, 2 * half))
+    y = SUN_Y if sun or where in ("morning", "afternoon") else NUMBER_Y
+    return group("sky", transform("x", f"{C - half} + {NUMBER_X}") + transform("y", f"{C - half} + {y}") + body,
                  geo(C - half, C - half, 2 * half, 2 * half))
 
 
@@ -59,28 +58,31 @@ def ball(r, colour, at):
 
 def sky_reading(where):
     """The temperature, a cloud for the weather, and an arrow when the reading is an old one."""
-    o = 120
-    # text x, baseline, size, colour | cloud x, y, scale, colour | arrow x, y
-    (tx, ty, ts, tc), (cx, cy, k, cc), (ax, ay) = {
-        "moon": ((58, 9, 36, "#FFF8E2"), (-12, 20, .85, "#8F9CC4"), (102, -4)),
-        "high": ((2, 11, 31, "#3A2308"), (36, 34, 1, "#F3F6FA"), (0, -22)),
-        "rising": ((0, -46, 34, "#FFF8E2"), (62, -54, .85, "#FFE9D6"), (0, -82)),
-        "setting": ((0, -46, 34, "#FFF8E2"), (-62, -54, .85, "#FFE9D6"), (0, -82)),
+    o = 100
+    on_sun = where in ("morning", "afternoon")
+    # The cloud keeps to the middle of the sky, away from the heart rate and the battery: x, y, scale, colour | arrow x, y
+    (cx, cy, k, cc), (ax, ay) = {
+        "moon": ((-66, 34, .85, "#8F9CC4"), (45, 0)),
+        "rising": ((63, 0, .85, "#FFE9D6"), (-44, 0)),
+        "morning": ((34, 35, .86, "#F3F6FA"), (0, -21)),
+        "afternoon": ((-34, 35, .86, "#F3F6FA"), (0, -21)),
+        "setting": ((-63, 0, .85, "#FFE9D6"), (44, 0)),
     }[where]
+    size, colour, font, edge = (28, "#3A2308", "arimo_700", "") if on_sun else (31, "#FFF8E2", "arimo_600", INK)
     # The second cloud goes on the side away from the number.
-    pictures = {"cloudy": "cloudy_left"} if where == "setting" else {}
+    pictures = {"cloudy": "cloudy_left"} if cx < 0 else {}
     squeeze = transform("scaleX", "([WEATHER.TEMPERATURE] > 99) ? 0.88 : 1")
     w, h = CLOUD_W * k, CLOUD_H * k
-    return (text(template("%s\u00b0", "[WEATHER.TEMPERATURE]"), o + tx, o + ty, ts, "arimo_600" if where == "moon" else "arimo_700", tc, width=110, extra=squeeze)
+    return (text(template("%s\u00b0", "[WEATHER.TEMPERATURE]"), o + 1, o + size * .36, size, font, colour, width=110, extra=squeeze, edge=edge)
             + choose([(f"c{code}", f"[WEATHER.CONDITION] == {code}", image("cloud_" + pictures.get(n, n), o + cx - w / 2, o + cy - h / 2, w, h, cc)) for n, code in CLOUDS])
-            + choose([("old", OLD_WEATHER, icon("stale", o + ax, o + ay, 15, tc))]))
+            + choose([("old", OLD_WEATHER, icon("stale", o + ax, o + ay, 15, colour))]))
 
 
 def light(where, known):
-    """The sun or moon itself. The sun is bigger when the temperature is written on it."""
+    """The sun or moon itself. The sun is bigger when there is a temperature to write on it."""
     if where == "moon":
-        return in_sky(where, image("moon_glow", 60, 60, 120, 120) + image("moon", 95, 95, 50, 50), 120)
-    return in_sky(where, image("sun_glow", 14, 14, 212, 212) + ball(37 if known else 25, "#FFF3C5", 120), 120)
+        return in_sky(where, image("moon_glow", 60, 60, 120, 120) + image("moon", 95, 95, 50, 50), 120, sun=True)
+    return in_sky(where, image("sun_glow", 14, 14, 212, 212) + ball(32 if known else 25, "#FFF3C5", 120), 120, sun=True)
 
 
 def everywhere(part):
@@ -93,84 +95,69 @@ stars = choose([("night", MOON, image("stars", 0, 0, 480, 480, body=transform("a
                     "alpha", f"107 * (clamp((420 - {NOW}) / 30, 0, 1) + clamp(({NOW} - 960) / 60, 0, 1))")))])
 
 
-# --- The hands fade where a reading sits, so a reading is never hidden.
+# --- The hands. Every reading is outside the circle they sweep, so nothing has to give way to anything.
 def hands(kind=""):
     # Not the format's own clock element: its minute hand glides, so late in a minute it points at the next one while
     # the digits still show this one. These step on the minute, together with the digits.
     def hand(name, length, angle):
-        return group(name, transform("angle", angle) + image(name + kind, C - 10, C - length - 2, 20, length + 20),
+        return group(name, transform("angle", angle) + image(name + kind, C - 12, C - length - 2, 24, length + 20),
                      pivotX="0.5", pivotY="0.5")
-    clock = hand("hour", 127, "[HOUR_0_11] * 30 + [MINUTE] * 0.5") + hand("minute", 204, "[MINUTE] * 6")
-    return clock + f'<PartImage {FULL} renderMode="MASK"><Image resource="fade{kind}"/></PartImage>'
+    return hand("hour", 102, "[HOUR_0_11] * 30 + [MINUTE] * 0.5") + hand("minute", 146, "[MINUTE] * 6")
 
 
-# The area round the temperature as x, y, width, height, corner. With an old reading it also takes in
-# the arrow, which is beside the number at night and above it by day. On a high sun both fit inside.
-AREA = {"moon": (26, -22, 64, 38, 10), "high": (-37, -37, 74, 74, 37), "rising": (-32, -76, 64, 36, 10), "setting": (-32, -76, 64, 36, 10)}
-AREA_OLD = {"moon": (26, -22, 86, 38, 10), "high": AREA["high"], "rising": (-32, -93, 64, 53, 10), "setting": (-32, -93, 64, 53, 10)}
-
-
-def zone(where, area, outside):
-    """A mask: the area itself, or everything but the area."""
-    x, y, w, h, r = area[where]
-    paint, o, edge = '<Fill color="#FFFFFF"/>', 480, 0
-    if outside:
-        # An outline 400 thick, whose inner edge is the edge of the area.
-        paint, edge = '<Stroke color="#FFFFFF" thickness="400"/>', 200
-    shape = (f'<RoundRectangle x="{o + x - edge}" y="{o + y - edge}" width="{w + 2 * edge}" height="{h + 2 * edge}" '
-             f'cornerRadiusX="{r + edge}" cornerRadiusY="{r + edge}">{paint}</RoundRectangle>')
-    if where == "moon":
-        return f'<PartDraw {geo(C + MOON_X - o, C + MOON_Y - o, 2 * o, 2 * o)} renderMode="MASK">{shape}</PartDraw>'
-    return (f'<PartDraw {geo(C - o, C - o, 2 * o, 2 * o)} renderMode="MASK">{transform("x", f"{C - o} + {SUN_X}")}'
-            f'{transform("y", f"{C - o} + {SUN_Y}")}{shape}</PartDraw>')
-
-
-def fading_hands(area):
-    def fade(where):
-        return (group("clear", group("whole", hands()) + zone(where, area, True))
-                + group("faint", group("whole", hands()) + zone(where, area, False), alpha=36))
-    return everywhere(fade)
-
-
-def digital(baseline, size, colour):
+def digital(colour):
     def line(hour):
-        return text(template("%s:%s", hour, "[MINUTE_Z]"), C, baseline, size, "arimo_600", colour, -.035, 300)
+        return text(template("%s:%s", hour, "[MINUTE_Z]"), C, C + 185, 32, "arimo_600", colour)
     return choose([("is24", "[IS_24_HOUR_MODE]", line("[HOUR_0_23_Z]")), ("is12", None, line("[HOUR_1_12]"))])
 
 
-def value(content, x, baseline, size, extra=""):
-    return text(content, C + x, C + baseline, size, "arimo_600", WHITE, width=130, extra=extra)
+# --- Four readings in fixed places round the hands: heart rate and battery in the sky, steps and the day on the ground.
+SIDE, UPPER, LOWER = 166, -70, 96   # how far out they sit, and the baselines of the two rows
 
 
-# Steps, heart rate and battery share one row, with steps and battery out at the edges. Time and date go below.
-EDGE = 157
-beats = value(template("%s", "round([HEART_RATE])"), 0, 80, 28)
-panel = (icon("steps", C - EDGE, C + 40, 30, PEACH) + value(template("%s", STEPS), -EDGE, 80, 28)
-         + icon("heart", C, C + 41, 26, PEACH) + choose([("some", HAS_HEART, beats), ("none", None, value(NO_READING, 0, 80, 28))])
-         + battery_icon(C + EDGE, C + 40, 29, PEACH) + value(template("%s%%", "[BATTERY_PERCENT]"), EDGE, 80, 28)
-         + text(f'<Upper>{template("%s · %s %s", "[DAY_OF_WEEK_S]", "[DAY]", "[MONTH_S]")}</Upper>', C, C + 194, 22, "arimo_600", PEACH, .068))
-second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="235" y="18" width="10" height="10">'
-               '<Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
+def value(content, x, baseline, size, **more):
+    return text(content, C + x, C + baseline, size, "arimo_600", WHITE, width=130, **more)
 
-# The weather's tap area travels with it: left, top, width and height from the middle of the sun or moon.
-WEATHER_TAP = {"moon": (-34, -42, 146, 90), "high": (-46, -46, 122, 118), "rising": (-42, -100, 138, 137), "setting": (-96, -100, 138, 137)}
+
+def shadow(name, x, y, size):
+    s = size * 26 / 24 * 96 / 64    # the picture has a wider margin than the icon it goes behind
+    return image("shadow_" + name, C + x - s / 2, C + y - s / 2, s, s)
+
+
+# The sky is bright behind the upper two, so darken its edges a little.
+shade = (f'<PartDraw {FULL}><Rectangle x="0" y="0" width="480" height="480"><Fill color="#000000"><LinearGradient startX="0" startY="0" endX="480" endY="0" '
+         'colors="#7D0B1223 #000B1223 #000B1223 #7D0B1223" positions="0 0.25 0.75 1"/></Fill></Rectangle></PartDraw>')
+beats = value(template("%s", "round([HEART_RATE])"), -SIDE, UPPER, 27, edge=INK)
+panel = (shadow("heart", -SIDE, -107, 28) + icon("heart", C - SIDE, C - 107, 28, PEACH)
+         + choose([("some", HAS_HEART, beats), ("none", None, value(NO_READING, -SIDE, UPPER, 27, edge=INK))])
+         + shadow("battery", SIDE, -107, 28) + battery_icon(C + SIDE, C - 107, 28, PEACH)
+         + value(template("%s%%", "[BATTERY_PERCENT]"), SIDE, UPPER, 25, spacing=-.018, edge=INK)
+         + icon("steps", C - 162, C + 58, 28, PEACH)
+         + choose([("many", "[STEP_COUNT] > 9999", value(template("%s", STEPS), -163, LOWER, 23, spacing=-.016)),
+                   ("few", None, value(template("%s", STEPS), -162, LOWER, 25, spacing=-.016))])
+         + text(f'<Upper>{template("%s", "[DAY_OF_WEEK_S]")}</Upper>', C + 169, C + 67, 21, "arimo_600", PEACH, .038, width=100)
+         + value(template("%s", "[DAY]"), 169, LOWER, 28))
+second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="234" y="12" width="12" height="12"><Fill color="{INK}"/></Ellipse>'
+               '<Ellipse x="235" y="13" width="10" height="10"><Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
+
+# The weather's tap area travels with it: left, top, width and height from the middle of the number.
+WEATHER_TAP = {"moon": (-108, -26, 154, 88), "rising": (-40, -26, 140, 88), "morning": (-42, -40, 118, 108), "afternoon": (-76, -40, 118, 108), "setting": (-100, -26, 140, 88)}
 
 
 def weather_tap(where):
     x, y, w, h = WEATHER_TAP[where]
-    return in_sky(where, tap("weather", 120 + x, 120 + y, w, h), 120)
+    return in_sky(where, tap("weather", 110 + x, 110 + y, w, h), 110)
 
 
-taps = (everywhere(weather_tap) + tap("steps", 30, 254, 104, 104) + tap("battery", 346, 254, 104, 104)
-        + tap("heart", 176, 262, 128, 72) + tap("time", 136, 334, 208, 64) + tap("date", 130, 398, 220, 76))
-awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
-              + image("ticks", 0, 0, 480, 480) + digital(C + 150, 70, WHITE) + panel
+# The fixed areas come last, so they win where the weather's area reaches into one.
+taps = (everywhere(weather_tap) + tap("heart", 22, 106, 106, 92) + tap("battery", 352, 106, 106, 92)
+        + tap("steps", 22, 268, 110, 100) + tap("date", 350, 268, 110, 100) + tap("time", 150, 378, 180, 78))
+awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP) + shade
+              + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.
-              + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 120))
-                         + choose([("old", OLD_WEATHER, fading_hands(AREA_OLD)), ("current", None, fading_hands(AREA))])),
-                        ("unknown", None, group("whole", hands()))])
-              + second + image("cap", C - 14, C - 14, 28, 28) + taps)
-resting = group("alwaysOn", ambient(255) + image("ticks_always_on", 0, 0, 480, 480) + digital(C + 130, 77, "#AAB0BA")
+              + choose([("known", HAS_WEATHER, everywhere(lambda w: in_sky(w, sky_reading(w), 100)))])
+              + group("whole", hands()) + second + image("cap", C - 14, C - 14, 28, 28) + taps)
+resting = group("alwaysOn", ambient(255) + image("ticks_always_on", 0, 0, 480, 480) + digital("#AAB0BA")
                 + group("whole", hands("_always_on")) + image("cap_always_on", C - 14, C - 14, 28, 28), alpha=0)
 
 if __name__ == "__main__":

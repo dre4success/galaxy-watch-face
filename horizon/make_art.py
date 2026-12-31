@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws Horizon's pictures into res/drawable-nodpi. The drawing is the approved design H6.
+"""Draws Horizon's pictures into res/drawable-nodpi. The drawing started as design H6, and "Four corners" set where things go.
 
 The design mixes its colours by the hour. This format can't change a colour while it runs, but
 fading one picture over another gives the same result, so there is a sky and a valley for each of
@@ -108,8 +108,8 @@ def ticks(awake):
 
 
 def hand(length, w, fill):
-    """A picture 20 wide, from 2 above the tip to 18 below the pivot."""
-    return svg(40, 2 * (length + 20), f"-10 {-length - 2} 20 {length + 20}",
+    """A picture 24 wide, from 2 above the tip to 18 below the pivot."""
+    return svg(48, 2 * (length + 20), f"-12 {-length - 2} 24 {length + 20}",
                box(-w / 2, -length, w, length + 16, w / 2, fill, f'stroke="{NAVY}" stroke-width="2.8"'))
 
 
@@ -117,12 +117,12 @@ def cap(fill, middle):
     return svg(56, 56, "-14 -14 28 28", circle(12, "#12182a", more=f'stroke="{fill}" stroke-width="2.5"') + circle(5, middle))
 
 
-def fade_mask(i, boxes):
-    """For the hands: solid, but only 14% strong over the readings."""
-    x = 'x="-240" y="-240" width="480" height="480"'
-    holes = "".join(box(*b, "#242424") for b in boxes)
-    return svg(480, 480, "-240 -240 480 480", f'<mask id="{i}" maskUnits="userSpaceOnUse" {x}><rect {x} fill="#fff"/>{holes}</mask>'
-               f'<rect {x} fill="#fff" mask="url(#{i})"/>')
+def shadow(icon):
+    """A soft dark shape to put behind an icon that sits on the sky, or it would fade into a bright sunrise."""
+    w, h, drawing = icon
+    parts = '<feMorphology operator="dilate" radius="1.5"/><feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="#071428"/><feComposite in2="b" operator="in"/>'
+    return svg(w + 32, h + 32, f"0 0 {w + 32} {h + 32}", f'<filter id="sh{len(drawing)}" x="-40%" y="-40%" width="180%" height="180%">{parts}</filter>'
+               f'<g filter="url(#sh{len(drawing)})"><g transform="translate(16 16)">{drawing}</g></g>')
 
 
 # --- The weather beside the sun or moon, in white. make_face.py tints it.
@@ -171,23 +171,17 @@ def weather():
     }
 
 
-# Where the hands fade: x, y, width, height and corner, from the middle of the dial. The heart's box runs into
-# the time's, or a solid sliver of the hour hand would show between them.
-STEPS_BOX, BATTERY_BOX = (-207, 20, 100, 66, 10), (107, 20, 100, 66, 10)
-HEART_BOX, TIME_BOX = (-45, 26, 90, 84, 12), (-104, 94, 208, 106, 15)
-
 if __name__ == "__main__":
     white = "#fffcf1"
     art = {f"sky_{n}": sky(c, f"s{n}") for n, c in MOMENTS.items()}
     art.update({f"valley_{n}": valley(c, f"v{n}") for n, c in MOMENTS.items()})
     art.update(stars=stars(), sun_glow=aura("sg", 106), moon_glow=aura("mg", 60), ticks=ticks(True), ticks_always_on=ticks(False),
                moon=svg(100, 100, "-25 -25 50 50", path("M11 -18A22 22 0 1 0 22 6A20 20 0 0 1 11 -18Z", "#fff8e2")),
-               cap=cap(white, "#ff9873"), cap_always_on=cap("#aab0ba", "#aab0ba"),
-               fade=fade_mask("fm", [STEPS_BOX, HEART_BOX, BATTERY_BOX, TIME_BOX]),
-               fade_always_on=fade_mask("fa", [(-102, 69, 204, 66, 15)]))
-    for name, length, w in (("hour", 127, 14), ("minute", 204, 9)):
+               cap=cap(white, "#ff9873"), cap_always_on=cap("#aab0ba", "#aab0ba"))
+    for name, length, w in (("hour", 102, 17), ("minute", 146, 12)):
         art[name], art[name + "_always_on"] = hand(length, w, white), hand(length, w, "#aab0ba")
     art.update({"cloud_" + n: a for n, a in weather().items()})
-    art.update({n: a for n, a in icons().items() if "_sky_" not in n})   # the sky itself shows the weather
+    ours = {n: a for n, a in icons().items() if "_sky_" not in n}   # the sky itself shows the weather
+    art.update(ours, shadow_heart=shadow(ours["ic_heart"]), shadow_battery=shadow(ours["ic_battery"]))
     render(art, here / "res/drawable-nodpi")
     print(len(art), "pictures")
