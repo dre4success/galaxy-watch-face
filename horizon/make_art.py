@@ -96,6 +96,8 @@ def aura(i, r):
 def ticks(awake):
     out = ""
     for i in range(60):
+        if awake and i == 0:
+            continue    # the battery is there
         if i % 5 == 0:
             w, length = (4, 16) if i % 15 else (6, 22)
             part = box(-w / 2, -232, w, length, 2, "#fffcf1" if awake else "#aab0ba")
@@ -107,22 +109,29 @@ def ticks(awake):
     return svg(480, 480, "-240 -240 480 480", out)
 
 
-def hand(length, w, fill):
-    """A picture 24 wide, from 2 above the tip to 18 below the pivot."""
+def hand(length, w, light, shade):
+    """Bold, with a ridge down the middle: one side catches the light. The picture is 24 wide, from 2 above the tip to 18 below the pivot."""
+    a, foot, bevel = w / 2, w * .34, w * .8     # half the width, half the width at the tail, and how long the tip is
+    outline = f"M{-foot} 15L{-a} {bevel - length}L0 {-length}L{a} {bevel - length}L{foot} 15Z"
     return svg(48, 2 * (length + 20), f"-12 {-length - 2} 24 {length + 20}",
-               box(-w / 2, -length, w, length + 16, w / 2, fill, f'stroke="{NAVY}" stroke-width="2.8"'))
+               path(outline, light, f'stroke="{NAVY}" stroke-width="2.8" stroke-linejoin="round"')
+               + path(f"M0 15L0 {-length}L{a} {bevel - length}L{foot} 15Z", shade) + path(outline, "none", f'stroke="{NAVY}" stroke-width="1.4" stroke-linejoin="round"'))
 
 
-def cap(fill, middle):
-    return svg(56, 56, "-14 -14 28 28", circle(12, "#12182a", more=f'stroke="{fill}" stroke-width="2.5"') + circle(5, middle))
+def cap(rim, middle):
+    return svg(56, 56, "-14 -14 28 28", circle(12, "#12182a", more=f'stroke="{rim}" stroke-width="2.5"') + circle(5, middle))
 
 
-def shadow(icon):
-    """A soft dark shape to put behind an icon that sits on the sky, or it would fade into a bright sunrise."""
-    w, h, drawing = icon
-    parts = '<feMorphology operator="dilate" radius="1.5"/><feGaussianBlur stdDeviation="3" result="b"/><feFlood flood-color="#071428"/><feComposite in2="b" operator="in"/>'
-    return svg(w + 32, h + 32, f"0 0 {w + 32} {h + 32}", f'<filter id="sh{len(drawing)}" x="-40%" y="-40%" width="180%" height="180%">{parts}</filter>'
-               f'<g filter="url(#sh{len(drawing)})"><g transform="translate(16 16)">{drawing}</g></g>')
+def moon():
+    """A full moon, pale enough to read the temperature on."""
+    shade = ('<radialGradient id="mo" cx=".4" cy=".38" r=".68"><stop offset=".55" stop-color="#f1f3fb"/><stop offset="1" stop-color="#b3bdda"/></radialGradient>')
+    marks = "".join(circle(r, "#cfd6ea", x, y) for r, x, y in ((4.4, -12, -17), (2.4, 0, -21.5), (3.4, 12, 18.5), (4.8, -7, 19.5), (2.2, 14, -17)))
+    return svg(112, 112, "-28 -28 56 56", shade + circle(28, "url(#mo)") + marks)
+
+
+def battery_window():
+    """A battery lying on its side, 46 by 20 with a 4 wide cap. make_face.py fills it to the charge level."""
+    return svg(100, 40, "0 0 50 20", box(46.5, 6, 3, 8, 1.5, "#ffe9d0") + box(.9, .9, 44.2, 18.2, 5, "#0b1223", 'fill-opacity=".88" stroke="#ffe9d0" stroke-width="1.7"'))
 
 
 # --- The date window: a pale wheel behind a metal frame, as on a mechanical watch.
@@ -190,12 +199,12 @@ if __name__ == "__main__":
     art = {f"sky_{n}": sky(c, f"s{n}") for n, c in MOMENTS.items()}
     art.update({f"valley_{n}": valley(c, f"v{n}") for n, c in MOMENTS.items()})
     art.update(stars=stars(), sun_glow=aura("sg", 106), moon_glow=aura("mg", 60), ticks=ticks(True), ticks_always_on=ticks(False),
-               moon=svg(100, 100, "-25 -25 50 50", path("M11 -18A22 22 0 1 0 22 6A20 20 0 0 1 11 -18Z", "#fff8e2")),
-               cap=cap(white, "#ff9873"), cap_always_on=cap("#aab0ba", "#aab0ba"))
-    for name, length, w in (("hour", 102, 17), ("minute", 146, 12)):
-        art[name], art[name + "_always_on"] = hand(length, w, white), hand(length, w, "#aab0ba")
+               moon=moon(), battery_window=battery_window(), date_window=date_window(),
+               cap=cap("#f0c993", "#ff9873"), cap_always_on=cap("#aab0ba", "#aab0ba"))
+    for name, length, w in (("hour", 102, 18), ("minute", 146, 13)):
+        art[name], art[name + "_always_on"] = hand(length, w, white, "#f0c993"), hand(length, w, "#b4bac4", "#8b929e")
     art.update({"cloud_" + n: a for n, a in weather().items()})
-    ours = {n: a for n, a in icons().items() if "_sky_" not in n}   # the sky itself shows the weather
-    art.update(ours, shadow_heart=shadow(ours["ic_heart"]), shadow_battery=shadow(ours["ic_battery"]), date_window=date_window())
+    # The sky itself shows the weather, and the battery has a drawing of its own.
+    art.update({n: a for n, a in icons().items() if "_sky_" not in n and "battery" not in n})
     render(art, here / "res/drawable-nodpi")
     print(len(art), "pictures")

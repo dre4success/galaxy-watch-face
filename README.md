@@ -5,7 +5,7 @@ with steps, battery, heart rate, weather and the date.
 
 - **Duet**: a gold clock on green, with gauges that fill as you walk and as the battery charges
 - **Wedge**: big digits, repainted in a new colour each time the hands meet
-- **Horizon**: a valley whose sky follows the hour, with the weather on the sun or beside the moon, and the date in a window
+- **Horizon**: a valley whose sky follows the hour, with the weather on the sun or the moon as it crosses, and the date in a window
 
 Tap a reading to open its app, or the digital time to open Alarms. The taps open Samsung's own apps, so they suit a Galaxy Watch; `OPENS` in
 `shared/wff.py` lists them. Taps don't work while the always-on view is showing.
