@@ -10,8 +10,18 @@ from make_art import BATTERY_H, BATTERY_W, CLOUD_H, CLOUD_W, DATE_H, DATE_W, VAL
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, choose, geo,  # noqa: E402
                  group, icon, image, tap, template, text, transform, write)
 C = 240
-NOW = "([HOUR_0_23] * 60 + [MINUTE])"      # minutes since midnight
 WHITE, PEACH, INK = "#FFFCF1", "#FFCEAA", "#081329"
+
+
+# --- The sky follows the seasons. It has a clock of its own, which always reads 5:30 when the sun really rises and 18:30 when it sets,
+# and runs faster or slower in between. So everything below is laid out once, for one day, and suits every day of the year.
+# A face isn't told the time of sunrise or where it is, so this is for London: curves fitted to NOAA's formula, within 8 minutes.
+NOON = ("(720.5 + 7.4 * cos(0.0172 * [DAY_OF_YEAR] - 1.638) + 9.9 * cos(0.0344 * [DAY_OF_YEAR] - 1.244)"
+        " + ([IS_DAYLIGHT_SAVING_TIME] ? 60 : 0))")                   # when the sun is highest, in minutes since midnight
+HALF = "(368.2 + 127.3 * cos(0.0172 * [DAY_OF_YEAR] - 2.976))"      # half the time from sunrise to sunset
+FROM_NOON = f"([HOUR_0_23] * 60 + [MINUTE] - {NOON})"
+# Daylight becomes 390 minutes each side of noon and the rest of the night 330. A whole number, so no moment falls between two parts of the day.
+NOW = (f"floor((2160 + clamp({FROM_NOON}, 0 - {HALF}, {HALF}) * (390 / {HALF} - 330 / (720 - {HALF})) + {FROM_NOON} * 330 / (720 - {HALF})) % 1440)")
 
 
 # --- The sky and valley fade from one moment's picture to the next. Between fades there is only one to draw.
@@ -26,7 +36,7 @@ def between(kind, y, h):
                    ("night", None, image(f"{kind}_night", 0, y, 480, h))])
 
 
-# --- The sun crosses the sky from 5:30 to 18:30 and the moon crosses it by night, from behind one ridge to behind the other.
+# --- By the sky's clock, the sun crosses from 5:30 to 18:30 and the moon crosses it by night, from behind one ridge to behind the other.
 # They keep to an arc between the hands and the ticks, and the weather with them, so a hand never covers any of it.
 SUN = f"(({NOW} - 720) / 390)"                          # -1 as it rises, 0 at the top, 1 as it sets
 MOON = f"((({NOW} + 330) % 1440 - 330) / 330)"

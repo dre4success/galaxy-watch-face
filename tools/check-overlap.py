@@ -4,8 +4,9 @@
 Google's watch-face software uses the first case that fits. Samsung's doesn't look again at a case that was already true, so when
 an earlier one ends, it falls to the default instead. The format checker and the emulator both accept overlapping cases.
 
-Times, battery and weather conditions are tried in full. Steps, heart rate and temperature are sampled: a few usual values, and
-every limit in the cases with the numbers either side of it. Anything it can't read is an error, never a pass.
+Times, battery and weather conditions are tried in full. The date is sampled, about one day a month with and without daylight saving.
+Steps, heart rate and temperature are sampled too: a few usual values, and every limit in the cases with the numbers either side
+of it. Anything it can't read is an error, never a pass.
 """
 import ast
 import itertools
@@ -18,11 +19,12 @@ import xml.etree.ElementTree as ET
 YES_NO = [False, True]
 FULL = {"HOUR_0_23": range(24), "HOUR_0_11": range(12), "HOUR_1_12": range(1, 13), "MINUTE": range(60), "SECOND": range(60),
         "BATTERY_PERCENT": range(101), "WEATHER.CONDITION": range(16), "WEATHER.IS_AVAILABLE": YES_NO, "WEATHER.IS_ERROR": YES_NO,
-        "WEATHER.IS_DAY": YES_NO, "IS_24_HOUR_MODE": YES_NO, "BATTERY_CHARGING_STATUS": YES_NO}
+        "WEATHER.IS_DAY": YES_NO, "IS_24_HOUR_MODE": YES_NO, "BATTERY_CHARGING_STATUS": YES_NO,
+        "DAY_OF_YEAR": (1, 32, 60, 80, 121, 152, 172, 213, 244, 264, 305, 335, 366), "IS_DAYLIGHT_SAVING_TIME": YES_NO}
 SAMPLED = {"HEART_RATE": [0, 72, 220], "WEATHER.TEMPERATURE": [-40, 0, 14, 120], "STEP_PERCENT": [0, 84, 250], "STEP_COUNT": [0, 8412, 250000]}
-FUNCTIONS = {"floor": math.floor, "ceil": math.ceil, "round": round}
+FUNCTIONS = {"floor": math.floor, "ceil": math.ceil, "round": round, "sin": math.sin, "cos": math.cos, "clamp": lambda v, low, high: max(low, min(high, v))}
 ALLOWED = (ast.Expression, ast.BoolOp, ast.And, ast.Or, ast.UnaryOp, ast.Not, ast.Invert, ast.USub, ast.BinOp, ast.Add, ast.Sub, ast.Mult,
-           ast.Div, ast.Mod, ast.Compare, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Call, ast.Name, ast.Load, ast.Constant)
+           ast.Div, ast.Mod, ast.Compare, ast.Eq, ast.NotEq, ast.Lt, ast.LtE, ast.Gt, ast.GtE, ast.Call, ast.IfExp, ast.Name, ast.Load, ast.Constant)
 
 
 class Unsupported(Exception):
@@ -48,6 +50,7 @@ def read(text):
         return " r_" + match[1].replace(".", "_") + " "
     # "!" binds tightly and Python's "not" doesn't, so it goes in as "~" and is swapped below.
     code = re.sub(r"!(?!=)", "~", re.sub(r"\[([A-Z0-9_.]+)\]", name, text)).replace("&&", " and ").replace("||", " or ")
+    code = re.sub(r"\(([^()?:]+)\?([^()?:]+):([^()?:]+)\)", r"((\2) if (\1) else (\3))", code)      # a simple choice, in brackets of its own
     try:
         tree = ast.parse(code.strip(), mode="eval")
     except SyntaxError:
@@ -57,7 +60,7 @@ def read(text):
     for n in ast.walk(tree):
         ok = isinstance(n, ALLOWED)
         if isinstance(n, ast.Call):
-            ok = isinstance(n.func, ast.Name) and n.func.id in FUNCTIONS and len(n.args) == 1 and not n.keywords
+            ok = isinstance(n.func, ast.Name) and n.func.id in FUNCTIONS and len(n.args) == (3 if n.func.id == "clamp" else 1) and not n.keywords
         elif isinstance(n, ast.Name):
             ok = id(n) in called or n.id in names
         elif isinstance(n, ast.Constant):
