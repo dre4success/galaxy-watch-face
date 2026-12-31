@@ -20,19 +20,19 @@ OLD_WEATHER = "[WEATHER.IS_AVAILABLE] && [WEATHER.IS_ERROR]"
 NO_READING = "\u2013"
 EDGE_WIDTH = 2.5
 
-# The 16 weather conditions, grouped by the icon that shows them. Order matters: the first match wins.
+
+def known(*codes, also=""):
+    return f"[WEATHER.IS_AVAILABLE] && ({' || '.join(f'([WEATHER.CONDITION] == {c})' for c in codes)}){also}"
+
+
+# The 16 weather conditions, grouped by the icon that shows them. Only one can be true at a time: see choose().
+DAY, NIGHT = " && [WEATHER.IS_DAY]", " && ![WEATHER.IS_DAY]"
 SKY = [
     ("none", "![WEATHER.IS_AVAILABLE] || ([WEATHER.CONDITION] == 0)"),
-    ("clear", "(([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]"),
-    ("clear_night", "([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)"),
-    ("partly", "([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]"),
-    ("partly_night", "[WEATHER.CONDITION] == 14"),
-    ("fog", "([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13)"),
-    ("rain", "([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12)"),
-    ("snow", "([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11)"),
-    ("thunder", "[WEATHER.CONDITION] == 9"),
-    ("sleet", "[WEATHER.CONDITION] == 10"),
-    ("wind", "[WEATHER.CONDITION] == 15"),
+    ("clear", known(1, 8, also=DAY)), ("clear_night", known(1, 8, also=NIGHT)),
+    ("partly", known(14, also=DAY)), ("partly_night", known(14, also=NIGHT)),
+    ("fog", known(3, 13)), ("rain", known(4, 6, 12)), ("snow", known(5, 7, 11)),
+    ("thunder", known(9)), ("sleet", known(10)), ("wind", known(15)),
     ("cloudy", None),
 ]
 
@@ -57,7 +57,11 @@ def group(name, body, geometry=FULL, **attrs):
 
 
 def choose(cases):
-    """cases: [(name, expression or None, xml)]. The one with None is used when nothing else matches."""
+    """cases: [(name, expression or None, xml)]. The one with None is used when nothing else matches.
+
+    No two expressions may be true together. Samsung's software doesn't look again at one that was already true, so when an
+    earlier one ends it goes to the None case. The emulator gets this right, so tools/check-overlap.py looks for it.
+    """
     named = [c for c in cases if c[1]]
     default = "".join(f"<Default>{c[2]}</Default>" for c in cases if not c[1])
     names = "".join(f'<Expression name="{n}"><![CDATA[{e}]]></Expression>' for n, e, _ in named)

@@ -33,7 +33,8 @@ cap matches the dot today, but it's a picture, so decide in step 1 whether it ch
    - The format checker passes, and memory stays under 10 MB in the always-on view and 100 MB awake.
 
 **Passing the format checker doesn't prove that a face works.** Earlier faces passed it, then failed to load or showed
-the wrong thing on a real system.
+the wrong thing on a real system. The emulator doesn't prove it either: it runs Google's software and the watch runs
+Samsung's. Run `tools/check-overlap.py` too. It finds rules that overlap, which only go wrong on the watch.
 
 ### The risky part of each
 

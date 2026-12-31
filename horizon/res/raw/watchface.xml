@@ -77,7 +77,7 @@
 <![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 330) || (([HOUR_0_23] * 60 + [MINUTE]) > 1110)]]>
 </Expression>
 <Expression name="twilight">
-<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) < 420) || (([HOUR_0_23] * 60 + [MINUTE]) > 960)]]>
+<![CDATA[((([HOUR_0_23] * 60 + [MINUTE]) >= 330) && (([HOUR_0_23] * 60 + [MINUTE]) < 420)) || ((([HOUR_0_23] * 60 + [MINUTE]) > 960) && (([HOUR_0_23] * 60 + [MINUTE]) <= 1110))]]>
 </Expression>
 </Expressions>
 <Compare expression="night">
@@ -271,7 +271,7 @@
 <![CDATA[[STEP_COUNT] > 99999]]>
 </Expression>
 <Expression name="five">
-<![CDATA[[STEP_COUNT] > 9999]]>
+<![CDATA[([STEP_COUNT] > 9999) && ([STEP_COUNT] <= 99999)]]>
 </Expression>
 </Expressions>
 <Compare expression="six">
@@ -342,25 +342,28 @@
 <Condition>
 <Expressions>
 <Expression name="sinking">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 279]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 0) && (([HOUR_0_23] * 60 + [MINUTE]) < 279)]]>
 </Expression>
 <Expression name="moonset">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 330]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 279) && (([HOUR_0_23] * 60 + [MINUTE]) < 330)]]>
 </Expression>
 <Expression name="sunrise">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 390]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 330) && (([HOUR_0_23] * 60 + [MINUTE]) < 390)]]>
 </Expression>
 <Expression name="morning">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 390) && (([HOUR_0_23] * 60 + [MINUTE]) < 720)]]>
 </Expression>
 <Expression name="afternoon">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) <= 1050]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 720) && (([HOUR_0_23] * 60 + [MINUTE]) < 1051)]]>
 </Expression>
 <Expression name="sunset">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) <= 1110]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1051) && (([HOUR_0_23] * 60 + [MINUTE]) < 1111)]]>
 </Expression>
 <Expression name="moonrise">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 1161]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1111) && (([HOUR_0_23] * 60 + [MINUTE]) < 1161)]]>
+</Expression>
+<Expression name="climbing">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1161) && (([HOUR_0_23] * 60 + [MINUTE]) < 1440)]]>
 </Expression>
 </Expressions>
 <Compare expression="sinking">
@@ -1344,7 +1347,7 @@
 </Condition>
 </Group>
 </Compare>
-<Default>
+<Compare expression="climbing">
 <Group name="sky" x="180" y="180" width="120" height="120">
 <Transform target="x" value="180 + round((176 - 9 * pow(cos((1.35 * (((([HOUR_0_23] * 60 + [MINUTE]) + 330) % 1440 - 330) / 330) - -0.35)), 8)) * sin((1.35 * (((([HOUR_0_23] * 60 + [MINUTE]) + 330) % 1440 - 330) / 330) - -0.35)))"/>
 <Transform target="y" value="180 - round((176 - 9 * pow(cos((1.35 * (((([HOUR_0_23] * 60 + [MINUTE]) + 330) % 1440 - 330) / 330) - -0.35)), 8)) * cos((1.35 * (((([HOUR_0_23] * 60 + [MINUTE]) + 330) % 1440 - 330) / 330) - -0.35)))"/>
@@ -1482,7 +1485,7 @@
 </Compare>
 </Condition>
 </Group>
-</Default>
+</Compare>
 </Condition>
 </Compare>
 </Condition>
@@ -1517,25 +1520,28 @@
 <Condition>
 <Expressions>
 <Expression name="sinking">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 279]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 0) && (([HOUR_0_23] * 60 + [MINUTE]) < 279)]]>
 </Expression>
 <Expression name="moonset">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 330]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 279) && (([HOUR_0_23] * 60 + [MINUTE]) < 330)]]>
 </Expression>
 <Expression name="sunrise">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 390]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 330) && (([HOUR_0_23] * 60 + [MINUTE]) < 390)]]>
 </Expression>
 <Expression name="morning">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 720]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 390) && (([HOUR_0_23] * 60 + [MINUTE]) < 720)]]>
 </Expression>
 <Expression name="afternoon">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) <= 1050]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 720) && (([HOUR_0_23] * 60 + [MINUTE]) < 1051)]]>
 </Expression>
 <Expression name="sunset">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) <= 1110]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1051) && (([HOUR_0_23] * 60 + [MINUTE]) < 1111)]]>
 </Expression>
 <Expression name="moonrise">
-<![CDATA[([HOUR_0_23] * 60 + [MINUTE]) < 1161]]>
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1111) && (([HOUR_0_23] * 60 + [MINUTE]) < 1161)]]>
+</Expression>
+<Expression name="climbing">
+<![CDATA[(([HOUR_0_23] * 60 + [MINUTE]) >= 1161) && (([HOUR_0_23] * 60 + [MINUTE]) < 1440)]]>
 </Expression>
 </Expressions>
 <Compare expression="sinking">
@@ -1648,7 +1654,7 @@
 </Rectangle>
 </PartDraw>
 </Compare>
-<Default>
+<Compare expression="climbing">
 <Group name="sky" x="140" y="140" width="200" height="200">
 <Transform target="x" value="140 + round(172 * sin((1.35 * (((([HOUR_0_23] * 60 + [MINUTE]) + 330) % 1440 - 330) / 330) - -0.17)))"/>
 <Transform target="y" value="140 - round(172 * cos((1.35 * (((([HOUR_0_23] * 60 + [MINUTE]) + 330) % 1440 - 330) / 330) - -0.17)))"/>
@@ -1665,7 +1671,7 @@
 </Rectangle>
 </PartDraw>
 </Group>
-</Default>
+</Compare>
 </Condition>
 <PartDraw x="356" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>

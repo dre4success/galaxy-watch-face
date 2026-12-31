@@ -720,34 +720,34 @@
 <![CDATA[![WEATHER.IS_AVAILABLE] || ([WEATHER.CONDITION] == 0)]]>
 </Expression>
 <Expression name="clear">
-<![CDATA[(([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="clear_night">
-<![CDATA[([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly">
-<![CDATA[([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly_night">
-<![CDATA[[WEATHER.CONDITION] == 14]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="fog">
-<![CDATA[([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13))]]>
 </Expression>
 <Expression name="rain">
-<![CDATA[([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12))]]>
 </Expression>
 <Expression name="snow">
-<![CDATA[([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11))]]>
 </Expression>
 <Expression name="thunder">
-<![CDATA[[WEATHER.CONDITION] == 9]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 9))]]>
 </Expression>
 <Expression name="sleet">
-<![CDATA[[WEATHER.CONDITION] == 10]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 10))]]>
 </Expression>
 <Expression name="wind">
-<![CDATA[[WEATHER.CONDITION] == 15]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 15))]]>
 </Expression>
 </Expressions>
 <Compare expression="none">
@@ -842,34 +842,34 @@
 <![CDATA[![WEATHER.IS_AVAILABLE] || ([WEATHER.CONDITION] == 0)]]>
 </Expression>
 <Expression name="clear">
-<![CDATA[(([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="clear_night">
-<![CDATA[([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly">
-<![CDATA[([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly_night">
-<![CDATA[[WEATHER.CONDITION] == 14]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="fog">
-<![CDATA[([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13))]]>
 </Expression>
 <Expression name="rain">
-<![CDATA[([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12))]]>
 </Expression>
 <Expression name="snow">
-<![CDATA[([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11))]]>
 </Expression>
 <Expression name="thunder">
-<![CDATA[[WEATHER.CONDITION] == 9]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 9))]]>
 </Expression>
 <Expression name="sleet">
-<![CDATA[[WEATHER.CONDITION] == 10]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 10))]]>
 </Expression>
 <Expression name="wind">
-<![CDATA[[WEATHER.CONDITION] == 15]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 15))]]>
 </Expression>
 </Expressions>
 <Compare expression="none">
@@ -1098,34 +1098,34 @@
 <![CDATA[![WEATHER.IS_AVAILABLE] || ([WEATHER.CONDITION] == 0)]]>
 </Expression>
 <Expression name="clear">
-<![CDATA[(([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="clear_night">
-<![CDATA[([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly">
-<![CDATA[([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly_night">
-<![CDATA[[WEATHER.CONDITION] == 14]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="fog">
-<![CDATA[([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13))]]>
 </Expression>
 <Expression name="rain">
-<![CDATA[([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12))]]>
 </Expression>
 <Expression name="snow">
-<![CDATA[([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11))]]>
 </Expression>
 <Expression name="thunder">
-<![CDATA[[WEATHER.CONDITION] == 9]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 9))]]>
 </Expression>
 <Expression name="sleet">
-<![CDATA[[WEATHER.CONDITION] == 10]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 10))]]>
 </Expression>
 <Expression name="wind">
-<![CDATA[[WEATHER.CONDITION] == 15]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 15))]]>
 </Expression>
 </Expressions>
 <Compare expression="none">
@@ -1220,34 +1220,34 @@
 <![CDATA[![WEATHER.IS_AVAILABLE] || ([WEATHER.CONDITION] == 0)]]>
 </Expression>
 <Expression name="clear">
-<![CDATA[(([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="clear_night">
-<![CDATA[([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 1) || ([WEATHER.CONDITION] == 8)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly">
-<![CDATA[([WEATHER.CONDITION] == 14) && [WEATHER.IS_DAY]]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && [WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="partly_night">
-<![CDATA[[WEATHER.CONDITION] == 14]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 14)) && ![WEATHER.IS_DAY]]]>
 </Expression>
 <Expression name="fog">
-<![CDATA[([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 3) || ([WEATHER.CONDITION] == 13))]]>
 </Expression>
 <Expression name="rain">
-<![CDATA[([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 4) || ([WEATHER.CONDITION] == 6) || ([WEATHER.CONDITION] == 12))]]>
 </Expression>
 <Expression name="snow">
-<![CDATA[([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11)]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 5) || ([WEATHER.CONDITION] == 7) || ([WEATHER.CONDITION] == 11))]]>
 </Expression>
 <Expression name="thunder">
-<![CDATA[[WEATHER.CONDITION] == 9]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 9))]]>
 </Expression>
 <Expression name="sleet">
-<![CDATA[[WEATHER.CONDITION] == 10]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 10))]]>
 </Expression>
 <Expression name="wind">
-<![CDATA[[WEATHER.CONDITION] == 15]]>
+<![CDATA[[WEATHER.IS_AVAILABLE] && (([WEATHER.CONDITION] == 15))]]>
 </Expression>
 </Expressions>
 <Compare expression="none">

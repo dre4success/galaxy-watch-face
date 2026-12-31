@@ -46,6 +46,7 @@ Edit a face's Python files, not the XML or pictures they write. This needs Pytho
 python3 duet/make_art.py     # pictures
 python3 duet/make_face.py    # duet/res/raw/watchface.xml
 python3 duet/make_face.py --sample STEP_COUNT=28412   # a test copy with fixed readings: build/duet-sample.xml
+tools/check-overlap.py */res/raw/watchface.xml        # finds rules that work on the emulator but not on the watch
 ```
 
 `shared/` holds the icons, fonts and helpers that the faces have in common.

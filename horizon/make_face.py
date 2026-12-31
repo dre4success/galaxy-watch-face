@@ -32,11 +32,11 @@ SUN = f"(({NOW} - 720) / 390)"                          # -1 as it rises, 0 at t
 MOON = f"((({NOW} + 330) % 1440 - 330) / 330)"
 SWING, R = 1.35, 28                                     # how far the arc goes each way in radians, and the sun's own radius
 # Low in the sky, the ridge hides part of the sun, so the temperature waits beside it. Once it's clear, the number is on the sun.
-# name, when (the first match wins), which light, side of the sky, low or not
-WHERE = [("sinking", f"{NOW} < 279", MOON, 1, False), ("moonset", f"{NOW} < 330", MOON, 1, True),
-         ("sunrise", f"{NOW} < 390", SUN, -1, True), ("morning", f"{NOW} < 720", SUN, -1, False),
-         ("afternoon", f"{NOW} <= 1050", SUN, 1, False), ("sunset", f"{NOW} <= 1110", SUN, 1, True),
-         ("moonrise", f"{NOW} < 1161", MOON, -1, True), ("climbing", None, MOON, -1, False)]
+# name, first minute, the minute after its last, which light, side of the sky, low or not
+WHERE = [("sinking", 0, 279, MOON, 1, False), ("moonset", 279, 330, MOON, 1, True),
+         ("sunrise", 330, 390, SUN, -1, True), ("morning", 390, 720, SUN, -1, False),
+         ("afternoon", 720, 1051, SUN, 1, False), ("sunset", 1051, 1111, SUN, 1, True),
+         ("moonrise", 1111, 1161, MOON, -1, True), ("climbing", 1161, 1440, MOON, -1, False)]
 CLOUDS = [("partly", "14"), ("cloudy", "2"), ("fog", "3"), ("fog", "13"), ("rain", "4"), ("rain", "6"), ("rain", "12"),
           ("snow", "5"), ("snow", "7"), ("snow", "11"), ("thunder", "9"), ("sleet", "10"), ("wind", "15")]
 
@@ -86,12 +86,12 @@ def sky_reading(light, side, low):
 
 
 def everywhere(part):
-    return choose([(n, e, part(*more)) for n, e, *more in WHERE])
+    return choose([(n, f"({NOW} >= {start}) && ({NOW} < {end})", part(*more)) for n, start, end, *more in WHERE])
 
 
 lights = choose([("day", f"({NOW} >= 330) && ({NOW} <= 1110)", sky_light(SUN)), ("night", None, sky_light(MOON))])
 stars = choose([("night", f"({NOW} < 330) || ({NOW} > 1110)", image("stars", 0, 0, 480, 480, body=transform("alpha", "230"))),
-                ("twilight", f"({NOW} < 420) || ({NOW} > 960)", image("stars", 0, 0, 480, 480, body=transform(
+                ("twilight", f"(({NOW} >= 330) && ({NOW} < 420)) || (({NOW} > 960) && ({NOW} <= 1110))", image("stars", 0, 0, 480, 480, body=transform(
                     "alpha", f"107 * (clamp((420 - {NOW}) / 30, 0, 1) + clamp(({NOW} - 960) / 60, 0, 1))")))])
 
 
@@ -153,7 +153,7 @@ def steps(x):
     # Between the hands and the seconds dot there's only room for five digits at a smaller size, and six smaller still.
     def line(size):
         return value(template("%s", STEPS), x, LOW_Y, size, spacing=-.016)
-    return icon("steps", C + x, C + ICON_Y, 29, PEACH) + choose([("six", "[STEP_COUNT] > 99999", line(19)), ("five", "[STEP_COUNT] > 9999", line(22)), ("few", None, line(25))])
+    return icon("steps", C + x, C + ICON_Y, 29, PEACH) + choose([("six", "[STEP_COUNT] > 99999", line(19)), ("five", "([STEP_COUNT] > 9999) && ([STEP_COUNT] <= 99999)", line(22)), ("few", None, line(25))])
 
 
 panel = battery + date_window + steps(-LOW_X) + heart_rate(LOW_X)
