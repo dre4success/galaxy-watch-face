@@ -65,5 +65,5 @@ On 30 December 2026, on scratch copies and with Google's format checker only:
 - Built-in sources include sunrise and sunset, next event, world clock and unread notifications. Weather isn't one.
 - Start with short readings.
 - Test a new installation, clearing the choice, and a source that has no data. These are three different cases.
-- The heart's tap area at (10, 192, 114, 96) must go away while another reading is there, so only one app opens.
+- The heart's tap area at (10, 196, 114, 92) must go away while another reading is there, so only one app opens.
 - If clearing, long text or taps don't work properly, keep today's heart rate and its tap.

@@ -1623,40 +1623,32 @@
 </Group>
 </Compare>
 <Compare expression="moonset">
-<Group name="sky" x="140" y="140" width="200" height="200">
-<Transform target="x" value="140 + round(172 * sin(0.57))"/>
-<Transform target="y" value="140 - round(172 * cos(0.57))"/>
-<PartDraw x="40" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="270" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="50" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="301" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-</Group>
 </Compare>
 <Compare expression="sunrise">
-<Group name="sky" x="140" y="140" width="200" height="200">
-<Transform target="x" value="140 + round(172 * sin(-0.57))"/>
-<Transform target="y" value="140 - round(172 * cos(-0.57))"/>
-<PartDraw x="40" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="30" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="50" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="61" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-</Group>
 </Compare>
 <Compare expression="morning">
 <Group name="sky" x="140" y="140" width="200" height="200">
@@ -1695,40 +1687,32 @@
 </Group>
 </Compare>
 <Compare expression="sunset">
-<Group name="sky" x="140" y="140" width="200" height="200">
-<Transform target="x" value="140 + round(172 * sin(0.57))"/>
-<Transform target="y" value="140 - round(172 * cos(0.57))"/>
-<PartDraw x="40" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="270" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="50" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="301" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-</Group>
 </Compare>
 <Compare expression="moonrise">
-<Group name="sky" x="140" y="140" width="200" height="200">
-<Transform target="x" value="140 + round(172 * sin(-0.57))"/>
-<Transform target="y" value="140 - round(172 * cos(-0.57))"/>
-<PartDraw x="40" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="30" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="50" y="45" width="110" height="110" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="61" y="47" width="149" height="149" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.watch.weather/com.samsung.android.watch.weather.WeatherActivity"/>
-<Rectangle x="0" y="0" width="110" height="110">
+<Rectangle x="0" y="0" width="149" height="149">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-</Group>
 </Compare>
 <Default>
 <Group name="sky" x="140" y="140" width="200" height="200">
@@ -1767,27 +1751,27 @@
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="356" y="192" width="96" height="96" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="356" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
-<Rectangle x="0" y="0" width="96" height="96">
+<Rectangle x="0" y="0" width="92" height="92">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="374" y="192" width="96" height="96" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="378" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="CALENDAR"/>
-<Rectangle x="0" y="0" width="96" height="96">
+<Rectangle x="0" y="0" width="92" height="92">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="10" y="192" width="96" height="96" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="10" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="96" height="96">
+<Rectangle x="0" y="0" width="92" height="92">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="28" y="192" width="96" height="96" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="32" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="96" height="96">
+<Rectangle x="0" y="0" width="92" height="92">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>

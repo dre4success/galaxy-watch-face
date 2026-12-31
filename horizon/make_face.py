@@ -160,12 +160,13 @@ second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}
 
 def weather_tap(light, side, low):
     """Travels with the weather, halfway between the number and the cloud."""
-    middle = f"{side * .57}" if low else f"({track(light)[0]} - {side * .17})"
-    return on_arc(middle, tap("weather", 40, 45, 120, 110), 100, "172")
+    if low:     # the number has left the sun, so cover both, down to where the date's and heart rate's areas start
+        return tap("weather", 30 if side < 0 else 270, 47, 180, 149)
+    return on_arc(f"({track(light)[0]} - {side * .17})", tap("weather", 40, 45, 120, 110), 100, "172")
 
 
 # The fixed areas come last, so they win where the weather's area reaches into one.
-taps = (everywhere(weather_tap) + tap("battery", 170, 0, 140, 47) + tap("date", 356, 192, 114, 96) + tap("heart", 10, 192, 114, 96)
+taps = (everywhere(weather_tap) + tap("battery", 170, 0, 140, 47) + tap("date", 356, 196, 114, 92) + tap("heart", 10, 196, 114, 92)
         + tap("time", 150, 338, 180, 82) + tap("steps", 140, 420, 200, 60))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel
