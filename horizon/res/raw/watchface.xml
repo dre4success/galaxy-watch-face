@@ -201,7 +201,7 @@
 </Expression>
 </Expressions>
 <Compare expression="is24">
-<PartText x="120" y="380" width="240" height="51" pivotX="0.5" pivotY="0.5">
+<PartText x="120" y="388" width="240" height="51" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
 <Font family="arimo_600" size="32" color="#FFFCF1">
 <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/>
@@ -212,7 +212,7 @@
 </PartText>
 </Compare>
 <Default>
-<PartText x="120" y="380" width="240" height="51" pivotX="0.5" pivotY="0.5">
+<PartText x="120" y="388" width="240" height="51" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
 <Font family="arimo_600" size="32" color="#FFFCF1">
 <Template>%s:%s<Parameter expression="[HOUR_1_12]"/>
@@ -223,70 +223,18 @@
 </PartText>
 </Default>
 </Condition>
-<Condition>
-<Expressions>
-<Expression name="three">
-<![CDATA[round([HEART_RATE]) > 99]]>
-</Expression>
-<Expression name="two">
-<![CDATA[round([HEART_RATE]) > 0]]>
-</Expression>
-</Expressions>
-<Compare expression="three">
-<PartImage x="27" y="211" width="20" height="20" tintColor="#FFCEAA">
-<Image resource="ic_heart"/>
-</PartImage>
-<PartText x="5" y="203" width="130" height="38" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="24" color="#FFFCF1">
-<Outline color="#081329" width="2.5">
-<Template>%s<Parameter expression="round([HEART_RATE])"/>
-</Template>
-</Outline>
-</Font>
-</Text>
-</PartText>
-</Compare>
-<Compare expression="two">
-<PartImage x="34" y="211" width="19" height="20" tintColor="#FFCEAA">
-<Image resource="ic_heart"/>
-</PartImage>
-<PartText x="5" y="203" width="130" height="38" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="24" color="#FFFCF1">
-<Outline color="#081329" width="2.5">
-<Template>%s<Parameter expression="round([HEART_RATE])"/>
-</Template>
-</Outline>
-</Font>
-</Text>
-</PartText>
-</Compare>
-<Default>
-<PartImage x="41" y="211" width="19" height="20" tintColor="#FFCEAA">
-<Image resource="ic_heart"/>
-</PartImage>
-<PartText x="5" y="203" width="130" height="38" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="24" color="#FFFCF1">
-<Outline color="#081329" width="2.5">–</Outline>
-</Font>
-</Text>
-</PartText>
-</Default>
-</Condition>
-<PartImage x="34" y="249" width="50" height="20">
+<PartImage x="35" y="228" width="52" height="24">
 <Image resource="battery_window"/>
 </PartImage>
-<PartDraw x="37" y="252" width="40" height="14">
-<Rectangle x="0" y="0" width="40" height="14">
-<Transform target="width" value="40 * [BATTERY_PERCENT] / 100"/>
+<PartDraw x="38" y="231" width="42" height="18">
+<Rectangle x="0" y="0" width="42" height="18">
+<Transform target="width" value="42 * [BATTERY_PERCENT] / 100"/>
 <Fill color="#B26F4F"/>
 </Rectangle>
 </PartDraw>
-<PartText x="-8" y="244" width="130" height="30" pivotX="0.5" pivotY="0.5">
+<PartText x="-6" y="223" width="130" height="35" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="19" color="#FFFCF1">
+<Font family="arimo_600" size="22" color="#FFFCF1">
 <Template>%s<Parameter expression="[BATTERY_PERCENT]"/>
 </Template>
 </Font>
@@ -322,83 +270,32 @@
 </Font>
 </Text>
 </PartText>
+<PartImage x="75" y="298" width="32" height="32" tintColor="#FFCEAA">
+<Image resource="ic_steps"/>
+</PartImage>
 <Condition>
 <Expressions>
-<Expression name="over99999">
+<Expression name="six">
 <![CDATA[[STEP_COUNT] > 99999]]>
 </Expression>
-<Expression name="over9999">
+<Expression name="five">
 <![CDATA[[STEP_COUNT] > 9999]]>
 </Expression>
-<Expression name="over999">
-<![CDATA[[STEP_COUNT] > 999]]>
-</Expression>
-<Expression name="over99">
-<![CDATA[[STEP_COUNT] > 99]]>
-</Expression>
-<Expression name="over9">
-<![CDATA[[STEP_COUNT] > 9]]>
-</Expression>
 </Expressions>
-<Compare expression="over99999">
-<PartImage x="187" y="422" width="22" height="22" tintColor="#FFCEAA">
-<Image resource="ic_steps"/>
-</PartImage>
-<PartText x="188" y="416" width="130" height="35" pivotX="0.5" pivotY="0.5">
+<Compare expression="six">
+<PartText x="26" y="332" width="130" height="30" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="22" color="#FFFCF1">
+<Font family="arimo_600" size="19" color="#FFFCF1" letterSpacing="-0.016">
 <Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
 </Template>
 </Font>
 </Text>
 </PartText>
 </Compare>
-<Compare expression="over9999">
-<PartImage x="193" y="422" width="22" height="22" tintColor="#FFCEAA">
-<Image resource="ic_steps"/>
-</PartImage>
-<PartText x="188" y="416" width="130" height="35" pivotX="0.5" pivotY="0.5">
+<Compare expression="five">
+<PartText x="26" y="329" width="130" height="35" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="22" color="#FFFCF1">
-<Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
-</Template>
-</Font>
-</Text>
-</PartText>
-</Compare>
-<Compare expression="over999">
-<PartImage x="199" y="422" width="22" height="22" tintColor="#FFCEAA">
-<Image resource="ic_steps"/>
-</PartImage>
-<PartText x="188" y="416" width="130" height="35" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="22" color="#FFFCF1">
-<Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
-</Template>
-</Font>
-</Text>
-</PartText>
-</Compare>
-<Compare expression="over99">
-<PartImage x="208" y="422" width="22" height="22" tintColor="#FFCEAA">
-<Image resource="ic_steps"/>
-</PartImage>
-<PartText x="188" y="416" width="130" height="35" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="22" color="#FFFCF1">
-<Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
-</Template>
-</Font>
-</Text>
-</PartText>
-</Compare>
-<Compare expression="over9">
-<PartImage x="214" y="422" width="22" height="22" tintColor="#FFCEAA">
-<Image resource="ic_steps"/>
-</PartImage>
-<PartText x="188" y="416" width="130" height="35" pivotX="0.5" pivotY="0.5">
-<Text align="CENTER">
-<Font family="arimo_600" size="22" color="#FFFCF1">
+<Font family="arimo_600" size="22" color="#FFFCF1" letterSpacing="-0.016">
 <Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
 </Template>
 </Font>
@@ -406,15 +303,39 @@
 </PartText>
 </Compare>
 <Default>
-<PartImage x="221" y="422" width="21" height="22" tintColor="#FFCEAA">
-<Image resource="ic_steps"/>
-</PartImage>
-<PartText x="188" y="416" width="130" height="35" pivotX="0.5" pivotY="0.5">
+<PartText x="26" y="325" width="130" height="40" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
-<Font family="arimo_600" size="22" color="#FFFCF1">
+<Font family="arimo_600" size="25" color="#FFFCF1" letterSpacing="-0.016">
 <Template>%s<Parameter expression="numberFormat(&quot;#,##0&quot;, [STEP_COUNT])"/>
 </Template>
 </Font>
+</Text>
+</PartText>
+</Default>
+</Condition>
+<PartImage x="374" y="299" width="30" height="30" tintColor="#FFCEAA">
+<Image resource="ic_heart"/>
+</PartImage>
+<Condition>
+<Expressions>
+<Expression name="some">
+<![CDATA[round([HEART_RATE]) > 0]]>
+</Expression>
+</Expressions>
+<Compare expression="some">
+<PartText x="324" y="322" width="130" height="45" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="28" color="#FFFCF1">
+<Template>%s<Parameter expression="round([HEART_RATE])"/>
+</Template>
+</Font>
+</Text>
+</PartText>
+</Compare>
+<Default>
+<PartText x="324" y="322" width="130" height="45" pivotX="0.5" pivotY="0.5">
+<Text align="CENTER">
+<Font family="arimo_600" size="28" color="#FFFCF1">–</Font>
 </Text>
 </PartText>
 </Default>
@@ -1766,75 +1687,57 @@
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="10" y="196" width="44" height="44" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="44" height="44">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="45" y="196" width="44" height="44" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="44" height="44">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="80" y="196" width="44" height="44" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="HEALTH_HEART_RATE"/>
-<Rectangle x="0" y="0" width="44" height="44">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="10" y="240" width="70" height="70" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="10" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="70" height="70">
+<Rectangle x="0" y="0" width="92" height="92">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="54" y="240" width="70" height="70" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="32" y="196" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="com.samsung.android.batterysavingsettings/com.samsung.android.batterysavingsettings.battery.view.BatteryMainActivity"/>
-<Rectangle x="0" y="0" width="70" height="70">
+<Rectangle x="0" y="0" width="92" height="92">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="150" y="338" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="20" y="288" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="health://steps"/>
+<Rectangle x="0" y="0" width="92" height="92">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="53" y="288" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="health://steps"/>
+<Rectangle x="0" y="0" width="92" height="92">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="335" y="288" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="92" height="92">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="368" y="288" width="92" height="92" pivotX="0.5" pivotY="0.5" angle="90">
+<Launch target="HEALTH_HEART_RATE"/>
+<Rectangle x="0" y="0" width="92" height="92">
+<Fill color="#00000000"/>
+</Rectangle>
+</PartDraw>
+<PartDraw x="150" y="380" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="ALARM"/>
-<Rectangle x="0" y="0" width="82" height="82">
+<Rectangle x="0" y="0" width="78" height="78">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="199" y="338" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="201" y="380" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="ALARM"/>
-<Rectangle x="0" y="0" width="82" height="82">
+<Rectangle x="0" y="0" width="78" height="78">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
-<PartDraw x="248" y="338" width="82" height="82" pivotX="0.5" pivotY="0.5" angle="90">
+<PartDraw x="252" y="380" width="78" height="78" pivotX="0.5" pivotY="0.5" angle="90">
 <Launch target="ALARM"/>
-<Rectangle x="0" y="0" width="82" height="82">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="140" y="420" width="60" height="60" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="health://steps"/>
-<Rectangle x="0" y="0" width="60" height="60">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="187" y="420" width="60" height="60" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="health://steps"/>
-<Rectangle x="0" y="0" width="60" height="60">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="233" y="420" width="60" height="60" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="health://steps"/>
-<Rectangle x="0" y="0" width="60" height="60">
-<Fill color="#00000000"/>
-</Rectangle>
-</PartDraw>
-<PartDraw x="280" y="420" width="60" height="60" pivotX="0.5" pivotY="0.5" angle="90">
-<Launch target="health://steps"/>
-<Rectangle x="0" y="0" width="60" height="60">
+<Rectangle x="0" y="0" width="78" height="78">
 <Fill color="#00000000"/>
 </Rectangle>
 </PartDraw>
@@ -1851,7 +1754,7 @@
 </Expression>
 </Expressions>
 <Compare expression="is24">
-<PartText x="120" y="380" width="240" height="51" pivotX="0.5" pivotY="0.5">
+<PartText x="120" y="388" width="240" height="51" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
 <Font family="arimo_600" size="32" color="#AAB0BA">
 <Template>%s:%s<Parameter expression="[HOUR_0_23_Z]"/>
@@ -1862,7 +1765,7 @@
 </PartText>
 </Compare>
 <Default>
-<PartText x="120" y="380" width="240" height="51" pivotX="0.5" pivotY="0.5">
+<PartText x="120" y="388" width="240" height="51" pivotX="0.5" pivotY="0.5">
 <Text align="CENTER">
 <Font family="arimo_600" size="32" color="#AAB0BA">
 <Template>%s:%s<Parameter expression="[HOUR_1_12]"/>

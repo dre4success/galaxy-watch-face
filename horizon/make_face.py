@@ -6,7 +6,7 @@ import sys
 
 here = pathlib.Path(__file__).parent
 sys.path.insert(0, str(here.parent / "shared"))
-from make_art import CLOUD_H, CLOUD_W, DATE_H, DATE_W, VALLEY_TOP  # noqa: E402
+from make_art import BATTERY_H, BATTERY_W, CLOUD_H, CLOUD_W, DATE_H, DATE_W, VALLEY_TOP  # noqa: E402
 from wff import (FULL, HAS_HEART, HAS_WEATHER, NO_READING, OLD_WEATHER, STEPS, ambient, choose, geo,  # noqa: E402
                  group, icon, image, tap, template, text, transform, write)
 C = 240
@@ -107,22 +107,23 @@ def hands(kind=""):
 
 def digital(colour):
     def line(hour):
-        return text(template("%s:%s", hour, "[MINUTE_Z]"), C, C + 177, 32, "arimo_600", colour)
+        return text(template("%s:%s", hour, "[MINUTE_Z]"), C, C + 185, 32, "arimo_600", colour)
     return choose([("is24", "[IS_24_HOUR_MODE]", line("[HOUR_0_23_Z]")), ("is12", None, line("[HOUR_1_12]"))])
 
 
-# --- The readings, just outside the hands: the date at 3, the time and steps at 6, heart rate and battery at 9.
+# --- The readings, just outside the hands: the date at 3, heart rate at 4, the time at 6, steps at 8 and the battery at 9.
 # Nothing goes at 12. The watch covers that spot with its own badges, for charging and for Do Not Disturb, and a face can't tell.
 def value(content, x, baseline, size, **more):
     return text(content, C + x, C + baseline, size, "arimo_600", WHITE, width=130, **more)
 
 
-def cell(x, y, w=46, h=20):
-    """A battery on its side, filled to the charge level."""
-    return (image("battery_window", C + x - w / 2, C + y - h / 2, w + 4, h)
-            + f'<PartDraw {geo(C + x - w / 2 + 3, C + y - h / 2 + 3, w - 6, h - 6)}><Rectangle x="0" y="0" width="{w - 6}" height="{h - 6}">'
-            + transform("width", f"{w - 6} * [BATTERY_PERCENT] / 100") + '<Fill color="#B26F4F"/></Rectangle></PartDraw>')
-
+# A battery on its side, filled to the charge level, with the number in it.
+CELL_X, CELL_Y = -181, 0
+inside = BATTERY_W - 6
+battery = (image("battery_window", C + CELL_X - BATTERY_W / 2, C + CELL_Y - BATTERY_H / 2, BATTERY_W + 4, BATTERY_H)
+           + f'<PartDraw {geo(C + CELL_X - inside / 2, C + CELL_Y - BATTERY_H / 2 + 3, inside, BATTERY_H - 6)}><Rectangle x="0" y="0" width="{inside}" height="{BATTERY_H - 6}">'
+           + transform("width", f"{inside} * [BATTERY_PERCENT] / 100") + '<Fill color="#B26F4F"/></Rectangle></PartDraw>'
+           + value(template("%s", "[BATTERY_PERCENT]"), CELL_X, CELL_Y + 8, 22))
 
 # The date sits in a window, as on a mechanical watch.
 DATE_X, DATE_Y = 180, 0
@@ -139,41 +140,38 @@ date_window = (image("date_window", C + DATE_X - DATE_W / 2, C + DATE_Y - DATE_H
                + on_wheel("[DAY_OF_WEEK_S]", -18, 19, "#34211A", "0.92") + on_wheel("[DAY]", 10, 28, "#101622") + on_wheel("[MONTH_S]", 29, 19, "#34211A", "0.92"))
 
 
-# Heart rate over the battery. As with the steps, the icon and the number are centred together.
-def left_side(x=-181, size=24, mark=18, gap=4):
-    def line(content, digits):
-        w = size * .556 * digits
-        left = x - (mark + gap + w) / 2
-        return icon("heart", C + left + mark / 2, C - 19, mark, PEACH) + value(content, left + mark + gap + w / 2, -10, size, edge=INK)
-    rate = template("%s", "round([HEART_RATE])")
-    return (choose([("three", "round([HEART_RATE]) > 99", line(rate, 3)), ("two", HAS_HEART, line(rate, 2)), ("none", None, line(NO_READING, 1))])
-            + cell(x - 2, 19) + value(template("%s", "[BATTERY_PERCENT]"), x - 2, 25.8, 19))
+# Steps and heart rate, lower down on either side: how far out, the middle of the icon, and the number's baseline.
+LOW_X, ICON_Y, LOW_Y = 149, 74, 114
 
 
-# The icon and the number are centred together, so the icon's place depends on how long the number is.
-def steps_line(baseline, size=22, mark=20, gap=5):
-    def line(digits, commas):
-        w = size * (.556 * digits + .278 * commas)
-        left = -(mark + gap + w) / 2
-        return icon("steps", C + left + mark / 2, C + baseline - size * .36, mark, PEACH) + value(template("%s", STEPS), left + mark + gap + w / 2, baseline, size)
-    return choose([(f"over{10 ** n - 1}", f"[STEP_COUNT] > {10 ** n - 1}", line(n + 1, n // 3)) for n in (5, 4, 3, 2, 1)] + [("few", None, line(1, 0))])
+def heart_rate(x):
+    def line(content):
+        return value(content, x, LOW_Y, 28)
+    return icon("heart", C + x, C + ICON_Y, 28, PEACH) + choose([("some", HAS_HEART, line(template("%s", "round([HEART_RATE])"))), ("none", None, line(NO_READING))])
 
 
-panel = left_side() + date_window + steps_line(201)
+def steps(x):
+    # Between the hands and the seconds dot there's only room for five digits at a smaller size, and six smaller still.
+    def line(size):
+        return value(template("%s", STEPS), x, LOW_Y, size, spacing=-.016)
+    return icon("steps", C + x, C + ICON_Y, 29, PEACH) + choose([("six", "[STEP_COUNT] > 99999", line(19)), ("five", "[STEP_COUNT] > 9999", line(22)), ("few", None, line(25))])
+
+
+panel = battery + date_window + steps(-LOW_X) + heart_rate(LOW_X)
 second = group("second", transform("angle", "[SECOND] * 6") + f'<PartDraw {FULL}><Ellipse x="234" y="12" width="12" height="12"><Fill color="{INK}"/></Ellipse>'
                '<Ellipse x="235" y="13" width="10" height="10"><Fill color="#FF9769"/></Ellipse></PartDraw>', pivotX="0.5", pivotY="0.5")
 
 
 def weather_tap(light, side, low):
     """Travels with the weather, halfway between the number and the cloud."""
-    if low:     # the number has left the sun, so cover both, down to where the date's and heart rate's areas start
+    if low:     # the number has left the sun, so cover both, down to where the date's and battery's areas start
         return tap("weather", 30 if side < 0 else 270, 47, 180, 149)
     return on_arc(f"({track(light)[0]} - {side * .17})", tap("weather", 40, 45, 120, 110), 100, "172")
 
 
 # The fixed areas come last, so they win where the weather's area reaches into one.
-taps = (everywhere(weather_tap) + tap("date", 356, 196, 114, 92) + tap("heart", 10, 196, 114, 44) + tap("battery", 10, 240, 114, 70)
-        + tap("time", 150, 338, 180, 82) + tap("steps", 140, 420, 200, 60))
+taps = (everywhere(weather_tap) + tap("date", 356, 196, 114, 92) + tap("battery", 10, 196, 114, 92)
+        + tap("steps", 20, 288, 125, 92) + tap("heart", 335, 288, 125, 92) + tap("time", 150, 380, 180, 78))
 awake = group("awake", ambient(0) + between("sky", 0, 480) + stars + lights + between("valley", VALLEY_TOP, 480 - VALLEY_TOP)
               + image("ticks", 0, 0, 480, 480) + digital(WHITE) + panel
               # The weather is in front of the mountains, or a low cloud would vanish behind them.

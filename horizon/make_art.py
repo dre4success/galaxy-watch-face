@@ -127,9 +127,14 @@ def moon():
     return svg(112, 112, "-28 -28 56 56", shade + circle(28, "url(#mo)") + marks)
 
 
+BATTERY_W, BATTERY_H = 48, 24
+
+
 def battery_window():
-    """A battery lying on its side, 46 by 20 with a 4 wide cap. make_face.py fills it to the charge level."""
-    return svg(100, 40, "0 0 50 20", box(46.5, 6, 3, 8, 1.5, "#ffe9d0") + box(.9, .9, 44.2, 18.2, 5, "#0b1223", 'fill-opacity=".88" stroke="#ffe9d0" stroke-width="1.7"'))
+    """A battery lying on its side, with a cap that sticks out by 4. make_face.py fills it to the charge level."""
+    w, h = BATTERY_W, BATTERY_H
+    return svg(2 * w + 8, 2 * h, f"0 0 {w + 4} {h}", box(w + .5, h * .3, 3, h * .4, 1.5, "#ffe9d0")
+               + box(.9, .9, w - 1.8, h - 1.8, 5.5, "#0b1223", 'fill-opacity=".88" stroke="#ffe9d0" stroke-width="1.8"'))
 
 
 # --- The date window: a pale wheel behind a metal frame, as on a mechanical watch.
