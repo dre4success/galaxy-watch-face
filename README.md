@@ -58,9 +58,10 @@ tools/check-overlap.py       # all faces: looks for rules that work on the emula
 
 `shared/` holds the icons, fonts and helpers that the faces have in common.
 
-**Samsung's watch doesn't always behave like the emulator.** When two cases of a `<Condition>` are true together, Google's software uses the
-first. When that one ended, our Galaxy Watch Ultra (Wear OS 6) went to the default instead of the next one, so after noon Horizon's weather
-landed in the wrong place. `tools/check-overlap.py` looks for cases like that, in any Watch Face Format file.
+**The watch and the emulator can disagree.** On the Wear OS emulator we tested, the first matching rule won when two rules in a `<Condition>`
+overlapped. On our Galaxy Watch Ultra running Wear OS 6, the weather switched to the default position when the morning rule ended at noon,
+even though the afternoon rule was true. Giving each rule its own time range fixed it. Run `tools/check-overlap.py` to look for overlapping
+rules in these faces.
 
 Ideas for letting the wearer change colours are in [the customization plan](docs/customization.md). None are built yet.
 
@@ -97,7 +98,7 @@ Pairing steps are from [Samsung's guide](https://developer.samsung.com/health/se
 
 ## Licence
 
-The code, layouts and drawings are under the [MIT licence](LICENSE): use them as you like, and keep the credit to dre4success. The fonts belong
-to their own authors and are under the [SIL Open Font License](shared/fonts/OFL.txt).
+The code, layouts and drawings use the [MIT licence](LICENSE), copyright dre4success. Keep the copyright and permission notices in copies or
+substantial portions of the work. The fonts belong to their own authors and are under the [SIL Open Font License](shared/fonts/OFL.txt).
 
 This is a personal project. It isn't connected to Samsung or Google.
